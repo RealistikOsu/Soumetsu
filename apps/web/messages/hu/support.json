@@ -61,7 +61,11 @@
     }
   ],
   "support_donate_paypal_card": "Vagy PayPalhoz kötött kártyával",
-  "support_donate_paid": "Köszi! A támogatói státuszod mindjárt megjelenik.",
+  "support_donate_paypal_note": "Fizetés után nyiss egy ticketet a Discordon a PayPal e-mail címeddel.",
+  "support_donate_paypal_ticket": "A PayPal fizetés nem automatikus. Nyiss egy ticketet a Discordunkon a PayPal e-mail címeddel, és a staff hozzáadja a támogatói státuszod.",
+  "support_donate_paypal_discord": "Discord megnyitása",
+  "support_donate_paid_title": "Köszi a támogatást!",
+  "support_donate_paid": "A támogatói státuszod mindjárt megjelenik.",
   "support_donate_cancelled": "A fizetés megszakadt.",
   "support_team_title": "Csapat",
   "support_team_heading": "Hírességek csarnoka",

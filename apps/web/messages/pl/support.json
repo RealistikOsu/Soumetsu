@@ -65,7 +65,11 @@
     }
   ],
   "support_donate_paypal_card": "Albo karta podpięta do PayPala",
-  "support_donate_paid": "Dzięki! Supporter pojawi się za chwilę.",
+  "support_donate_paypal_note": "Po zapłacie otwórz ticket na Discordzie i podaj e-mail PayPala.",
+  "support_donate_paypal_ticket": "Płatności PayPal nie są automatyczne. Otwórz ticket na naszym Discordzie, podaj e-mail konta PayPal, a ekipa doda ci supportera.",
+  "support_donate_paypal_discord": "Otwórz Discorda",
+  "support_donate_paid_title": "Dzięki za wsparcie!",
+  "support_donate_paid": "Supporter pojawi się za chwilę.",
   "support_donate_cancelled": "Płatność została anulowana.",
   "support_team_title": "Ekipa",
   "support_team_heading": "Galeria sław",

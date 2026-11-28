@@ -61,7 +61,11 @@
     }
   ],
   "support_donate_paypal_card": "Or a card linked to PayPal",
-  "support_donate_paid": "Thank you! Your supporter will show up in a moment.",
+  "support_donate_paypal_note": "After paying, open a ticket on Discord with your PayPal email.",
+  "support_donate_paypal_ticket": "PayPal payments aren't automatic. Open a ticket on our Discord with your PayPal email and staff will add your supporter.",
+  "support_donate_paypal_discord": "Open Discord",
+  "support_donate_paid_title": "Thanks for supporting!",
+  "support_donate_paid": "Your supporter will show up in a moment.",
   "support_donate_cancelled": "The payment was cancelled.",
   "support_team_title": "Team",
   "support_team_heading": "Hall of Fame",

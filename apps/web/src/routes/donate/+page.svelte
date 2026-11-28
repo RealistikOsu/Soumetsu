@@ -102,10 +102,10 @@
     return () => clearTimeout(timer);
   });
 
+  const payment = $derived(page.url.searchParams.get('payment'));
+
   $effect(() => {
-    const result = page.url.searchParams.get('payment');
-    if (result === 'success') flash.show('success', m.support_donate_paid());
-    if (result === 'cancel') flash.show('warning', m.support_donate_cancelled());
+    if (payment === 'cancel') flash.show('warning', m.support_donate_cancelled());
   });
 
   async function pay(provider: 'stripe' | 'freekassa') {
@@ -135,6 +135,23 @@
 </Banner>
 
 <main class="wrap support">
+  {#if payment === 'success' || payment === 'paypal'}
+    <div class="panel supporter-box c-green">
+      <i class="fa-solid fa-heart"></i>
+      <div>
+        <h2>{m.support_donate_paid_title()}</h2>
+        {#if payment === 'paypal'}
+          <p>
+            {m.support_donate_paypal_ticket()}
+            <a href="/discord">{m.support_donate_paypal_discord()}</a>
+          </p>
+        {:else}
+          <p>{m.support_donate_paid()}</p>
+        {/if}
+      </div>
+    </div>
+  {/if}
+
   {#if session.user && isSupporter(session.user.privileges)}
     <div class="panel supporter-box c-yellow">
       <i class="fa-solid fa-heart beating"></i>
@@ -257,11 +274,18 @@
               <input type="hidden" name="currency_code" value="GBP" />
               <input type="hidden" name="custom" value="username={payee.username}" />
               <input type="hidden" name="lc" value="GB" />
+              <input type="hidden" name="return" value="{page.url.origin}/donate?payment=paypal" />
+              <input
+                type="hidden"
+                name="cancel_return"
+                value="{page.url.origin}/donate?payment=cancel"
+              />
               <button class="pay paypal" type="submit">
                 <span><i class="fa-brands fa-paypal"></i>PayPal</span>
                 <small>{m.support_donate_paypal_card()}</small>
               </button>
             </form>
+            <p class="paypal-note">{m.support_donate_paypal_note()}</p>
           {/if}
           {#if methods?.freekassa}
             <button

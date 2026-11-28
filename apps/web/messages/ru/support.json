@@ -65,7 +65,11 @@
     }
   ],
   "support_donate_paypal_card": "Или карта, привязанная к PayPal",
-  "support_donate_paid": "Спасибо! Саппорт появится через пару секунд.",
+  "support_donate_paypal_note": "После оплаты открой тикет в Discord и укажи почту PayPal.",
+  "support_donate_paypal_ticket": "PayPal не засчитывается автоматически. Открой тикет в нашем Discord, укажи почту своего PayPal, и стафф выдаст саппорт.",
+  "support_donate_paypal_discord": "Открыть Discord",
+  "support_donate_paid_title": "Спасибо за поддержку!",
+  "support_donate_paid": "Саппорт появится через пару секунд.",
   "support_donate_cancelled": "Платёж отменён.",
   "support_team_title": "Команда",
   "support_team_heading": "Зал славы",

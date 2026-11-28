@@ -209,6 +209,11 @@ button.pay:disabled {
   display: contents;
 }
 
+.paypal-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .pay:hover {
   filter: brightness(1.1);
 }
