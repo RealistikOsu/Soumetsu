@@ -2,10 +2,10 @@
   import { number } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { SocialSummary, WrappedSummary } from '$lib/wrapped/types';
+  import type { SocialSummary, WrappedView } from '$lib/wrapped/types';
   import Quip from './Quip.svelte';
 
-  let { summary, social }: { summary: WrappedSummary; social: SocialSummary } = $props();
+  let { summary, social }: { summary: WrappedView; social: SocialSummary } = $props();
 
   const counts = $derived(
     [

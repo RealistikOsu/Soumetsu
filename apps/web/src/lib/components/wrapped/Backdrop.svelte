@@ -2,7 +2,7 @@
   import Avatar from '$lib/components/Avatar.svelte';
   import { signed } from '$lib/format';
   import type { GraphPoint } from '$lib/graph';
-  import type { WrappedSummary } from '$lib/wrapped/types';
+  import type { WrappedView } from '$lib/wrapped/types';
   import Mosaic from './Mosaic.svelte';
   import type { StaffTab } from './Staff.svelte';
   import type { WrappedPage } from './WrappedShell.svelte';
@@ -16,7 +16,7 @@
     staffTab
   }: {
     page: WrappedPage;
-    summary: WrappedSummary;
+    summary: WrappedView;
     rank: GraphPoint[];
     staffTab: StaffTab;
   } = $props();

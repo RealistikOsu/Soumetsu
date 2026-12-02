@@ -7,7 +7,7 @@
   import { modeNames, relaxNames } from '$lib/modes';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { WrappedSummary } from '$lib/wrapped/types';
+  import type { WrappedView } from '$lib/wrapped/types';
   import { inYear } from '$lib/wrapped/year';
   import Quip from './Quip.svelte';
 
@@ -16,19 +16,18 @@
     userId,
     points
   }: {
-    summary: WrappedSummary;
+    summary: WrappedView;
     userId: number;
-    // The main board's ranked captures inside the year, oldest first; the page is only listed with two or more.
+    // The shown board's ranked captures inside the year, oldest first; the page is only listed with two or more.
     points: GraphPoint[];
   } = $props();
 
-  const board = $derived(summary.boards[0]);
   const start = $derived(points[0].value);
   const now = $derived(points[points.length - 1].value);
 
   // The peak endpoint is all-time, so a peak from another year falls back to the best capture in this one.
   const peakQuery = query((signal) =>
-    peakRank(userId, board.mode, board.rx, signal).catch(() => null)
+    peakRank(userId, summary.mode, summary.rx, signal).catch(() => null)
   );
   const peak = $derived.by(() => {
     const found = peakQuery.state.status === 'ready' ? peakQuery.state.data : null;
@@ -48,7 +47,7 @@
 </script>
 
 <h1 class="wrapped-title">
-  <small>{modeNames[board.mode]} {relaxNames[board.rx]}</small>{m.wrapped_page_rank()}
+  <small>{modeNames[summary.mode]} {relaxNames[summary.rx]}</small>{m.wrapped_page_rank()}
 </h1>
 
 <div class="wrapped-chart">

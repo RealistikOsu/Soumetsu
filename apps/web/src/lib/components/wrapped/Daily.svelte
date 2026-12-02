@@ -3,11 +3,11 @@
   import { clientNames } from '$lib/modes';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { DailySummary, WrappedSummary } from '$lib/wrapped/types';
+  import type { DailySummary, WrappedView } from '$lib/wrapped/types';
   import Count from './Count.svelte';
   import Quip from './Quip.svelte';
 
-  let { summary, daily }: { summary: WrappedSummary; daily: DailySummary } = $props();
+  let { summary, daily }: { summary: WrappedView; daily: DailySummary } = $props();
 </script>
 
 <h1 class="wrapped-title"><small>{summary.year}</small>{m.wrapped_page_daily()}</h1>

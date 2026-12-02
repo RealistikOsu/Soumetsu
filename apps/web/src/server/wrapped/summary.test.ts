@@ -95,7 +95,10 @@ mock.module('./interesting', () => ({
   }
 }));
 const realMappers = await import('./mappers');
-mock.module('./mappers', () => ({ ...realMappers, favouriteMappers: async () => [] }));
+mock.module('./mappers', () => ({
+  ...realMappers,
+  favouriteMappers: async (boards: unknown[]) => boards.map(() => [])
+}));
 const realDedication = await import('./dedication');
 mock.module('./dedication', () => ({ ...realDedication, dedication: async () => topPercent }));
 const realExtras = await import('./extras');
@@ -196,7 +199,8 @@ describe('buildSummary', () => {
   test('stores only the shown map fields', async () => {
     const summary = await buildSummary(1, 2026, null);
     expect(summary.boards[0].topPlays[0].map).toEqual(map);
-    expect(summary.mostPlayed[0].map).toEqual(map);
+    expect(summary.boards[0].mostPlayed[0].map).toEqual(map);
+    expect(summary.boards[0].mappers).toEqual([]);
   });
 });
 

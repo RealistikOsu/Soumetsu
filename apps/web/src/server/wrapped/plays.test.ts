@@ -1,6 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 import type { WrappedMap } from '$lib/wrapped/types';
-import { shownMods, splitSong, summarisePlays, weightedAccuracy, type Play } from './plays';
+import {
+  modeCounts,
+  playsByBoard,
+  shownMods,
+  splitSong,
+  summariseBoard,
+  weightedAccuracy,
+  type Play
+} from './plays';
 
 const map = (id: number, artist = 'xi', setId = id): WrappedMap => ({
   beatmapId: id,
@@ -50,9 +58,15 @@ describe('splitSong', () => {
   });
 });
 
-describe('summarisePlays', () => {
+// Most cases play one board, so its numbers stand in for the summary, the way the pages read them.
+const summarise = (plays: Play[], known: Record<string, WrappedMap>) => {
+  const boards = playsByBoard(plays).map((board) => summariseBoard(board, known));
+  return { ...boards[0], boards, modes: modeCounts(plays) };
+};
+
+describe('summariseBoard', () => {
   test('counts every play and its time', () => {
-    const summary = summarisePlays([play(), play(), play({ passed: false })], maps);
+    const summary = summarise([play(), play(), play({ passed: false })], maps);
     expect(summary.plays).toBe(3);
     expect(summary.seconds).toBe(180);
   });
@@ -64,14 +78,14 @@ describe('summarisePlays', () => {
       return play({ md5: `m${i}`, pp: 100 + i });
     });
     plays.push(play({ md5: 'm0', pp: 999, passed: false }));
-    const [{ topPlays }] = summarisePlays(plays, many).boards;
+    const [{ topPlays }] = summarise(plays, many).boards;
     expect(topPlays).toHaveLength(10);
     expect(topPlays[0].pp).toBe(111);
     expect(topPlays.some((p) => p.pp === 999)).toBe(false);
   });
 
   test('a map shows once, with its best pass', () => {
-    const [{ topPlays }] = summarisePlays(
+    const [{ topPlays }] = summarise(
       [play({ pp: 300 }), play({ pp: 500 }), play({ md5: 'b', pp: 400 })],
       maps
     ).boards;
@@ -79,7 +93,7 @@ describe('summarisePlays', () => {
   });
 
   test('top plays and accuracy are per board', () => {
-    const { boards } = summarisePlays(
+    const { boards } = summarise(
       [play({ rx: 1, pp: 700, accuracy: 96 }), play({ rx: 1 }), play({ rx: 0, pp: 200 })],
       maps
     );
@@ -91,7 +105,7 @@ describe('summarisePlays', () => {
   });
 
   test('plays on maps that give no pp stay out of top plays', () => {
-    const [{ topPlays }] = summarisePlays(
+    const [{ topPlays }] = summarise(
       [play({ pp: 900, ranked: false }), play({ md5: 'b', pp: 100 })],
       maps
     ).boards;
@@ -99,7 +113,7 @@ describe('summarisePlays', () => {
   });
 
   test('missing maps count in totals only', () => {
-    const summary = summarisePlays([play({ md5: 'x' }), play({ md5: 'x' })], maps);
+    const summary = summarise([play({ md5: 'x' }), play({ md5: 'x' })], maps);
     expect(summary.plays).toBe(2);
     expect(summary.boards[0].topPlays).toEqual([]);
     expect(summary.mostPlayed).toEqual([]);
@@ -107,7 +121,7 @@ describe('summarisePlays', () => {
   });
 
   test('boards sorted by plays and modes counted', () => {
-    const summary = summarisePlays(
+    const summary = summarise(
       [
         play({ mode: 0, rx: 0 }),
         play({ mode: 0, rx: 1 }),
@@ -126,7 +140,7 @@ describe('summarisePlays', () => {
   });
 
   test('mod combos sorted, empty means no mods', () => {
-    const summary = summarisePlays(
+    const summary = summarise(
       [
         play({ mods: ['HD', 'DT'] }),
         play({ mods: ['DT', 'HD'] }),
@@ -142,24 +156,24 @@ describe('summarisePlays', () => {
 
   test('keeps the five most used combos', () => {
     const plays = ['HD', 'HR', 'DT', 'FL', 'EZ', 'NF'].map((mod) => play({ mods: [mod] }));
-    expect(summarisePlays(plays, maps).mods).toHaveLength(5);
+    expect(summarise(plays, maps).mods).toHaveLength(5);
   });
 
   test('peak hour in utc', () => {
     const at = (hour: number) => Date.UTC(2026, 4, 1, hour, 30) / 1000;
-    const summary = summarisePlays(
+    const summary = summarise(
       [play({ time: at(3) }), play({ time: at(3) + 60 }), play({ time: at(14) })],
       maps
     );
     expect(summary.peakHour).toBe(3);
   });
 
-  test('peak hour is null without plays', () => {
-    expect(summarisePlays([], maps).peakHour).toBeNull();
+  test('no plays means no boards', () => {
+    expect(summarise([], maps).boards).toEqual([]);
   });
 
   test('most played sorts by plays then best accuracy', () => {
-    const summary = summarisePlays(
+    const summary = summarise(
       [
         play({ md5: 'a', accuracy: 90 }),
         play({ md5: 'b', accuracy: 99 }),
@@ -178,7 +192,7 @@ describe('summarisePlays', () => {
       b: map(2, 'xi', 20),
       c: map(3, '', 30)
     };
-    const summary = summarisePlays(
+    const summary = summarise(
       [
         play({ md5: 'a', pp: 50 }),
         play({ md5: 'b', pp: 200 }),

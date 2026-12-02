@@ -1,60 +1,48 @@
 <script lang="ts">
   import { query } from '$lib/api/query.svelte';
   import { profile } from '$lib/api/users';
-  import { profileHistory, type ProfileHistory } from '$lib/api/v1';
+  import type { ProfileHistory } from '$lib/api/v1';
   import { coverUrl } from '$lib/assets';
   import { mapperImage } from '$lib/wrapped/mapper';
   import Avatar from '$lib/components/Avatar.svelte';
   import { number, signed } from '$lib/format';
-  import { isLazer, modeNames, relaxNames } from '$lib/modes';
+  import { modeNames, relaxNames } from '$lib/modes';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { WrappedSummary } from '$lib/wrapped/types';
+  import type { WrappedView } from '$lib/wrapped/types';
   import { inYear } from '$lib/wrapped/year';
   import Quip from './Quip.svelte';
 
   let {
     summary,
     user,
-    mainHistory
+    history
   }: {
-    summary: WrappedSummary;
+    summary: WrappedView;
     user: { id: number; username: string };
-    // The main board's rank history, which the page already loads for the rank page.
-    mainHistory: ProfileHistory | null;
+    // The shown board's rank history, which the page already loads for the rank page.
+    history: ProfileHistory | null;
   } = $props();
 
-  let picked = $state(0);
-  const board = $derived(summary.boards[picked]);
-
   const now = query((signal) =>
-    profile(user.id, board.mode, board.rx, signal).then((p) => p.stats.global_rank)
-  );
-  const other = query<ProfileHistory | null>((signal) =>
-    picked === 0 || isLazer(board.rx)
-      ? Promise.resolve(null)
-      : profileHistory('rank', user.id, board.mode, board.rx, signal).catch(() => null)
+    profile(user.id, summary.mode, summary.rx, signal).then((p) => p.stats.global_rank)
   );
 
   const rank = $derived.by(() => {
     if (now.state.status === 'loading') return '\u00a0';
     if (now.state.status === 'error' || !now.state.data) return '-';
     const current = now.state.data;
-    const found =
-      picked === 0 ? mainHistory : other.state.status === 'ready' ? other.state.data : null;
     const start =
-      found?.status === 'ready'
-        ? found.points.find((p) => p.value > 0 && inYear(p.time, summary.year))?.value
+      history?.status === 'ready'
+        ? history.points.find((p) => p.value > 0 && inYear(p.time, summary.year))?.value
         : undefined;
     return start && start !== current
       ? `#${number(start)} → #${number(current)}`
       : `#${number(current)}`;
   });
 
-  const boardName = (b: { mode: number; rx: number }) => `${modeNames[b.mode]} ${relaxNames[b.rx]}`;
-
   const net = $derived(summary.casino?.net ?? 0);
-  const best = $derived(board.topPlays[0]);
+  const best = $derived(summary.topPlays[0]);
 </script>
 
 <div class="wrapped-head">
@@ -63,15 +51,7 @@
     <b>{user.username}</b>
     <small>{m.wrapped_your_year()}</small>
   </div>
-  {#if summary.boards.length > 1}
-    <select class="wrapped-board" aria-label={m.wrapped_board()} bind:value={picked}>
-      {#each summary.boards as b, i (i)}
-        <option value={i}>{boardName(b)}</option>
-      {/each}
-    </select>
-  {:else}
-    <span class="wrapped-board">{boardName(board)}</span>
-  {/if}
+  <span class="wrapped-board">{modeNames[summary.mode]} {relaxNames[summary.rx]}</span>
 </div>
 
 <div class="wrapped-stats">
@@ -91,7 +71,7 @@
   </div>
   <div class="wrapped-stat">
     <small>{m.wrapped_stat_accuracy_avg()}</small>
-    <b>{number(board.accuracy, 2)}%</b>
+    <b>{number(summary.accuracy, 2)}%</b>
   </div>
   {#if best}
     <div class="wrapped-stat">
@@ -118,11 +98,11 @@
 <Quip quip={quipFor('overview', summary)} />
 
 <div class="wrapped-rows">
-  {#if board.topPlays.length}
+  {#if summary.topPlays.length}
     <div>
       <h4>{m.wrapped_page_top()}</h4>
       <div class="wrapped-mini">
-        {#each board.topPlays.slice(0, 5) as play, i (play.ref)}
+        {#each summary.topPlays.slice(0, 5) as play, i (play.ref)}
           <div
             style:background-image="url({coverUrl(play.map.setId)})"
             title="{play.map.artist} - {play.map.title} [{play.map.version}]"

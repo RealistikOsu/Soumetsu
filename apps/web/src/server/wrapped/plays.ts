@@ -1,5 +1,5 @@
 import { STABLE_MODS } from '$lib/mods';
-import type { WrappedBoard, WrappedMap, WrappedSummary } from '$lib/wrapped/types';
+import type { WrappedBoard, WrappedMap } from '$lib/wrapped/types';
 
 export interface Play {
   ref: string;
@@ -17,10 +17,8 @@ export interface Play {
   ranked: boolean;
 }
 
-type PlaySummary = Pick<
-  WrappedSummary,
-  'plays' | 'seconds' | 'peakHour' | 'boards' | 'modes' | 'mods' | 'mostPlayed' | 'artists'
->;
+// Mappers need the mirror, so they're filled in once the boards are known.
+type BoardSummary = Omit<WrappedBoard, 'mappers'>;
 
 export const DEFAULT_RATE: Record<string, number> = { DT: 1.5, NC: 1.5, HT: 0.75, DC: 0.75 };
 
@@ -94,45 +92,52 @@ export function weightedAccuracy(best: Play[]) {
   return weights ? sum / weights : 0;
 }
 
-export function summarisePlays(plays: Play[], maps: Record<string, WrappedMap>): PlaySummary {
+export function playsByBoard(plays: Play[]) {
+  const boards = new Map<string, { mode: number; rx: number; plays: Play[] }>();
+  for (const p of plays) {
+    const key = `${p.mode}:${p.rx}`;
+    const board = boards.get(key) ?? { mode: p.mode, rx: p.rx, plays: [] };
+    board.plays.push(p);
+    boards.set(key, board);
+  }
+  return [...boards.values()].sort((a, b) => b.plays.length - a.plays.length);
+}
+
+export function modeCounts(plays: Play[]) {
+  const modes: [number, number, number, number] = [0, 0, 0, 0];
+  for (const p of plays) if (p.mode >= 0 && p.mode <= 3) modes[p.mode]++;
+  return modes;
+}
+
+export function summariseBoard(
+  board: { mode: number; rx: number; plays: Play[] },
+  maps: Record<string, WrappedMap>
+): BoardSummary {
+  const { plays } = board;
   const known = plays.filter((p) => maps[p.md5]);
 
-  const boards = new Map<string, { mode: number; rx: number; plays: number }>();
-  const modes: [number, number, number, number] = [0, 0, 0, 0];
   const combos = new Map<string, number>();
   const hours = new Map<number, number>();
   let seconds = 0;
   for (const p of plays) {
     seconds += p.seconds;
-    const board = boards.get(`${p.mode}:${p.rx}`) ?? { mode: p.mode, rx: p.rx, plays: 0 };
-    board.plays++;
-    boards.set(`${p.mode}:${p.rx}`, board);
-    if (p.mode >= 0 && p.mode <= 3) modes[p.mode]++;
     const combo = comboOf(p.mods);
     combos.set(combo, (combos.get(combo) ?? 0) + 1);
     const hour = new Date(p.time * 1000).getUTCHours();
     hours.set(hour, (hours.get(hour) ?? 0) + 1);
   }
 
-  const withBest = [...boards.values()]
-    .sort((a, b) => b.plays - a.plays)
-    .map((board): WrappedBoard => {
-      const best = boardBest(known.filter((p) => p.mode === board.mode && p.rx === board.rx));
-      return {
-        ...board,
-        accuracy: weightedAccuracy(best),
-        topPlays: best.slice(0, TOP_PLAYS).map((p) => ({
-          ref: p.ref,
-          map: maps[p.md5],
-          mode: p.mode,
-          rx: p.rx,
-          mods: shownMods(p),
-          pp: p.pp,
-          accuracy: p.accuracy,
-          time: p.time
-        }))
-      };
-    });
+  const best = boardBest(known);
+  const topPlays = best.slice(0, TOP_PLAYS).map((p) => ({
+    ref: p.ref,
+    map: maps[p.md5],
+    mode: p.mode,
+    rx: p.rx,
+    mods: shownMods(p),
+    pp: p.pp,
+    accuracy: p.accuracy,
+    time: p.time
+  }));
 
   const perMap = new Map<string, { plays: number; bestAccuracy: number }>();
   for (const p of known) {
@@ -174,12 +179,14 @@ export function summarisePlays(plays: Play[], maps: Record<string, WrappedMap>):
   const peak = [...hours].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
 
   return {
+    mode: board.mode,
+    rx: board.rx,
     plays: plays.length,
     seconds,
+    accuracy: weightedAccuracy(best),
     peakHour: peak ? peak[0] : null,
-    boards: withBest,
-    modes,
     mods: mostCommon(combos, 5).map(([combo, count]) => ({ combo, plays: count })),
+    topPlays,
     mostPlayed,
     artists
   };

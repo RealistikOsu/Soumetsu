@@ -1,6 +1,6 @@
 import { db } from '$server/db';
 import { config } from '$server/config';
-import type { MapperAvatar, WrappedSummary } from '$lib/wrapped/types';
+import type { MapperAvatar, WrappedBoard } from '$lib/wrapped/types';
 import type { MapRecord } from './load';
 import type { Play } from './plays';
 
@@ -16,7 +16,7 @@ const UPLOADED_SETS = 1_000_000_000;
 const TOP_SETS = 40;
 const CONCURRENT = 4;
 
-export function groupMappers(sets: SetPlays[]): WrappedSummary['mappers'] {
+export function groupMappers(sets: SetPlays[]): WrappedBoard['mappers'] {
   const byCreator: Record<
     string,
     {
@@ -90,10 +90,12 @@ export function playsPerSet(plays: Play[], maps: Record<string, MapRecord>) {
     .slice(0, TOP_SETS);
 }
 
-export async function favouriteMappers(plays: Play[], maps: Record<string, MapRecord>) {
-  const top = playsPerSet(plays, maps);
+// One list per board; a set several boards played is only looked up once.
+export async function favouriteMappers(boards: Play[][], maps: Record<string, MapRecord>) {
+  const tops = boards.map((plays) => playsPerSet(plays, maps));
+  const all = [...new Map(tops.flat().map((set) => [set.setId, set])).values()];
 
-  const uploaded = top.filter((set) => set.setId >= UPLOADED_SETS);
+  const uploaded = all.filter((set) => set.setId >= UPLOADED_SETS);
   const users = uploaded.length
     ? await db.users.findMany({
         where: { id: { in: uploaded.map((set) => set.mapperId) } },
@@ -104,7 +106,7 @@ export async function favouriteMappers(plays: Play[], maps: Record<string, MapRe
   for (const user of users) usernames[user.id] = user.username;
 
   const creators: Record<number, { name: string; id: number | null }> = {};
-  const mirrored = top.filter((set) => set.setId < UPLOADED_SETS);
+  const mirrored = all.filter((set) => set.setId < UPLOADED_SETS);
   let next = 0;
   const worker = async () => {
     while (next < mirrored.length) {
@@ -115,18 +117,20 @@ export async function favouriteMappers(plays: Play[], maps: Record<string, MapRe
   };
   await Promise.all(Array.from({ length: Math.min(CONCURRENT, mirrored.length) }, worker));
 
-  return groupMappers(
-    top.map((set) => {
-      if (set.setId >= UPLOADED_SETS) {
-        const name = usernames[set.mapperId] ?? '';
-        return { ...set, creator: name, avatar: name ? { osu: false, id: set.mapperId } : null };
-      }
-      const creator = creators[set.setId];
-      return {
-        ...set,
-        creator: creator?.name ?? '',
-        avatar: creator?.id ? { osu: true, id: creator.id } : null
-      };
-    })
+  return tops.map((top) =>
+    groupMappers(
+      top.map((set) => {
+        if (set.setId >= UPLOADED_SETS) {
+          const name = usernames[set.mapperId] ?? '';
+          return { ...set, creator: name, avatar: name ? { osu: false, id: set.mapperId } : null };
+        }
+        const creator = creators[set.setId];
+        return {
+          ...set,
+          creator: creator?.name ?? '',
+          avatar: creator?.id ? { osu: true, id: creator.id } : null
+        };
+      })
+    )
   );
 }

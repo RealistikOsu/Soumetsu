@@ -80,6 +80,16 @@
     font-size: 13px;
   }
 
+  .wrapped-bar-board {
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+  }
+
   .wrapped-body {
     position: relative;
     display: flex;

@@ -10,7 +10,7 @@ import { casino, commissions, daily, shop, social } from './extras';
 import { pickInteresting } from './interesting';
 import { firstPlacesSet, loadPlays, type MapRecord } from './load';
 import { favouriteMappers } from './mappers';
-import { shownMods, summarisePlays, type Play } from './plays';
+import { modeCounts, playsByBoard, shownMods, summariseBoard, type Play } from './plays';
 import { staff } from './staff';
 
 const PICK_LIST = 50;
@@ -39,12 +39,15 @@ export async function buildSummary(
   const plain = Object.fromEntries(
     Object.entries(maps).map(([md5, map]) => [md5, wrappedMap(map)])
   );
-  const summary = summarisePlays(plays, plain);
+  const groups = playsByBoard(plays);
   const [interesting, firstPlaces, mappers, topPercent, ...extras] = await Promise.all([
     pickInteresting(userId, plays, maps, pick),
     firstPlacesSet(userId, year),
-    favouriteMappers(plays, maps),
-    dedication(year, summary.plays),
+    favouriteMappers(
+      groups.map((group) => group.plays),
+      maps
+    ),
+    dedication(year, plays.length),
     casino(userId, year),
     commissions(userId, year),
     shop(userId, year),
@@ -56,11 +59,12 @@ export async function buildSummary(
     extras;
   return {
     year,
-    ...summary,
+    plays: plays.length,
     dedication: topPercent,
+    boards: groups.map((group, i) => ({ ...summariseBoard(group, plain), mappers: mappers[i] })),
+    modes: modeCounts(plays),
     firstPlaces,
     interesting,
-    mappers,
     casino: casinoSummary,
     commissions: commissionSummary,
     shop: shopSummary,
@@ -157,9 +161,9 @@ async function rebuildRow(userId: number, year: number, row: Row, now: Date) {
   });
 }
 
-// Summaries from before top plays were split by board can't be shown, whoever is looking.
+// Summaries from before everything was split by board can't be shown, whoever is looking.
 const outdated = (row: Row) =>
-  (row.data as unknown as WrappedSummary).boards.some((board) => !board.topPlays);
+  (row.data as unknown as WrappedSummary).boards.some((board) => !board.mostPlayed);
 
 // A dedication count that failed would otherwise stay missing for good once the year is over.
 function needsRebuild(row: Row, year: number, now: Date) {

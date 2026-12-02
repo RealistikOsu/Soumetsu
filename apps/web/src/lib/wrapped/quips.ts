@@ -1,6 +1,6 @@
 import { clock, weekday } from '$lib/format';
 import { modeNames } from '$lib/modes';
-import type { Signal, WrappedSummary } from './types';
+import type { Signal, WrappedView } from './types';
 
 export type Page =
   | 'overview'
@@ -36,19 +36,14 @@ const percent = (part: number, whole: number) => (whole ? Math.round((part / who
 const localHour = (utcHour: number) =>
   (utcHour - Math.round(new Date().getTimezoneOffset() / 60) + 24) % 24;
 
-function overview(s: WrappedSummary) {
+function overview(s: WrappedView) {
   const hour = s.peakHour === null ? null : localHour(s.peakHour);
   if (hour !== null && hour <= 5) return line('overview_night', { plays: s.plays, hour });
   return line('overview_plays', { plays: s.plays });
 }
 
-function top(s: WrappedSummary) {
-  const best = s.boards
-    .flatMap((board) => board.topPlays.slice(0, 1))
-    .reduce<WrappedSummary['boards'][number]['topPlays'][number] | undefined>(
-      (top, play) => (top && top.pp >= play.pp ? top : play),
-      undefined
-    );
+function top(s: WrappedView) {
+  const best = s.topPlays[0];
   const pp = Math.round(best?.pp ?? 0);
   if (best) {
     const at = new Date(best.time * 1000);
@@ -71,7 +66,7 @@ const approachSeconds = (ar: number) =>
 const minutes = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
-function interesting(s: WrappedSummary): Quip {
+function interesting(s: WrappedView): Quip {
   const signals = s.interesting?.signals ?? [];
   const signal = signals.toSorted((a, b) => STRENGTH.indexOf(a.kind) - STRENGTH.indexOf(b.kind))[0];
   const quip: Quip = interestingLine(signal);
@@ -109,13 +104,13 @@ function interestingLine(signal: Signal | undefined) {
   }
 }
 
-function mappers(s: WrappedSummary) {
+function mappers(s: WrappedView) {
   const [mapper] = s.mappers;
   if (mapper) return line('mappers_default', { plays: mapper.plays });
   return line('mappers_artist', { plays: s.artists[0]?.plays ?? 0 });
 }
 
-function mods(s: WrappedSummary): Quip {
+function mods(s: WrappedView): Quip {
   const total = s.boards.reduce((sum, board) => sum + board.plays, 0);
   // Stable boards are rx 0..2, lazer repeats them as 3..5.
   const playsOn = (rx: number) =>
@@ -151,7 +146,7 @@ function rank(rankFrom?: number, rankTo?: number) {
   return line('rank_default');
 }
 
-function casino(s: WrappedSummary): Quip {
+function casino(s: WrappedView): Quip {
   const net = s.casino?.net ?? 0;
   const quip: Quip =
     net < 0
@@ -164,18 +159,18 @@ function casino(s: WrappedSummary): Quip {
   return quip;
 }
 
-function commissions(s: WrappedSummary) {
+function commissions(s: WrappedView) {
   if (s.commissions?.days) return line('commissions_default', { days: s.commissions.days });
   return line('commissions_shop', { coins: s.shop?.spent ?? 0 });
 }
 
-function daily(s: WrappedSummary) {
+function daily(s: WrappedView) {
   const { days = 0, streak = 0 } = s.daily ?? {};
   if (streak >= 7) return line('daily_streak', { days: streak });
   return line('daily_default', { days });
 }
 
-function social(s: WrappedSummary): Quip {
+function social(s: WrappedView): Quip {
   const { nameChanges = 0, commentsWritten = 0, commentsReceived = 0 } = s.social ?? {};
   const quip: Quip =
     nameChanges > 0
@@ -187,14 +182,14 @@ function social(s: WrappedSummary): Quip {
   return quip;
 }
 
-function nominator(s: WrappedSummary) {
+function nominator(s: WrappedView) {
   const { ranked = 0, loved = 0, unranked = 0 } = s.staff?.nominator ?? {};
   if (ranked > 0) return line('staff_nominator_default', { sets: ranked });
   if (loved > 0) return line('staff_nominator_loved', { sets: loved });
   return line('staff_nominator_unranked', { sets: unranked });
 }
 
-function moderator(s: WrappedSummary) {
+function moderator(s: WrappedView) {
   const restrictions = s.staff?.moderator?.restrictions ?? 0;
   if (restrictions > 0) return line('staff_moderator_default', { count: restrictions });
   return line('staff_moderator_quiet');
@@ -204,7 +199,7 @@ function moderator(s: WrappedSummary) {
 // m[key](params), and extra as a smaller second line.
 export function quipFor(
   page: Page,
-  s: WrappedSummary,
+  s: WrappedView,
   ranks: { rankFrom?: number; rankTo?: number } = {}
 ): Quip {
   switch (page) {

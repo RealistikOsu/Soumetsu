@@ -4,10 +4,10 @@
   import { number, signed } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { CasinoSummary, WrappedSummary } from '$lib/wrapped/types';
+  import type { CasinoSummary, WrappedView } from '$lib/wrapped/types';
   import Quip from './Quip.svelte';
 
-  let { summary, casino }: { summary: WrappedSummary; casino: CasinoSummary } = $props();
+  let { summary, casino }: { summary: WrappedView; casino: CasinoSummary } = $props();
 </script>
 
 <h1 class="wrapped-title"><small>{summary.year}</small>{m.wrapped_page_casino()}</h1>

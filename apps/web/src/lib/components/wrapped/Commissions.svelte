@@ -2,11 +2,11 @@
   import { number } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { WrappedSummary } from '$lib/wrapped/types';
+  import type { WrappedView } from '$lib/wrapped/types';
   import Count from './Count.svelte';
   import Quip from './Quip.svelte';
 
-  let { summary }: { summary: WrappedSummary } = $props();
+  let { summary }: { summary: WrappedView } = $props();
 
   const commissions = $derived(summary.commissions);
   const shop = $derived(summary.shop);

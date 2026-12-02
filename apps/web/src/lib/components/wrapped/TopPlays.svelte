@@ -2,50 +2,27 @@
   import { coverUrl } from '$lib/assets';
   import { scoreUrl } from '$lib/api/lazerScores';
   import { dayMonth, number } from '$lib/format';
-  import { modeNames, relaxNames } from '$lib/modes';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { WrappedBoard, WrappedSummary } from '$lib/wrapped/types';
+  import type { WrappedView } from '$lib/wrapped/types';
   import CoverStrip from './CoverStrip.svelte';
   import MapTitle from './MapTitle.svelte';
   import Quip from './Quip.svelte';
-  import WrappedTabs from './WrappedTabs.svelte';
 
   let {
     summary,
-    boards,
-    board = $bindable(0),
     selected = $bindable(0)
   }: {
-    summary: WrappedSummary;
-    // Only the boards with a top play, so every tab has something to show.
-    boards: WrappedBoard[];
-    board?: number;
+    summary: WrappedView;
     selected?: number;
   } = $props();
 
-  const plays = $derived(boards[board].topPlays);
+  const plays = $derived(summary.topPlays);
   const play = $derived(plays[selected]);
   const [rx, scoreId] = $derived(play.ref.split(':').map(Number));
-  const tabs = $derived(
-    boards.map((b, i) => ({ id: String(i), label: `${modeNames[b.mode]} ${relaxNames[b.rx]}` }))
-  );
 </script>
 
 <h1 class="wrapped-title"><small>{summary.year}</small>{m.wrapped_page_top()}</h1>
-
-{#if tabs.length > 1}
-  <WrappedTabs
-    {tabs}
-    bind:active={
-      () => String(board),
-      (id) => {
-        board = Number(id);
-        selected = 0;
-      }
-    }
-  />
-{/if}
 
 <CoverStrip
   images={plays.map((p) => coverUrl(p.map.setId, 'card'))}

@@ -4,7 +4,7 @@
   import { dayMonth, decimal, length, number } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { InterestingPlay, Signal, WrappedSummary } from '$lib/wrapped/types';
+  import type { InterestingPlay, Signal, WrappedView } from '$lib/wrapped/types';
   import Count from './Count.svelte';
   import MapTitle from './MapTitle.svelte';
   import PickPlay from './PickPlay.svelte';
@@ -17,7 +17,7 @@
     userId,
     onpick
   }: {
-    summary: WrappedSummary;
+    summary: WrappedView;
     play: InterestingPlay;
     owner: boolean;
     userId: number;

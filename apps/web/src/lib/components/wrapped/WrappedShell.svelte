@@ -22,13 +22,16 @@
     year,
     userId,
     children,
-    backdrop
+    backdrop,
+    bar
   }: {
     pages: PageInfo[];
     year: number;
     userId: number;
     children: Snippet<[WrappedPage]>;
     backdrop?: Snippet<[WrappedPage]>;
+    // Controls that sit in the top bar next to Share.
+    bar?: Snippet;
   } = $props();
 
   const titles: Record<WrappedPage, () => string> = {
@@ -144,6 +147,7 @@
     <a class="logo" href="/"><img src="/img/logo.png" alt="RealistikOsu" /></a>
     <span>{m.wrapped_title({ year })}</span>
     <div class="wrapped-actions">
+      {@render bar?.()}
       <button class="btn btn-blue" type="button" onclick={copyLink}>
         {copied ? m.wrapped_copied() : m.wrapped_share()}
       </button>

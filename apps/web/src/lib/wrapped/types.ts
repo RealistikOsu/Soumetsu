@@ -94,26 +94,17 @@ export interface StaffSummary {
   } | null;
 }
 
+// Everything worked out from plays is per board, so Vanilla, Relax and Autopilot don't mix.
 export interface WrappedBoard {
   mode: number;
   rx: number;
   plays: number;
+  seconds: number;
   // Weighted like the profile's: each map's best pass, by pp, 0.95 per place.
   accuracy: number;
-  topPlays: WrappedPlay[];
-}
-
-export interface WrappedSummary {
-  year: number;
-  plays: number;
-  seconds: number;
-  dedication: number | null;
   peakHour: number | null;
-  boards: WrappedBoard[];
-  modes: [number, number, number, number];
   mods: { combo: string; plays: number }[];
-  firstPlaces: number;
-  interesting: InterestingPlay | null;
+  topPlays: WrappedPlay[];
   mostPlayed: { map: WrappedMap; plays: number; bestAccuracy: number }[];
   mappers: {
     name: string;
@@ -124,6 +115,17 @@ export interface WrappedSummary {
     avatar: MapperAvatar | null;
   }[];
   artists: { name: string; plays: number; bestPp: number; cover: number }[];
+}
+
+export interface WrappedSummary {
+  year: number;
+  // Every board's plays together, which is what dedication ranks.
+  plays: number;
+  dedication: number | null;
+  boards: WrappedBoard[];
+  modes: [number, number, number, number];
+  firstPlaces: number;
+  interesting: InterestingPlay | null;
   casino: CasinoSummary | null;
   commissions: CommissionSummary | null;
   shop: ShopSummary | null;
@@ -131,3 +133,25 @@ export interface WrappedSummary {
   social: SocialSummary | null;
   staff: StaffSummary | null;
 }
+
+// The pages read one board's numbers in place of the year's.
+export type WrappedView = WrappedSummary & WrappedBoard;
+
+export const EMPTY_BOARD: WrappedBoard = {
+  mode: 0,
+  rx: 0,
+  plays: 0,
+  seconds: 0,
+  accuracy: 0,
+  peakHour: null,
+  mods: [],
+  topPlays: [],
+  mostPlayed: [],
+  mappers: [],
+  artists: []
+};
+
+export const viewOf = (summary: WrappedSummary, board: number): WrappedView => ({
+  ...summary,
+  ...(summary.boards[board] ?? EMPTY_BOARD)
+});

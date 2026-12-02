@@ -2,7 +2,14 @@ import { afterAll, describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { quipFor, type Page, type Quip } from './quips';
-import type { InterestingPlay, Signal, WrappedPlay, WrappedSummary } from './types';
+import {
+  EMPTY_BOARD,
+  type InterestingPlay,
+  type Signal,
+  type WrappedBoard,
+  type WrappedPlay,
+  type WrappedView
+} from './types';
 
 // Times are shown in the viewer's zone, so pin it; the Tokyo test switches it on purpose. Test files
 // share a process, so the zone goes back afterwards.
@@ -48,22 +55,25 @@ const THURSDAY_1441 = Date.UTC(2026, 2, 12, 14, 41) / 1000;
 const THURSDAY_1700 = Date.UTC(2026, 2, 12, 17, 0) / 1000;
 const SATURDAY_1200 = Date.UTC(2026, 2, 14, 12, 0) / 1000;
 
-const board = (mode: number, rx: number, plays: number, topPlays: WrappedPlay[] = []) => ({
+const board = (mode: number, rx: number, plays: number): WrappedBoard => ({
+  ...EMPTY_BOARD,
   mode,
   rx,
-  plays,
-  accuracy: 97.84,
-  topPlays
+  plays
 });
 
-function summary(over: Partial<WrappedSummary> = {}): WrappedSummary {
+function summary(over: Partial<WrappedView> = {}): WrappedView {
   return {
     year: 2026,
+    mode: 0,
+    rx: 0,
     plays: 4212,
+    accuracy: 97.84,
+    topPlays: [play(588, SATURDAY_1200)],
     seconds: 219_600,
     dedication: 4,
     peakHour: 20,
-    boards: [board(0, 0, 4212, [play(588, SATURDAY_1200)])],
+    boards: [board(0, 0, 4212)],
     modes: [4212, 0, 0, 0],
     mods: [{ combo: 'HDDT', plays: 1600 }],
     firstPlaces: 37,
@@ -105,9 +115,9 @@ function summary(over: Partial<WrappedSummary> = {}): WrappedSummary {
   };
 }
 
-const topped = (plays: WrappedPlay[]) => summary({ boards: [board(0, 0, 4212, plays)] });
+const topped = (topPlays: WrappedPlay[]) => summary({ topPlays });
 
-const social = (over: Partial<NonNullable<WrappedSummary['social']>>) =>
+const social = (over: Partial<NonNullable<WrappedView['social']>>) =>
   summary({ social: { ...summary().social!, ...over } });
 
 describe('overview', () => {
@@ -495,7 +505,7 @@ describe('messages', () => {
     ) as Record<string, unknown>;
 
   // Every branch above, so the set of keys reached is every key quipFor can return.
-  const cases: [Page, WrappedSummary, { rankFrom?: number; rankTo?: number }?][] = [
+  const cases: [Page, WrappedView, { rankFrom?: number; rankTo?: number }?][] = [
     ['overview', summary({ peakHour: 3 })],
     ['overview', summary()],
     ['top', topped([play(588, THURSDAY_1441)])],
@@ -512,7 +522,7 @@ describe('messages', () => {
         [{ kind: 'first' }],
         []
       ] as Signal[][]
-    ).map((signals): [Page, WrappedSummary] => [
+    ).map((signals): [Page, WrappedView] => [
       'interesting',
       summary({ interesting: interesting(signals) })
     ]),

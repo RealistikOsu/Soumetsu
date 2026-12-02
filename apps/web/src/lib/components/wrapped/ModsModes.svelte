@@ -3,10 +3,10 @@
   import { modeNames, relaxNames } from '$lib/modes';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { WrappedSummary } from '$lib/wrapped/types';
+  import type { WrappedView } from '$lib/wrapped/types';
   import Quip from './Quip.svelte';
 
-  let { summary }: { summary: WrappedSummary } = $props();
+  let { summary }: { summary: WrappedView } = $props();
 
   const colours = [
     'var(--blue)',

@@ -3,7 +3,7 @@
   import { number } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { WrappedSummary } from '$lib/wrapped/types';
+  import type { WrappedView } from '$lib/wrapped/types';
   import CoverStrip from './CoverStrip.svelte';
   import MapTitle from './MapTitle.svelte';
   import Quip from './Quip.svelte';
@@ -12,7 +12,7 @@
     summary,
     selected = $bindable(0)
   }: {
-    summary: WrappedSummary;
+    summary: WrappedView;
     selected?: number;
   } = $props();
 

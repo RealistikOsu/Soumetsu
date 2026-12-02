@@ -7,7 +7,7 @@
   import { dayMonth, fromIso, monthName, number } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { StaffSummary, WrappedSummary } from '$lib/wrapped/types';
+  import type { StaffSummary, WrappedView } from '$lib/wrapped/types';
   import Count from './Count.svelte';
   import Quip from './Quip.svelte';
   import WrappedTabs from './WrappedTabs.svelte';
@@ -17,7 +17,7 @@
     staff,
     tab = $bindable()
   }: {
-    summary: WrappedSummary;
+    summary: WrappedView;
     staff: StaffSummary;
     tab: StaffTab;
   } = $props();

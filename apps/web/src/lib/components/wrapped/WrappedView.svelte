@@ -2,8 +2,9 @@
   import { query } from '$lib/api/query.svelte';
   import { profileHistory, type ProfileHistory } from '$lib/api/v1';
   import type { WrappedResponse } from '$lib/api/wrapped';
-  import { isLazer } from '$lib/modes';
-  import type { InterestingPlay } from '$lib/wrapped/types';
+  import { isLazer, modeNames, relaxNames } from '$lib/modes';
+  import { m } from '$lib/paraglide/messages';
+  import { viewOf, type InterestingPlay } from '$lib/wrapped/types';
   import { inYear } from '$lib/wrapped/year';
   import Backdrop from './Backdrop.svelte';
   import Casino from './Casino.svelte';
@@ -33,16 +34,19 @@
 
   // undefined until the owner picks another play; the saved pick then stands in for the loaded one.
   let picked = $state.raw<InterestingPlay | null | undefined>(undefined);
+  let board = $state(0);
   const summary = $derived(
-    picked !== undefined ? { ...loaded.summary, interesting: picked } : loaded.summary
+    viewOf(
+      picked !== undefined ? { ...loaded.summary, interesting: picked } : loaded.summary,
+      board
+    )
   );
-  const main = $derived(summary.boards[0]);
 
   // The statistics service only runs behind nginx and refuses restricted or long inactive players, so a
   // failure just means there's no rank history to show.
   const rankHistory = query<ProfileHistory | null>((signal) =>
-    !isLazer(main.rx)
-      ? profileHistory('rank', id, main.mode, main.rx, signal).catch(() => null)
+    summary.plays > 0 && !isLazer(summary.rx)
+      ? profileHistory('rank', id, summary.mode, summary.rx, signal).catch(() => null)
       : Promise.resolve(null)
   );
   const mainHistory = $derived(
@@ -56,8 +60,8 @@
 
   // Held here rather than in the pages, which remount on every flip, so the cover behind a list page
   // follows what's selected and coming back to a page finds it as it was left.
-  const selected = $state({ topBoard: 0, top: 0, maps: 0, mappers: 0, artists: 0 });
-  const topBoards = $derived(summary.boards.filter((board) => board.topPlays.length));
+  const selected = $state({ top: 0, maps: 0, mappers: 0, artists: 0 });
+
   let mapperChoice = $state<MapperTab | null>(null);
   const mapperTab = $derived<MapperTab>(
     mapperChoice ?? (summary.mappers.length ? 'mappers' : 'artists')
@@ -66,6 +70,13 @@
   const staffTab = $derived<StaffTab>(
     staffChoice ?? (summary.staff?.nominator ? 'nominator' : 'moderator')
   );
+
+  // Every list differs on another board, so what was picked on them starts over.
+  function pickBoard(index: number) {
+    board = index;
+    selected.top = selected.maps = selected.mappers = selected.artists = 0;
+    mapperChoice = null;
+  }
 
   const accents: Record<WrappedPage, string> = {
     overview: 'var(--orange)',
@@ -86,9 +97,7 @@
   const pages = $derived.by(() => {
     const s = summary;
     const list: [WrappedPage, number | null][] = [['overview', null]];
-    if (topBoards.length) {
-      list.push(['top', topBoards[selected.topBoard].topPlays[selected.top].map.setId]);
-    }
+    if (s.topPlays.length) list.push(['top', s.topPlays[selected.top].map.setId]);
     if (s.interesting) list.push(['interesting', s.interesting.map.setId]);
     if (s.mostPlayed.length) list.push(['maps', s.mostPlayed[selected.maps].map.setId]);
     if (s.mappers.length || s.artists.length) {
@@ -110,19 +119,28 @@
 </script>
 
 <WrappedShell {pages} {year} userId={id}>
+  {#snippet bar()}
+    {#if loaded.summary.boards.length > 1}
+      <select
+        class="wrapped-bar-board"
+        aria-label={m.wrapped_board()}
+        value={board}
+        onchange={(event) => pickBoard(Number(event.currentTarget.value))}
+      >
+        {#each loaded.summary.boards as b, i (i)}
+          <option value={i}>{modeNames[b.mode]} {relaxNames[b.rx]}</option>
+        {/each}
+      </select>
+    {/if}
+  {/snippet}
   {#snippet backdrop(shown)}
     <Backdrop page={shown} {summary} rank={rankPoints} {staffTab} />
   {/snippet}
   {#snippet children(shown)}
     {#if shown === 'overview'}
-      <Overview {summary} user={loaded.user} {mainHistory} />
+      <Overview {summary} user={loaded.user} history={mainHistory} />
     {:else if shown === 'top'}
-      <TopPlays
-        {summary}
-        boards={topBoards}
-        bind:board={selected.topBoard}
-        bind:selected={selected.top}
-      />
+      <TopPlays {summary} bind:selected={selected.top} />
     {:else if shown === 'interesting' && summary.interesting}
       <Interesting
         {summary}

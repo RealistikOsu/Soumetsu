@@ -8,7 +8,7 @@
   import { m } from '$lib/paraglide/messages';
   import { mapperImage } from '$lib/wrapped/mapper';
   import { quipFor } from '$lib/wrapped/quips';
-  import type { WrappedSummary } from '$lib/wrapped/types';
+  import type { WrappedView } from '$lib/wrapped/types';
   import CoverStrip from './CoverStrip.svelte';
   import Quip from './Quip.svelte';
   import WrappedTabs from './WrappedTabs.svelte';
@@ -18,7 +18,7 @@
     tab = $bindable(),
     selected = $bindable()
   }: {
-    summary: WrappedSummary;
+    summary: WrappedView;
     tab: MapperTab;
     // The pick within the shown tab.
     selected: number;
