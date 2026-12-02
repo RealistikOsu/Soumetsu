@@ -1,0 +1,627 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "wrapped_title": "Wrapped {year}",
+  "wrapped_your_year": "Your year on RealistikOsu",
+  "wrapped_share": "Share",
+  "wrapped_copied": "Link copied",
+  "wrapped_close": "Close",
+  "wrapped_prev": "Previous page",
+  "wrapped_next": "Next page",
+  "wrapped_empty": "Nothing to wrap this year.",
+  "wrapped_banner": "Your {year} Wrapped is here.",
+  "wrapped_banner_open": "Have a look",
+  "wrapped_menu": "Wrapped {year}",
+  "wrapped_profile_button": "Wrapped {year}",
+  "wrapped_page_overview": "Overview",
+  "wrapped_page_top": "Top plays",
+  "wrapped_page_interesting": "Most interesting play",
+  "wrapped_page_maps": "Most played maps",
+  "wrapped_page_mappers": "Mappers and artists",
+  "wrapped_page_mods": "Mods and modes",
+  "wrapped_page_rank": "Rank",
+  "wrapped_page_casino": "Casino",
+  "wrapped_page_commissions": "Commissions and shop",
+  "wrapped_page_daily": "Daily challenge",
+  "wrapped_page_social": "Social",
+  "wrapped_page_staff": "Staff",
+  "wrapped_stat_dedication": "Dedication",
+  "wrapped_dedication_value": "top {percent}%",
+  "wrapped_stat_plays": "Plays",
+  "wrapped_stat_time": "Time played",
+  "wrapped_hours": "{hours} h",
+  "wrapped_stat_accuracy_avg": "Average accuracy",
+  "wrapped_stat_best_play": "Best play",
+  "wrapped_stat_rank": "Rank",
+  "wrapped_stat_first_places": "First places",
+  "wrapped_stat_casino": "Casino",
+  "wrapped_favourite_mappers": "Favourite mappers",
+  "wrapped_stat_pp": "pp",
+  "wrapped_stat_accuracy": "Accuracy",
+  "wrapped_stat_set_on": "Set on",
+  "wrapped_stat_ar": "Approach rate",
+  "wrapped_stat_od": "Overall difficulty",
+  "wrapped_stat_cs": "Circle size",
+  "wrapped_stat_length": "For",
+  "wrapped_stat_passed_by": "Passed by",
+  "wrapped_players": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} player",
+        "countPlural=other": "{countText} players"
+      }
+    }
+  ],
+  "wrapped_stat_usual": "Your usual",
+  "wrapped_stat_leaderboard": "Leaderboard",
+  "wrapped_picked_auto": "Picked automatically. Wrong one?",
+  "wrapped_picked_own": "You picked this one.",
+  "wrapped_pick_another": "Pick another play",
+  "wrapped_pick_only_you": "Only you see this button.",
+  "wrapped_pick_title": "Pick a play",
+  "wrapped_pick_empty": "No passes to pick from.",
+  "wrapped_stat_best_accuracy": "Best accuracy",
+  "wrapped_tab_mappers": "Mappers",
+  "wrapped_tab_artists": "Artists",
+  "wrapped_mapper_maps": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Mapped {countText} map you played",
+        "countPlural=other": "Mapped {countText} different maps you played"
+      }
+    }
+  ],
+  "wrapped_stat_avg_accuracy": "Avg accuracy",
+  "wrapped_stat_favourite_mods": "Favourite mods",
+  "wrapped_stat_on": "On",
+  "wrapped_of_plays": "of plays",
+  "wrapped_stat_modes": "Modes",
+  "wrapped_stat_tried_once": "Tried once",
+  "wrapped_plays_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} play",
+        "countPlural=other": "{countText} plays"
+      }
+    }
+  ],
+  "wrapped_no_mods": "No mods",
+  "wrapped_stat_start": "Start",
+  "wrapped_stat_now": "Now",
+  "wrapped_stat_peak": "Peak",
+  "wrapped_stat_biggest_jump": "Biggest jump",
+  "wrapped_rank_peak": "peak #{rank}",
+  "wrapped_stat_coins_bet": "Coins bet",
+  "wrapped_stat_net": "Net",
+  "wrapped_stat_biggest_win": "Biggest win",
+  "wrapped_stat_games": "Games played",
+  "wrapped_games_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} game",
+        "countPlural=other": "{countText} games"
+      }
+    }
+  ],
+  "wrapped_stat_commission_days": "Commission days done",
+  "wrapped_stat_longest_streak": "Longest streak",
+  "wrapped_days_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} day",
+        "countPlural=other": "{countText} days"
+      }
+    }
+  ],
+  "wrapped_stat_points": "Points",
+  "wrapped_stat_shop_spent": "Coins spent in shop",
+  "wrapped_stat_days_cleared": "Days cleared",
+  "wrapped_stat_best_streak": "Best streak",
+  "wrapped_stat_top10": "Top 10%",
+  "wrapped_stat_top50": "Top 50%",
+  "wrapped_times_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} time",
+        "countPlural=other": "{countText} times"
+      }
+    }
+  ],
+  "wrapped_daily_client": [
+    {
+      "declarations": [
+        "input count",
+        "input client",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{client} {countText} day",
+        "countPlural=other": "{client} {countText} days"
+      }
+    }
+  ],
+  "wrapped_stat_clan": "Clan",
+  "wrapped_stat_comments_written": "Comments written",
+  "wrapped_stat_comments_received": "Comments on your profile",
+  "wrapped_stat_name_changes": "Name changes",
+  "wrapped_stat_maps_uploaded": "Maps uploaded",
+  "wrapped_tab_nominator": "Nominator",
+  "wrapped_tab_moderator": "Moderator",
+  "wrapped_stat_sets_ranked": "Sets ranked",
+  "wrapped_stat_sets_loved": "Sets loved",
+  "wrapped_stat_unranked": "Unranked",
+  "wrapped_stat_busiest_day": "Busiest day",
+  "wrapped_sets_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} set",
+        "countPlural=other": "{countText} sets"
+      }
+    }
+  ],
+  "wrapped_most_played_ranked": "Most played map you ranked",
+  "wrapped_stat_restrictions": "Restrictions",
+  "wrapped_stat_rollbacks": "Rollbacks",
+  "wrapped_stat_comments_wiped": "Comments wiped",
+  "wrapped_stat_names_changed": "Names changed",
+  "wrapped_stat_accounts_edited": "Accounts edited",
+  "wrapped_stat_busiest_month": "Busiest month",
+  "wrapped_quip_overview_plays": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} play this year. Your keyboard has seen things.",
+        "playsPlural=other": "{playsText} plays this year. Your keyboard has seen things."
+      }
+    }
+  ],
+  "wrapped_quip_overview_night": [
+    {
+      "declarations": [
+        "input plays",
+        "input hour",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural", "hour"],
+      "match": {
+        "playsPlural=one, hour=0": "{playsText} play and your peak hour was midnight. Sleep is a skill issue.",
+        "playsPlural=one, hour=*": "{playsText} play and your peak hour was {hour}am. Sleep is a skill issue.",
+        "playsPlural=other, hour=0": "{playsText} plays and your peak hour was midnight. Sleep is a skill issue.",
+        "playsPlural=other, hour=*": "{playsText} plays and your peak hour was {hour}am. Sleep is a skill issue."
+      }
+    }
+  ],
+  "wrapped_quip_top_work": [
+    {
+      "declarations": [
+        "input pp",
+        "input at",
+        "local ppText = pp: number",
+        "local clock = at: datetime hour=numeric minute=2-digit timeZone=UTC",
+        "local day = at: datetime weekday=long timeZone=UTC"
+      ],
+      "selectors": ["ppText"],
+      "match": {
+        "ppText=*": "{ppText}pp at {clock} on a {day}. Weren't you supposed to be at work?"
+      }
+    }
+  ],
+  "wrapped_quip_top_default": [
+    {
+      "declarations": ["input pp", "local ppText = pp: number"],
+      "selectors": ["ppText"],
+      "match": {
+        "ppText=*": "{ppText}pp on one play. Screenshot it before the next pp rework."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_ar": [
+    {
+      "declarations": ["input ar", "local arText = ar: number"],
+      "selectors": ["arText"],
+      "match": {
+        "arText=*": "AR {arText}. The circles showed up before you finished reading the title."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_ar_high": [
+    {
+      "declarations": ["input ar", "local arText = ar: number"],
+      "selectors": ["arText"],
+      "match": {
+        "arText=*": "AR {arText}. The circles were gone before your eyes got there."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_od": [
+    {
+      "declarations": ["input od", "local odText = od: number"],
+      "selectors": ["odText"],
+      "match": {
+        "odText=*": "OD {odText}. The timing window was more of a suggestion."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_cs": [
+    {
+      "declarations": ["input cs", "local csText = cs: number"],
+      "selectors": ["csText"],
+      "match": {
+        "csText=*": "CS {csText}. Nobody picks that circle size by accident."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_rare": [
+    {
+      "declarations": [
+        "input passes",
+        "local passesPlural = passes: plural",
+        "local passesText = passes: number"
+      ],
+      "selectors": ["passesPlural"],
+      "match": {
+        "passesPlural=one": "Only {passesText} player has ever passed this. Guess who.",
+        "passesPlural=other": "Only {passesText} players have ever passed this. You're one of them."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_length": "{length} of one map, start to finish. Hope you stretched first.",
+  "wrapped_quip_interesting_harder": [
+    {
+      "declarations": ["input stars", "local starsText = stars: number"],
+      "selectors": ["starsText"],
+      "match": {
+        "starsText=*": "+{starsText}★ over your usual. Someone was feeling brave."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_first": "Still #1 on this map. Nobody's taken it off you yet.",
+  "wrapped_quip_interesting_default": "Nothing weird about it, which is weird for this page.",
+  "wrapped_quip_maps_default": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} play on one map. You know it better than the mapper does.",
+        "playsPlural=other": "{playsText} plays on one map. You know it better than the mapper does."
+      }
+    }
+  ],
+  "wrapped_quip_mappers_default": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} play on their maps. At this point just send them a friend request.",
+        "playsPlural=other": "{playsText} plays on their maps. At this point just send them a friend request."
+      }
+    }
+  ],
+  "wrapped_quip_mappers_artist": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} play of one artist's songs. Ask them for a backstage pass.",
+        "playsPlural=other": "{playsText} plays of one artist's songs. Ask them for a backstage pass."
+      }
+    }
+  ],
+  "wrapped_quip_mods_relax": [
+    {
+      "declarations": ["input share", "local shareText = share: number"],
+      "selectors": ["shareText"],
+      "match": {
+        "shareText=*": "{shareText}% Relax. Your Z and X keys are still in mint condition."
+      }
+    }
+  ],
+  "wrapped_quip_mods_default": [
+    {
+      "declarations": ["input share", "input combo", "local shareText = share: number"],
+      "selectors": ["shareText"],
+      "match": {
+        "shareText=*": "{combo} on {shareText}% of your plays. Creature of habit."
+      }
+    }
+  ],
+  "wrapped_quip_mods_nomod": [
+    {
+      "declarations": ["input share", "local shareText = share: number"],
+      "selectors": ["shareText"],
+      "match": {
+        "shareText=*": "No mods on {shareText}% of your plays. Every map just as the mapper intended."
+      }
+    }
+  ],
+  "wrapped_quip_mods_tried": [
+    {
+      "declarations": [
+        "input plays",
+        "input mode",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{mode}: {playsText} play. You had a look and went back.",
+        "playsPlural=other": "{mode}: {playsText} plays. You had a look and went back."
+      }
+    }
+  ],
+  "wrapped_quip_rank_up": [
+    {
+      "declarations": [
+        "input places",
+        "local placesPlural = places: plural",
+        "local placesText = places: number"
+      ],
+      "selectors": ["placesPlural"],
+      "match": {
+        "placesPlural=one": "Up {placesText} place. Everyone you passed has been notified.",
+        "placesPlural=other": "Up {placesText} places. Everyone you passed has been notified."
+      }
+    }
+  ],
+  "wrapped_quip_rank_default": "Rank didn't go up this year. We're blaming the pp rework.",
+  "wrapped_quip_casino_lost": [
+    {
+      "declarations": [
+        "input coins",
+        "local coinsPlural = coins: plural",
+        "local coinsText = coins: number"
+      ],
+      "selectors": ["coinsPlural"],
+      "match": {
+        "coinsPlural=one": "{coinsText} coin went to RealistikBot. It bought itself a supporter tag with it.",
+        "coinsPlural=other": "{coinsText} coins went to RealistikBot. It bought itself a supporter tag with them."
+      }
+    }
+  ],
+  "wrapped_quip_casino_won": [
+    {
+      "declarations": [
+        "input coins",
+        "local coinsPlural = coins: plural",
+        "local coinsText = coins: number"
+      ],
+      "selectors": ["coinsPlural"],
+      "match": {
+        "coinsPlural=one": "You took {coinsText} coin off RealistikBot. It's still not over it.",
+        "coinsPlural=other": "You took {coinsText} coins off RealistikBot. It's still not over it."
+      }
+    }
+  ],
+  "wrapped_quip_casino_even": "Dead even with RealistikBot. All that gambling for nothing.",
+  "wrapped_quip_casino_mines": [
+    {
+      "declarations": [
+        "input games",
+        "local gamesPlural = games: plural",
+        "local gamesText = games: number"
+      ],
+      "selectors": ["gamesPlural"],
+      "match": {
+        "gamesPlural=one": "{gamesText} game of Mines. The next tile was not, in fact, safe.",
+        "gamesPlural=other": "{gamesText} games of Mines. The next tile was not, in fact, safe."
+      }
+    }
+  ],
+  "wrapped_quip_commissions_default": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural",
+        "local daysText = days: number"
+      ],
+      "selectors": ["daysPlural"],
+      "match": {
+        "daysPlural=one": "{daysText} day of homework from an osu! server. Your teachers could never.",
+        "daysPlural=other": "{daysText} days of homework from an osu! server. Your teachers could never."
+      }
+    }
+  ],
+  "wrapped_quip_commissions_shop": [
+    {
+      "declarations": [
+        "input coins",
+        "local coinsPlural = coins: plural",
+        "local coinsText = coins: number"
+      ],
+      "selectors": ["coinsPlural"],
+      "match": {
+        "coinsPlural=one": "{coinsText} coin spent in the shop. Looking good isn't cheap.",
+        "coinsPlural=other": "{coinsText} coins spent in the shop. Looking good isn't cheap."
+      }
+    }
+  ],
+  "wrapped_quip_daily_streak": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural",
+        "local daysText = days: number"
+      ],
+      "selectors": ["daysPlural"],
+      "match": {
+        "daysPlural=one": "{daysText} day in a row. Longer than your New Year's resolution lasted.",
+        "daysPlural=other": "{daysText} days in a row. Longer than your New Year's resolution lasted."
+      }
+    }
+  ],
+  "wrapped_quip_daily_default": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural",
+        "local daysText = days: number"
+      ],
+      "selectors": ["daysPlural"],
+      "match": {
+        "daysPlural=one": "{daysText} daily challenge cleared. Everyone starts somewhere.",
+        "daysPlural=other": "{daysText} daily challenges cleared. A map a day keeps the rust away."
+      }
+    }
+  ],
+  "wrapped_quip_social_names": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "One name change. We still know it's you.",
+        "countPlural=other": "{countText} name changes. We still know it's you."
+      }
+    }
+  ],
+  "wrapped_quip_social_comments": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} comment written. Short and sweet.",
+        "countPlural=other": "{countText} comments written. Someone's got opinions."
+      }
+    }
+  ],
+  "wrapped_quip_social_default": "A quiet year in the comments. Lurking counts too.",
+  "wrapped_quip_social_profile": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} comment on your profile. Someone's popular, or in trouble.",
+        "countPlural=other": "{countText} comments on your profile. Someone's popular, or in trouble."
+      }
+    }
+  ],
+  "wrapped_quip_staff_nominator_default": [
+    {
+      "declarations": [
+        "input sets",
+        "local setsPlural = sets: plural",
+        "local setsText = sets: number"
+      ],
+      "selectors": ["setsPlural"],
+      "match": {
+        "setsPlural=one": "{setsText} set ranked. You're welcome, farmers.",
+        "setsPlural=other": "{setsText} sets ranked. You're welcome, farmers."
+      }
+    }
+  ],
+  "wrapped_quip_staff_nominator_loved": [
+    {
+      "declarations": [
+        "input sets",
+        "local setsPlural = sets: plural",
+        "local setsText = sets: number"
+      ],
+      "selectors": ["setsPlural"],
+      "match": {
+        "setsPlural=one": "{setsText} set loved. Someone had to.",
+        "setsPlural=other": "{setsText} sets loved. Someone had to."
+      }
+    }
+  ],
+  "wrapped_quip_staff_nominator_unranked": [
+    {
+      "declarations": [
+        "input sets",
+        "local setsPlural = sets: plural",
+        "local setsText = sets: number"
+      ],
+      "selectors": ["setsPlural"],
+      "match": {
+        "setsPlural=one": "{setsText} set unranked. Tough love.",
+        "setsPlural=other": "{setsText} sets unranked. Tough love."
+      }
+    }
+  ],
+  "wrapped_quip_staff_moderator_default": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "One restriction. Somewhere, someone is still typing \"it was my brother\".",
+        "countPlural=other": "{countText} restrictions. Somewhere, {countText} people are still typing \"it was my brother\"."
+      }
+    }
+  ],
+  "wrapped_quip_staff_moderator_quiet": "No restrictions this year. Everyone behaved. Apparently."
+}

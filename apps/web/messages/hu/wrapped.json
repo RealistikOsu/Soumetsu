@@ -1,0 +1,624 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "wrapped_title": "Wrapped {year}",
+  "wrapped_your_year": "Az éved a RealistikOsu-n",
+  "wrapped_share": "Megosztás",
+  "wrapped_copied": "Link kimásolva",
+  "wrapped_close": "Bezárás",
+  "wrapped_prev": "Előző oldal",
+  "wrapped_next": "Következő oldal",
+  "wrapped_empty": "Idén nincs mit összefoglalni.",
+  "wrapped_banner": "Megjött a Wrapped {year}.",
+  "wrapped_banner_open": "Megnézem",
+  "wrapped_menu": "Wrapped {year}",
+  "wrapped_profile_button": "Wrapped {year}",
+  "wrapped_page_overview": "Áttekintés",
+  "wrapped_page_top": "Legjobb eredmények",
+  "wrapped_page_interesting": "Legérdekesebb eredmény",
+  "wrapped_page_maps": "Legtöbbet játszott mapek",
+  "wrapped_page_mappers": "Mapperek és előadók",
+  "wrapped_page_mods": "Modok és játékmódok",
+  "wrapped_page_rank": "Helyezés",
+  "wrapped_page_casino": "Kaszinó",
+  "wrapped_page_commissions": "Megbízások és bolt",
+  "wrapped_page_daily": "Napi kihívás",
+  "wrapped_page_social": "Közösség",
+  "wrapped_page_staff": "Staff",
+  "wrapped_stat_dedication": "Elhivatottság",
+  "wrapped_dedication_value": "top {percent}%",
+  "wrapped_stat_plays": "Játékok",
+  "wrapped_stat_time": "Játékidő",
+  "wrapped_hours": "{hours} ó",
+  "wrapped_stat_accuracy_avg": "Átlagos pontosság",
+  "wrapped_stat_best_play": "Legjobb eredmény",
+  "wrapped_stat_rank": "Helyezés",
+  "wrapped_stat_first_places": "Első helyek",
+  "wrapped_stat_casino": "Kaszinó",
+  "wrapped_favourite_mappers": "Kedvenc mapperek",
+  "wrapped_stat_pp": "pp",
+  "wrapped_stat_accuracy": "Pontosság",
+  "wrapped_stat_set_on": "Dátum",
+  "wrapped_stat_ar": "Approach rate",
+  "wrapped_stat_od": "Overall difficulty",
+  "wrapped_stat_cs": "Circle size",
+  "wrapped_stat_length": "Hossz",
+  "wrapped_stat_passed_by": "Teljesítette",
+  "wrapped_players": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} játékos",
+        "countPlural=other": "{countText} játékos"
+      }
+    }
+  ],
+  "wrapped_stat_usual": "A szokásosnál",
+  "wrapped_stat_leaderboard": "Ranglista",
+  "wrapped_picked_auto": "Automatikusan választottuk. Nem ez az?",
+  "wrapped_picked_own": "Ezt te választottad.",
+  "wrapped_pick_another": "Válassz másikat",
+  "wrapped_pick_only_you": "Ezt a gombot csak te látod.",
+  "wrapped_pick_title": "Válassz eredményt",
+  "wrapped_pick_empty": "Nincs miből választani.",
+  "wrapped_stat_best_accuracy": "Legjobb pontosság",
+  "wrapped_tab_mappers": "Mapperek",
+  "wrapped_tab_artists": "Előadók",
+  "wrapped_mapper_maps": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} különböző mapját játszottad",
+        "countPlural=other": "{countText} különböző mapját játszottad"
+      }
+    }
+  ],
+  "wrapped_stat_avg_accuracy": "Átl. pontosság",
+  "wrapped_stat_favourite_mods": "Kedvenc modok",
+  "wrapped_stat_on": "Arány",
+  "wrapped_of_plays": "a játékokból",
+  "wrapped_stat_modes": "Játékmódok",
+  "wrapped_stat_tried_once": "Egyszer kipróbálva",
+  "wrapped_plays_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} játék",
+        "countPlural=other": "{countText} játék"
+      }
+    }
+  ],
+  "wrapped_no_mods": "Mod nélkül",
+  "wrapped_stat_start": "Kezdet",
+  "wrapped_stat_now": "Most",
+  "wrapped_stat_peak": "Csúcs",
+  "wrapped_stat_biggest_jump": "Legnagyobb ugrás",
+  "wrapped_rank_peak": "csúcs #{rank}",
+  "wrapped_stat_coins_bet": "Feltett érmék",
+  "wrapped_stat_net": "Egyenleg",
+  "wrapped_stat_biggest_win": "Legnagyobb nyeremény",
+  "wrapped_stat_games": "Lejátszott játékok",
+  "wrapped_games_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} játék",
+        "countPlural=other": "{countText} játék"
+      }
+    }
+  ],
+  "wrapped_stat_commission_days": "Megbízásos napok",
+  "wrapped_stat_longest_streak": "Leghosszabb sorozat",
+  "wrapped_days_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} nap",
+        "countPlural=other": "{countText} nap"
+      }
+    }
+  ],
+  "wrapped_stat_points": "Pontok",
+  "wrapped_stat_shop_spent": "Boltban elköltve",
+  "wrapped_stat_days_cleared": "Teljesített napok",
+  "wrapped_stat_best_streak": "Legjobb sorozat",
+  "wrapped_stat_top10": "Top 10%",
+  "wrapped_stat_top50": "Top 50%",
+  "wrapped_times_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} alkalom",
+        "countPlural=other": "{countText} alkalom"
+      }
+    }
+  ],
+  "wrapped_daily_client": [
+    {
+      "declarations": [
+        "input count",
+        "input client",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{client}: {countText} nap",
+        "countPlural=other": "{client}: {countText} nap"
+      }
+    }
+  ],
+  "wrapped_stat_clan": "Klán",
+  "wrapped_stat_comments_written": "Írt kommentek",
+  "wrapped_stat_comments_received": "Kommentek a profilodon",
+  "wrapped_stat_name_changes": "Névváltások",
+  "wrapped_stat_maps_uploaded": "Feltöltött mapek",
+  "wrapped_tab_nominator": "Nominátor",
+  "wrapped_tab_moderator": "Moderátor",
+  "wrapped_stat_sets_ranked": "Rankolt szettek",
+  "wrapped_stat_sets_loved": "Loved szettek",
+  "wrapped_stat_unranked": "Unrankolva",
+  "wrapped_stat_busiest_day": "Legsűrűbb nap",
+  "wrapped_sets_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} szett",
+        "countPlural=other": "{countText} szett"
+      }
+    }
+  ],
+  "wrapped_most_played_ranked": "A legtöbbet játszott map, amit rankoltál",
+  "wrapped_stat_restrictions": "Korlátozások",
+  "wrapped_stat_rollbacks": "Visszaállítások",
+  "wrapped_stat_comments_wiped": "Törölt kommentek",
+  "wrapped_stat_names_changed": "Megváltoztatott nevek",
+  "wrapped_stat_accounts_edited": "Szerkesztett fiókok",
+  "wrapped_stat_busiest_month": "Legsűrűbb hónap",
+  "wrapped_quip_overview_plays": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} játék idén. A billentyűzeted sok mindent látott már.",
+        "playsPlural=other": "{playsText} játék idén. A billentyűzeted sok mindent látott már."
+      }
+    }
+  ],
+  "wrapped_quip_overview_night": [
+    {
+      "declarations": [
+        "input plays",
+        "input hour",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} játék, és éjjel {hour} órakor játszol a legtöbbet. Az alvás skill issue.",
+        "playsPlural=other": "{playsText} játék, és éjjel {hour} órakor játszol a legtöbbet. Az alvás skill issue."
+      }
+    }
+  ],
+  "wrapped_quip_top_work": [
+    {
+      "declarations": [
+        "input pp",
+        "input at",
+        "local ppText = pp: number",
+        "local clock = at: datetime hour=numeric minute=2-digit timeZone=UTC"
+      ],
+      "selectors": ["ppText"],
+      "match": {
+        "ppText=*": "{ppText}pp egy hétköznap {clock}-kor. Nem dolgoznod kellett volna?"
+      }
+    }
+  ],
+  "wrapped_quip_top_default": [
+    {
+      "declarations": ["input pp", "local ppText = pp: number"],
+      "selectors": ["ppText"],
+      "match": {
+        "ppText=*": "{ppText}pp egyetlen eredményért. Csinálj róla képet, mielőtt jön a következő pp rework."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_ar": [
+    {
+      "declarations": ["input ar", "local arText = ar: number"],
+      "selectors": ["arText"],
+      "match": {
+        "arText=*": "AR {arText}. A körök előbb jelentek meg, mint ahogy végigolvastad volna a címet."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_ar_high": [
+    {
+      "declarations": ["input ar", "local arText = ar: number"],
+      "selectors": ["arText"],
+      "match": {
+        "arText=*": "AR {arText}. A körök eltűntek, mire a szemed odaért."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_od": [
+    {
+      "declarations": ["input od", "local odText = od: number"],
+      "selectors": ["odText"],
+      "match": {
+        "odText=*": "OD {odText}. Az időzítési ablak inkább csak javaslat volt."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_cs": [
+    {
+      "declarations": ["input cs", "local csText = cs: number"],
+      "selectors": ["csText"],
+      "match": {
+        "csText=*": "CS {csText}. Ilyen körméretet senki nem választ véletlenül."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_rare": [
+    {
+      "declarations": [
+        "input passes",
+        "local passesPlural = passes: plural",
+        "local passesText = passes: number"
+      ],
+      "selectors": ["passesPlural"],
+      "match": {
+        "passesPlural=one": "Ezt a mapot csak {passesText} játékos teljesítette. Kitalálod, ki?",
+        "passesPlural=other": "Ezt a mapot csak {passesText} játékos teljesítette. Az egyik te vagy."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_length": "{length} egy mapon, az elejétől a végéig. Remélem, előtte bemelegítettél.",
+  "wrapped_quip_interesting_harder": [
+    {
+      "declarations": ["input stars", "local starsText = stars: number"],
+      "selectors": ["starsText"],
+      "match": {
+        "starsText=*": "+{starsText}★ a szokásosnál. Bátor."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_first": "Még mindig #1 ezen a mapon. Eddig senki nem vette el.",
+  "wrapped_quip_interesting_default": "Semmi furcsa nincs benne, és ezen az oldalon ez elég furcsa.",
+  "wrapped_quip_maps_default": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} játék egyetlen mapon. Már jobban ismered, mint a mapper.",
+        "playsPlural=other": "{playsText} játék egyetlen mapon. Már jobban ismered, mint a mapper."
+      }
+    }
+  ],
+  "wrapped_quip_mappers_default": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} játék egy mapper mapjein. Ideje bejelölni ismerősnek.",
+        "playsPlural=other": "{playsText} játék egy mapper mapjein. Ideje bejelölni ismerősnek."
+      }
+    }
+  ],
+  "wrapped_quip_mappers_artist": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} játék egy előadó dalaira. Kérj tőle backstage belépőt.",
+        "playsPlural=other": "{playsText} játék egy előadó dalaira. Kérj tőle backstage belépőt."
+      }
+    }
+  ],
+  "wrapped_quip_mods_relax": [
+    {
+      "declarations": ["input share", "local shareText = share: number"],
+      "selectors": ["shareText"],
+      "match": {
+        "shareText=*": "{shareText}% Relax. A Z és az X billentyűd még mindig újszerű állapotban van."
+      }
+    }
+  ],
+  "wrapped_quip_mods_default": [
+    {
+      "declarations": ["input share", "input combo", "local shareText = share: number"],
+      "selectors": ["shareText"],
+      "match": {
+        "shareText=*": "{combo} a játékaid {shareText}%-ában. A megszokás nagy úr."
+      }
+    }
+  ],
+  "wrapped_quip_mods_nomod": [
+    {
+      "declarations": ["input share", "local shareText = share: number"],
+      "selectors": ["shareText"],
+      "match": {
+        "shareText=*": "A játékaid {shareText}%-a mod nélkül. Pont úgy, ahogy a mapper megálmodta."
+      }
+    }
+  ],
+  "wrapped_quip_mods_tried": [
+    {
+      "declarations": [
+        "input plays",
+        "input mode",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{mode}: {playsText} játék. Belekóstoltál, aztán visszamentél.",
+        "playsPlural=other": "{mode}: {playsText} játék. Belekóstoltál, aztán visszamentél."
+      }
+    }
+  ],
+  "wrapped_quip_rank_up": [
+    {
+      "declarations": [
+        "input places",
+        "local placesPlural = places: plural",
+        "local placesText = places: number"
+      ],
+      "selectors": ["placesPlural"],
+      "match": {
+        "placesPlural=one": "{placesText} helyet léptél előre. Mindenkit értesítettünk, akit lehagytál.",
+        "placesPlural=other": "{placesText} helyet léptél előre. Mindenkit értesítettünk, akit lehagytál."
+      }
+    }
+  ],
+  "wrapped_quip_rank_default": "Idén nem javult a helyezés. A pp reworkre fogjuk.",
+  "wrapped_quip_casino_lost": [
+    {
+      "declarations": [
+        "input coins",
+        "local coinsPlural = coins: plural",
+        "local coinsText = coins: number"
+      ],
+      "selectors": ["coinsPlural"],
+      "match": {
+        "coinsPlural=one": "{coinsText} érméd RealistikBotnál landolt. Vett belőle magának egy supporter taget.",
+        "coinsPlural=other": "{coinsText} érméd RealistikBotnál landolt. Vett belőle magának egy supporter taget."
+      }
+    }
+  ],
+  "wrapped_quip_casino_won": [
+    {
+      "declarations": [
+        "input coins",
+        "local coinsPlural = coins: plural",
+        "local coinsText = coins: number"
+      ],
+      "selectors": ["coinsPlural"],
+      "match": {
+        "coinsPlural=one": "{coinsText} érmét nyertél RealistikBottól. Még mindig nem tette túl magát rajta.",
+        "coinsPlural=other": "{coinsText} érmét nyertél RealistikBottól. Még mindig nem tette túl magát rajta."
+      }
+    }
+  ],
+  "wrapped_quip_casino_even": "RealistikBottal pont nullán. Ennyi szerencsejáték a semmiért.",
+  "wrapped_quip_casino_mines": [
+    {
+      "declarations": [
+        "input games",
+        "local gamesPlural = games: plural",
+        "local gamesText = games: number"
+      ],
+      "selectors": ["gamesPlural"],
+      "match": {
+        "gamesPlural=one": "{gamesText} kör Aknák. A következő mező mégsem volt biztonságos.",
+        "gamesPlural=other": "{gamesText} kör Aknák. A következő mező mégsem volt biztonságos."
+      }
+    }
+  ],
+  "wrapped_quip_commissions_default": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural",
+        "local daysText = days: number"
+      ],
+      "selectors": ["daysPlural"],
+      "match": {
+        "daysPlural=one": "{daysText} nap házi feladat egy osu! szervertől. A tanáraid csak álmodhatnak ilyenről.",
+        "daysPlural=other": "{daysText} nap házi feladat egy osu! szervertől. A tanáraid csak álmodhatnak ilyenről."
+      }
+    }
+  ],
+  "wrapped_quip_commissions_shop": [
+    {
+      "declarations": [
+        "input coins",
+        "local coinsPlural = coins: plural",
+        "local coinsText = coins: number"
+      ],
+      "selectors": ["coinsPlural"],
+      "match": {
+        "coinsPlural=one": "{coinsText} érmét költöttél a boltban. A jó kinézet nem olcsó.",
+        "coinsPlural=other": "{coinsText} érmét költöttél a boltban. A jó kinézet nem olcsó."
+      }
+    }
+  ],
+  "wrapped_quip_daily_streak": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural",
+        "local daysText = days: number"
+      ],
+      "selectors": ["daysPlural"],
+      "match": {
+        "daysPlural=one": "{daysText} nap egymás után. Tovább, mint ameddig az újévi fogadalmad kitartott.",
+        "daysPlural=other": "{daysText} nap egymás után. Tovább, mint ameddig az újévi fogadalmad kitartott."
+      }
+    }
+  ],
+  "wrapped_quip_daily_default": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural",
+        "local daysText = days: number"
+      ],
+      "selectors": ["daysPlural"],
+      "match": {
+        "daysPlural=one": "{daysText} napi kihívás teljesítve. Valahol mindenki elkezdi.",
+        "daysPlural=other": "{daysText} napi kihívás teljesítve. Napi egy map, és nem rozsdásodsz be."
+      }
+    }
+  ],
+  "wrapped_quip_social_names": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} névváltás. Attól még tudjuk, hogy te vagy az.",
+        "countPlural=other": "{countText} névváltás. Attól még tudjuk, hogy te vagy az."
+      }
+    }
+  ],
+  "wrapped_quip_social_comments": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} megírt komment. Valakinek van véleménye.",
+        "countPlural=other": "{countText} megírt komment. Valakinek van véleménye."
+      }
+    }
+  ],
+  "wrapped_quip_social_default": "Csendes év a kommentekben. A csendes olvasás is számít.",
+  "wrapped_quip_social_profile": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} komment a profilodon. Vagy népszerű vagy, vagy bajban.",
+        "countPlural=other": "{countText} komment a profilodon. Vagy népszerű vagy, vagy bajban."
+      }
+    }
+  ],
+  "wrapped_quip_staff_nominator_default": [
+    {
+      "declarations": [
+        "input sets",
+        "local setsPlural = sets: plural",
+        "local setsText = sets: number"
+      ],
+      "selectors": ["setsPlural"],
+      "match": {
+        "setsPlural=one": "{setsText} rankolt szett. Szívesen, farmerek.",
+        "setsPlural=other": "{setsText} rankolt szett. Szívesen, farmerek."
+      }
+    }
+  ],
+  "wrapped_quip_staff_nominator_loved": [
+    {
+      "declarations": [
+        "input sets",
+        "local setsPlural = sets: plural",
+        "local setsText = sets: number"
+      ],
+      "selectors": ["setsPlural"],
+      "match": {
+        "setsPlural=one": "{setsText} szett Loved-ba. Valakinek ezt is meg kellett csinálnia.",
+        "setsPlural=other": "{setsText} szett Loved-ba. Valakinek ezt is meg kellett csinálnia."
+      }
+    }
+  ],
+  "wrapped_quip_staff_nominator_unranked": [
+    {
+      "declarations": [
+        "input sets",
+        "local setsPlural = sets: plural",
+        "local setsText = sets: number"
+      ],
+      "selectors": ["setsPlural"],
+      "match": {
+        "setsPlural=one": "{setsText} szett unrankolva. Szigorú szeretet.",
+        "setsPlural=other": "{setsText} szett unrankolva. Szigorú szeretet."
+      }
+    }
+  ],
+  "wrapped_quip_staff_moderator_default": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} korlátozás. Valaki valahol még mindig azt gépeli, hogy „a tesóm volt”.",
+        "countPlural=other": "{countText} korlátozás. Valahol {countText} ember még mindig azt gépeli, hogy „a tesóm volt”."
+      }
+    }
+  ],
+  "wrapped_quip_staff_moderator_quiet": "Idén egy korlátozás sem. Mindenki jól viselkedett. Állítólag."
+}

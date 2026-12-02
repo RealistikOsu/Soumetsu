@@ -1,0 +1,684 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "wrapped_title": "Wrapped {year}",
+  "wrapped_your_year": "Твой год на RealistikOsu",
+  "wrapped_share": "Поделиться",
+  "wrapped_copied": "Ссылка скопирована",
+  "wrapped_close": "Закрыть",
+  "wrapped_prev": "Предыдущая страница",
+  "wrapped_next": "Следующая страница",
+  "wrapped_empty": "В этом году подводить нечего.",
+  "wrapped_banner": "Твой Wrapped за {year} готов.",
+  "wrapped_banner_open": "Посмотреть",
+  "wrapped_menu": "Wrapped {year}",
+  "wrapped_profile_button": "Wrapped {year}",
+  "wrapped_page_overview": "Обзор",
+  "wrapped_page_top": "Топ скоры",
+  "wrapped_page_interesting": "Самый интересный скор",
+  "wrapped_page_maps": "Самые играемые карты",
+  "wrapped_page_mappers": "Маперы и исполнители",
+  "wrapped_page_mods": "Моды и режимы",
+  "wrapped_page_rank": "Ранк",
+  "wrapped_page_casino": "Казино",
+  "wrapped_page_commissions": "Задания и магазин",
+  "wrapped_page_daily": "Ежедневный вызов",
+  "wrapped_page_social": "Общение",
+  "wrapped_page_staff": "Стафф",
+  "wrapped_stat_dedication": "Преданность",
+  "wrapped_dedication_value": "топ {percent}%",
+  "wrapped_stat_plays": "Плейкаунт",
+  "wrapped_stat_time": "Время в игре",
+  "wrapped_hours": "{hours} ч",
+  "wrapped_stat_accuracy_avg": "Средняя точность",
+  "wrapped_stat_best_play": "Лучший скор",
+  "wrapped_stat_rank": "Ранк",
+  "wrapped_stat_first_places": "Первые места",
+  "wrapped_stat_casino": "Казино",
+  "wrapped_favourite_mappers": "Любимые маперы",
+  "wrapped_stat_pp": "pp",
+  "wrapped_stat_accuracy": "Точность",
+  "wrapped_stat_set_on": "Дата",
+  "wrapped_stat_ar": "Approach rate",
+  "wrapped_stat_od": "Overall difficulty",
+  "wrapped_stat_cs": "Circle size",
+  "wrapped_stat_length": "Длина",
+  "wrapped_stat_passed_by": "Прошли",
+  "wrapped_players": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} игрок",
+        "countPlural=few": "{countText} игрока",
+        "countPlural=many": "{countText} игроков",
+        "countPlural=other": "{countText} игрока"
+      }
+    }
+  ],
+  "wrapped_stat_usual": "Выше обычного",
+  "wrapped_stat_leaderboard": "Лидерборд",
+  "wrapped_picked_auto": "Выбран автоматически. Не тот?",
+  "wrapped_picked_own": "Твой выбор.",
+  "wrapped_pick_another": "Выбрать другой скор",
+  "wrapped_pick_only_you": "Эту кнопку видно только тебе.",
+  "wrapped_pick_title": "Выбери скор",
+  "wrapped_pick_empty": "Выбирать не из чего.",
+  "wrapped_stat_best_accuracy": "Лучшая точность",
+  "wrapped_tab_mappers": "Маперы",
+  "wrapped_tab_artists": "Исполнители",
+  "wrapped_mapper_maps": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} карта от этого мапера",
+        "countPlural=few": "{countText} карты от этого мапера",
+        "countPlural=many": "{countText} карт от этого мапера",
+        "countPlural=other": "{countText} карты от этого мапера"
+      }
+    }
+  ],
+  "wrapped_stat_avg_accuracy": "Ср. точность",
+  "wrapped_stat_favourite_mods": "Любимые моды",
+  "wrapped_stat_on": "Доля",
+  "wrapped_of_plays": "игр",
+  "wrapped_stat_modes": "Режимы",
+  "wrapped_stat_tried_once": "Попробовано разок",
+  "wrapped_plays_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} игра",
+        "countPlural=few": "{countText} игры",
+        "countPlural=many": "{countText} игр",
+        "countPlural=other": "{countText} игры"
+      }
+    }
+  ],
+  "wrapped_no_mods": "Без модов",
+  "wrapped_stat_start": "Начало",
+  "wrapped_stat_now": "Сейчас",
+  "wrapped_stat_peak": "Пик",
+  "wrapped_stat_biggest_jump": "Самый большой скачок",
+  "wrapped_rank_peak": "пик #{rank}",
+  "wrapped_stat_coins_bet": "Поставлено монет",
+  "wrapped_stat_net": "Итог",
+  "wrapped_stat_biggest_win": "Крупнейший выигрыш",
+  "wrapped_stat_games": "Сыграно игр",
+  "wrapped_games_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} игра",
+        "countPlural=few": "{countText} игры",
+        "countPlural=many": "{countText} игр",
+        "countPlural=other": "{countText} игры"
+      }
+    }
+  ],
+  "wrapped_stat_commission_days": "Дней с заданиями",
+  "wrapped_stat_longest_streak": "Самая длинная серия",
+  "wrapped_days_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} день",
+        "countPlural=few": "{countText} дня",
+        "countPlural=many": "{countText} дней",
+        "countPlural=other": "{countText} дня"
+      }
+    }
+  ],
+  "wrapped_stat_points": "Очки",
+  "wrapped_stat_shop_spent": "Потрачено в магазине",
+  "wrapped_stat_days_cleared": "Пройдено дней",
+  "wrapped_stat_best_streak": "Лучшая серия",
+  "wrapped_stat_top10": "Топ 10%",
+  "wrapped_stat_top50": "Топ 50%",
+  "wrapped_times_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} раз",
+        "countPlural=few": "{countText} раза",
+        "countPlural=many": "{countText} раз",
+        "countPlural=other": "{countText} раза"
+      }
+    }
+  ],
+  "wrapped_daily_client": [
+    {
+      "declarations": [
+        "input count",
+        "input client",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{client}: {countText} день",
+        "countPlural=few": "{client}: {countText} дня",
+        "countPlural=many": "{client}: {countText} дней",
+        "countPlural=other": "{client}: {countText} дня"
+      }
+    }
+  ],
+  "wrapped_stat_clan": "Клан",
+  "wrapped_stat_comments_written": "Написано комментариев",
+  "wrapped_stat_comments_received": "Комментарии в профиле",
+  "wrapped_stat_name_changes": "Смены ника",
+  "wrapped_stat_maps_uploaded": "Загружено карт",
+  "wrapped_tab_nominator": "Номинатор",
+  "wrapped_tab_moderator": "Модератор",
+  "wrapped_stat_sets_ranked": "Ранкнуто сетов",
+  "wrapped_stat_sets_loved": "Сетов в Loved",
+  "wrapped_stat_unranked": "Снято с ранкеда",
+  "wrapped_stat_busiest_day": "Самый загруженный день",
+  "wrapped_sets_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} сет",
+        "countPlural=few": "{countText} сета",
+        "countPlural=many": "{countText} сетов",
+        "countPlural=other": "{countText} сета"
+      }
+    }
+  ],
+  "wrapped_most_played_ranked": "Самая играемая из твоих ранкнутых карт",
+  "wrapped_stat_restrictions": "Рестрикты",
+  "wrapped_stat_rollbacks": "Откаты",
+  "wrapped_stat_comments_wiped": "Стёрто комментариев",
+  "wrapped_stat_names_changed": "Сменено ников",
+  "wrapped_stat_accounts_edited": "Отредактировано аккаунтов",
+  "wrapped_stat_busiest_month": "Самый загруженный месяц",
+  "wrapped_quip_overview_plays": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} игра за год. Твоя клавиатура повидала всякое.",
+        "playsPlural=few": "{playsText} игры за год. Твоя клавиатура повидала всякое.",
+        "playsPlural=many": "{playsText} игр за год. Твоя клавиатура повидала всякое.",
+        "playsPlural=other": "{playsText} игры за год. Твоя клавиатура повидала всякое."
+      }
+    }
+  ],
+  "wrapped_quip_overview_night": [
+    {
+      "declarations": [
+        "input plays",
+        "input hour",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} игра, а пик активности в {hour}:00 ночи. Сон тоже надо фармить.",
+        "playsPlural=few": "{playsText} игры, а пик активности в {hour}:00 ночи. Сон тоже надо фармить.",
+        "playsPlural=many": "{playsText} игр, а пик активности в {hour}:00 ночи. Сон тоже надо фармить.",
+        "playsPlural=other": "{playsText} игры, а пик активности в {hour}:00 ночи. Сон тоже надо фармить."
+      }
+    }
+  ],
+  "wrapped_quip_top_work": [
+    {
+      "declarations": [
+        "input pp",
+        "input at",
+        "local ppText = pp: number",
+        "local clock = at: datetime hour=numeric minute=2-digit timeZone=UTC"
+      ],
+      "selectors": ["ppText"],
+      "match": {
+        "ppText=*": "{ppText}pp в будний день в {clock}. А работа сама себя сделает?"
+      }
+    }
+  ],
+  "wrapped_quip_top_default": [
+    {
+      "declarations": ["input pp", "local ppText = pp: number"],
+      "selectors": ["ppText"],
+      "match": {
+        "ppText=*": "{ppText}pp за один скор. Сделай скриншот, пока не вышел очередной реворк pp."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_ar": [
+    {
+      "declarations": ["input ar", "local arText = ar: number"],
+      "selectors": ["arText"],
+      "match": {
+        "arText=*": "AR {arText}. Кружки появлялись раньше, чем получалось дочитать название."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_ar_high": [
+    {
+      "declarations": ["input ar", "local arText = ar: number"],
+      "selectors": ["arText"],
+      "match": {
+        "arText=*": "AR {arText}. Кружки исчезали раньше, чем до них добирались глаза."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_od": [
+    {
+      "declarations": ["input od", "local odText = od: number"],
+      "selectors": ["odText"],
+      "match": {
+        "odText=*": "OD {odText}. Окно тайминга тут скорее рекомендация."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_cs": [
+    {
+      "declarations": ["input cs", "local csText = cs: number"],
+      "selectors": ["csText"],
+      "match": {
+        "csText=*": "CS {csText}. Такой размер кружков случайно не выбирают."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_rare": [
+    {
+      "declarations": [
+        "input passes",
+        "local passesPlural = passes: plural",
+        "local passesText = passes: number"
+      ],
+      "selectors": ["passesPlural"],
+      "match": {
+        "passesPlural=one": "У этой карты всего {passesText} пасс. И он твой.",
+        "passesPlural=few": "У этой карты всего {passesText} пасса. Один из них твой.",
+        "passesPlural=many": "У этой карты всего {passesText} пассов. Один из них твой.",
+        "passesPlural=other": "У этой карты всего {passesText} пасса. Один из них твой."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_length": "{length} на одной карте от начала до конца. Надеюсь, разминка была.",
+  "wrapped_quip_interesting_harder": [
+    {
+      "declarations": ["input stars", "local starsText = stars: number"],
+      "selectors": ["starsText"],
+      "match": {
+        "starsText=*": "+{starsText}★ сверх обычного. Смело."
+      }
+    }
+  ],
+  "wrapped_quip_interesting_first": "Всё ещё #1 на этой карте. Пока никто не отобрал.",
+  "wrapped_quip_interesting_default": "Ничего странного. Для этой страницы это как раз странно.",
+  "wrapped_quip_maps_default": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} игра на одной карте. Ты знаешь её лучше мапера.",
+        "playsPlural=few": "{playsText} игры на одной карте. Ты знаешь её лучше мапера.",
+        "playsPlural=many": "{playsText} игр на одной карте. Ты знаешь её лучше мапера.",
+        "playsPlural=other": "{playsText} игры на одной карте. Ты знаешь её лучше мапера."
+      }
+    }
+  ],
+  "wrapped_quip_mappers_default": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} игра на картах одного мапера. Пора уже добавить в друзья.",
+        "playsPlural=few": "{playsText} игры на картах одного мапера. Пора уже добавить в друзья.",
+        "playsPlural=many": "{playsText} игр на картах одного мапера. Пора уже добавить в друзья.",
+        "playsPlural=other": "{playsText} игры на картах одного мапера. Пора уже добавить в друзья."
+      }
+    }
+  ],
+  "wrapped_quip_mappers_artist": [
+    {
+      "declarations": [
+        "input plays",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{playsText} игра под песни одного исполнителя. Проси проходку за кулисы.",
+        "playsPlural=few": "{playsText} игры под песни одного исполнителя. Проси проходку за кулисы.",
+        "playsPlural=many": "{playsText} игр под песни одного исполнителя. Проси проходку за кулисы.",
+        "playsPlural=other": "{playsText} игры под песни одного исполнителя. Проси проходку за кулисы."
+      }
+    }
+  ],
+  "wrapped_quip_mods_relax": [
+    {
+      "declarations": ["input share", "local shareText = share: number"],
+      "selectors": ["shareText"],
+      "match": {
+        "shareText=*": "{shareText}% на Relax. Клавиши Z и X как новенькие."
+      }
+    }
+  ],
+  "wrapped_quip_mods_default": [
+    {
+      "declarations": ["input share", "input combo", "local shareText = share: number"],
+      "selectors": ["shareText"],
+      "match": {
+        "shareText=*": "{combo} в {shareText}% игр. Сила привычки."
+      }
+    }
+  ],
+  "wrapped_quip_mods_nomod": [
+    {
+      "declarations": ["input share", "local shareText = share: number"],
+      "selectors": ["shareText"],
+      "match": {
+        "shareText=*": "{shareText}% игр без модов. Всё строго так, как задумал мапер."
+      }
+    }
+  ],
+  "wrapped_quip_mods_tried": [
+    {
+      "declarations": [
+        "input plays",
+        "input mode",
+        "local playsPlural = plays: plural",
+        "local playsText = plays: number"
+      ],
+      "selectors": ["playsPlural"],
+      "match": {
+        "playsPlural=one": "{mode}: {playsText} игра. Глянуть глянули и вернулись обратно.",
+        "playsPlural=few": "{mode}: {playsText} игры. Глянуть глянули и вернулись обратно.",
+        "playsPlural=many": "{mode}: {playsText} игр. Глянуть глянули и вернулись обратно.",
+        "playsPlural=other": "{mode}: {playsText} игры. Глянуть глянули и вернулись обратно."
+      }
+    }
+  ],
+  "wrapped_quip_rank_up": [
+    {
+      "declarations": [
+        "input places",
+        "local placesPlural = places: plural",
+        "local placesText = places: number"
+      ],
+      "selectors": ["placesPlural"],
+      "match": {
+        "placesPlural=one": "Вверх на {placesText} место. Всех, кого обогнали, уже уведомили.",
+        "placesPlural=few": "Вверх на {placesText} места. Всех, кого обогнали, уже уведомили.",
+        "placesPlural=many": "Вверх на {placesText} мест. Всех, кого обогнали, уже уведомили.",
+        "placesPlural=other": "Вверх на {placesText} места. Всех, кого обогнали, уже уведомили."
+      }
+    }
+  ],
+  "wrapped_quip_rank_default": "Ранк в этом году не вырос. Валим всё на реворк pp.",
+  "wrapped_quip_casino_lost": [
+    {
+      "declarations": [
+        "input coins",
+        "local coinsPlural = coins: plural",
+        "local coinsText = coins: number"
+      ],
+      "selectors": ["coinsPlural"],
+      "match": {
+        "coinsPlural=one": "RealistikBot получил от тебя {coinsText} монету. Купил себе на неё саппортерку.",
+        "coinsPlural=few": "RealistikBot получил от тебя {coinsText} монеты. Купил себе на них саппортерку.",
+        "coinsPlural=many": "RealistikBot получил от тебя {coinsText} монет. Купил себе на них саппортерку.",
+        "coinsPlural=other": "RealistikBot получил от тебя {coinsText} монеты. Купил себе на них саппортерку."
+      }
+    }
+  ],
+  "wrapped_quip_casino_won": [
+    {
+      "declarations": [
+        "input coins",
+        "local coinsPlural = coins: plural",
+        "local coinsText = coins: number"
+      ],
+      "selectors": ["coinsPlural"],
+      "match": {
+        "coinsPlural=one": "RealistikBot остался без {coinsText} монеты из-за тебя. До сих пор не отошёл.",
+        "coinsPlural=few": "RealistikBot остался без {coinsText} монет из-за тебя. До сих пор не отошёл.",
+        "coinsPlural=many": "RealistikBot остался без {coinsText} монет из-за тебя. До сих пор не отошёл.",
+        "coinsPlural=other": "RealistikBot остался без {coinsText} монеты из-за тебя. До сих пор не отошёл."
+      }
+    }
+  ],
+  "wrapped_quip_casino_even": "С RealistikBot ровно в ноль. Столько ставок, и всё впустую.",
+  "wrapped_quip_casino_mines": [
+    {
+      "declarations": [
+        "input games",
+        "local gamesPlural = games: plural",
+        "local gamesText = games: number"
+      ],
+      "selectors": ["gamesPlural"],
+      "match": {
+        "gamesPlural=one": "{gamesText} игра в Мины. Следующая клетка оказалась не такой уж безопасной.",
+        "gamesPlural=few": "{gamesText} игры в Мины. Следующая клетка оказалась не такой уж безопасной.",
+        "gamesPlural=many": "{gamesText} игр в Мины. Следующая клетка оказалась не такой уж безопасной.",
+        "gamesPlural=other": "{gamesText} игры в Мины. Следующая клетка оказалась не такой уж безопасной."
+      }
+    }
+  ],
+  "wrapped_quip_commissions_default": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural",
+        "local daysText = days: number"
+      ],
+      "selectors": ["daysPlural"],
+      "match": {
+        "daysPlural=one": "{daysText} день домашки от osu! сервера. Учителям такое и не снилось.",
+        "daysPlural=few": "{daysText} дня домашки от osu! сервера. Учителям такое и не снилось.",
+        "daysPlural=many": "{daysText} дней домашки от osu! сервера. Учителям такое и не снилось.",
+        "daysPlural=other": "{daysText} дня домашки от osu! сервера. Учителям такое и не снилось."
+      }
+    }
+  ],
+  "wrapped_quip_commissions_shop": [
+    {
+      "declarations": [
+        "input coins",
+        "local coinsPlural = coins: plural",
+        "local coinsText = coins: number"
+      ],
+      "selectors": ["coinsPlural"],
+      "match": {
+        "coinsPlural=one": "Магазин: минус {coinsText} монета. Красота требует жертв.",
+        "coinsPlural=few": "Магазин: минус {coinsText} монеты. Красота требует жертв.",
+        "coinsPlural=many": "Магазин: минус {coinsText} монет. Красота требует жертв.",
+        "coinsPlural=other": "Магазин: минус {coinsText} монеты. Красота требует жертв."
+      }
+    }
+  ],
+  "wrapped_quip_daily_streak": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural",
+        "local daysText = days: number"
+      ],
+      "selectors": ["daysPlural"],
+      "match": {
+        "daysPlural=one": "{daysText} день подряд. Дольше, чем продержалось новогоднее обещание.",
+        "daysPlural=few": "{daysText} дня подряд. Дольше, чем продержалось новогоднее обещание.",
+        "daysPlural=many": "{daysText} дней подряд. Дольше, чем продержалось новогоднее обещание.",
+        "daysPlural=other": "{daysText} дня подряд. Дольше, чем продержалось новогоднее обещание."
+      }
+    }
+  ],
+  "wrapped_quip_daily_default": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural",
+        "local daysText = days: number"
+      ],
+      "selectors": ["daysPlural"],
+      "match": {
+        "daysPlural=one": "{daysText} день ежедневного вызова позади. С чего-то надо начинать.",
+        "daysPlural=few": "{daysText} дня ежедневного вызова позади. Карта в день, и рука не ржавеет.",
+        "daysPlural=many": "{daysText} дней ежедневного вызова позади. Карта в день, и рука не ржавеет.",
+        "daysPlural=other": "{daysText} дня ежедневного вызова позади. Карта в день, и рука не ржавеет."
+      }
+    }
+  ],
+  "wrapped_quip_social_names": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} смена ника. Мы всё равно знаем, что это ты.",
+        "countPlural=few": "{countText} смены ника. Мы всё равно знаем, что это ты.",
+        "countPlural=many": "{countText} смен ника. Мы всё равно знаем, что это ты.",
+        "countPlural=other": "{countText} смены ника. Мы всё равно знаем, что это ты."
+      }
+    }
+  ],
+  "wrapped_quip_social_comments": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} комментарий. Кому-то есть что сказать.",
+        "countPlural=few": "{countText} комментария. Кому-то есть что сказать.",
+        "countPlural=many": "{countText} комментариев. Кому-то есть что сказать.",
+        "countPlural=other": "{countText} комментария. Кому-то есть что сказать."
+      }
+    }
+  ],
+  "wrapped_quip_social_default": "Тихий год в комментариях. Читать молча тоже считается.",
+  "wrapped_quip_social_profile": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} комментарий в профиле. Либо популярность, либо проблемы.",
+        "countPlural=few": "{countText} комментария в профиле. Либо популярность, либо проблемы.",
+        "countPlural=many": "{countText} комментариев в профиле. Либо популярность, либо проблемы.",
+        "countPlural=other": "{countText} комментария в профиле. Либо популярность, либо проблемы."
+      }
+    }
+  ],
+  "wrapped_quip_staff_nominator_default": [
+    {
+      "declarations": [
+        "input sets",
+        "local setsPlural = sets: plural",
+        "local setsText = sets: number"
+      ],
+      "selectors": ["setsPlural"],
+      "match": {
+        "setsPlural=one": "{setsText} сет в ранкеде. Фармеры, не благодарите.",
+        "setsPlural=few": "{setsText} сета в ранкеде. Фармеры, не благодарите.",
+        "setsPlural=many": "{setsText} сетов в ранкеде. Фармеры, не благодарите.",
+        "setsPlural=other": "{setsText} сета в ранкеде. Фармеры, не благодарите."
+      }
+    }
+  ],
+  "wrapped_quip_staff_nominator_loved": [
+    {
+      "declarations": [
+        "input sets",
+        "local setsPlural = sets: plural",
+        "local setsText = sets: number"
+      ],
+      "selectors": ["setsPlural"],
+      "match": {
+        "setsPlural=one": "{setsText} сет в Loved. Кто-то же должен был.",
+        "setsPlural=few": "{setsText} сета в Loved. Кто-то же должен был.",
+        "setsPlural=many": "{setsText} сетов в Loved. Кто-то же должен был.",
+        "setsPlural=other": "{setsText} сета в Loved. Кто-то же должен был."
+      }
+    }
+  ],
+  "wrapped_quip_staff_nominator_unranked": [
+    {
+      "declarations": [
+        "input sets",
+        "local setsPlural = sets: plural",
+        "local setsText = sets: number"
+      ],
+      "selectors": ["setsPlural"],
+      "match": {
+        "setsPlural=one": "Минус {setsText} сет из ранкеда. Суровая любовь.",
+        "setsPlural=few": "Минус {setsText} сета из ранкеда. Суровая любовь.",
+        "setsPlural=many": "Минус {setsText} сетов из ранкеда. Суровая любовь.",
+        "setsPlural=other": "Минус {setsText} сета из ранкеда. Суровая любовь."
+      }
+    }
+  ],
+  "wrapped_quip_staff_moderator_default": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "local countText = count: number"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countText} рестрикт. Где-то {countText} человек до сих пор пишет «это был мой брат».",
+        "countPlural=few": "{countText} рестрикта. Где-то {countText} человека до сих пор пишут «это был мой брат».",
+        "countPlural=many": "{countText} рестриктов. Где-то {countText} человек до сих пор пишут «это был мой брат».",
+        "countPlural=other": "{countText} рестрикта. Где-то {countText} человека до сих пор пишут «это был мой брат»."
+      }
+    }
+  ],
+  "wrapped_quip_staff_moderator_quiet": "Ни одного рестрикта за год. Все вели себя хорошо. Вроде как."
+}

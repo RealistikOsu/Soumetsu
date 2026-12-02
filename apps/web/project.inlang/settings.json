@@ -23,7 +23,8 @@
       "./messages/{locale}/commissions.json",
       "./messages/{locale}/shop.json",
       "./messages/{locale}/casino.json",
-      "./messages/{locale}/news.json"
+      "./messages/{locale}/news.json",
+      "./messages/{locale}/wrapped.json"
     ]
   }
 }
