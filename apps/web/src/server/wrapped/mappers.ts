@@ -1,0 +1,100 @@
+import { db } from '$server/db';
+import { config } from '$server/config';
+import type { WrappedSummary } from '$lib/wrapped/types';
+import type { MapRecord } from './load';
+import type { Play } from './plays';
+
+type SetPlays = { setId: number; plays: number; bestPp: number; creator: string };
+
+const UPLOADED_SETS = 1_000_000_000;
+const TOP_SETS = 40;
+const CONCURRENT = 4;
+
+export function groupMappers(sets: SetPlays[]): WrappedSummary['mappers'] {
+  const byCreator: Record<
+    string,
+    { plays: number; bestPp: number; maps: number; cover: number; coverPlays: number }
+  > = {};
+  for (const set of sets) {
+    if (!set.creator) continue;
+    const entry = (byCreator[set.creator] ??= {
+      plays: 0,
+      bestPp: 0,
+      maps: 0,
+      cover: 0,
+      coverPlays: 0
+    });
+    entry.plays += set.plays;
+    entry.bestPp = Math.max(entry.bestPp, set.bestPp);
+    entry.maps++;
+    if (set.plays > entry.coverPlays) {
+      entry.cover = set.setId;
+      entry.coverPlays = set.plays;
+    }
+  }
+  return Object.entries(byCreator)
+    .map(([name, { plays, bestPp, maps, cover }]) => ({ name, plays, bestPp, maps, cover }))
+    .sort((a, b) => b.plays - a.plays || a.name.localeCompare(b.name))
+    .slice(0, 5);
+}
+
+async function mirrorCreator(setId: number) {
+  try {
+    const response = await fetch(`${config.mirrorUrl}/api/v2/beatmapsets/${setId}`, {
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) return null;
+    const body = (await response.json()) as { creator?: unknown };
+    return typeof body.creator === 'string' ? body.creator : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function favouriteMappers(plays: Play[], maps: Record<string, MapRecord>) {
+  const perSet: Record<number, { plays: number; bestPp: number; mapperId: number }> = {};
+  for (const play of plays) {
+    const map = maps[play.md5];
+    if (!map) continue;
+    const entry = (perSet[map.setId] ??= { plays: 0, bestPp: 0, mapperId: map.mapperId });
+    entry.plays++;
+    entry.bestPp = Math.max(entry.bestPp, play.pp);
+  }
+
+  const top = Object.entries(perSet)
+    .map(([setId, entry]) => ({ setId: Number(setId), ...entry }))
+    .sort((a, b) => b.plays - a.plays)
+    .slice(0, TOP_SETS);
+
+  const uploaded = top.filter((set) => set.setId >= UPLOADED_SETS);
+  const users = uploaded.length
+    ? await db.users.findMany({
+        where: { id: { in: uploaded.map((set) => set.mapperId) } },
+        select: { id: true, username: true }
+      })
+    : [];
+  const usernames: Record<number, string> = {};
+  for (const user of users) usernames[user.id] = user.username;
+
+  const creators: Record<number, string> = {};
+  const mirrored = top.filter((set) => set.setId < UPLOADED_SETS);
+  let next = 0;
+  const worker = async () => {
+    while (next < mirrored.length) {
+      const set = mirrored[next++];
+      const creator = await mirrorCreator(set.setId);
+      if (creator) creators[set.setId] = creator;
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(CONCURRENT, mirrored.length) }, worker));
+
+  return groupMappers(
+    top.map((set) => ({
+      setId: set.setId,
+      plays: set.plays,
+      bestPp: set.bestPp,
+      creator:
+        set.setId >= UPLOADED_SETS ? (usernames[set.mapperId] ?? '') : (creators[set.setId] ?? '')
+    }))
+  );
+}
