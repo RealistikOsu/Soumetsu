@@ -1,12 +1,14 @@
 import { beforeEach, describe, expect, mock, test } from 'bun:test';
 
 let queries = 0;
+let failing = false;
 let keys: Record<string, string> = {};
 
 mock.module('$server/db', () => ({
   db: {
     $queryRaw: async () => {
       queries++;
+      if (failing) throw new Error('down');
       await new Promise((resolve) => setTimeout(resolve, 5));
       return [
         { userId: 1, plays: 3n },
@@ -35,6 +37,7 @@ const { dedication, topPercent } = await import('./dedication');
 
 beforeEach(() => {
   queries = 0;
+  failing = false;
   keys = {};
 });
 
@@ -66,6 +69,27 @@ describe('dedication', () => {
     keys['wrapped:2026:counts'] = JSON.stringify([3, 8]);
     expect(await dedication(2026, 8)).toBe(50);
     expect(queries).toBe(0);
+  });
+
+  test('a waiting caller picks up what the lock holder stores', async () => {
+    keys['wrapped:2026:lock'] = '1';
+    setTimeout(() => {
+      keys['wrapped:2026:counts'] = JSON.stringify([3, 8]);
+    }, 100);
+    expect(await dedication(2026, 8)).toBe(50);
+    expect(queries).toBe(0);
+  });
+
+  test('a failed count resolves to null and frees the lock', async () => {
+    failing = true;
+    const error = console.error;
+    console.error = () => {};
+    try {
+      expect(await Promise.all([dedication(2026, 5), dedication(2026, 5)])).toEqual([null, null]);
+    } finally {
+      console.error = error;
+    }
+    expect(keys['wrapped:2026:lock']).toBeUndefined();
   });
 
   test('no plays has no ranking', async () => {

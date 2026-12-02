@@ -13,7 +13,7 @@ interface CountRow {
   plays: bigint | number;
 }
 
-// counts is sorted ascending, and ties share the best rank among them.
+// Ties share the best rank among them.
 export function topPercent(counts: number[], plays: number) {
   const busier = counts.length - counts.filter((count) => count <= plays).length;
   return Math.ceil((100 * (busier + 1)) / counts.length);
@@ -21,17 +21,21 @@ export function topPercent(counts: number[], plays: number) {
 
 async function countPlays(year: number) {
   const { start, end } = yearRange(year);
-  const rows = await Promise.all([
-    ...TABLES.map((table) =>
-      db.$queryRaw<CountRow[]>(Prisma.sql`
+  // One scan at a time, since each one reads a whole year of a score table.
+  const rows: CountRow[][] = [];
+  for (const table of TABLES) {
+    rows.push(
+      await db.$queryRaw<CountRow[]>(Prisma.sql`
         SELECT s.userid AS userId, COUNT(*) AS plays
         FROM ${Prisma.raw(table)} s
         JOIN users u ON u.id = s.userid
         WHERE s.time >= ${start} AND s.time < ${end} AND u.privileges & 1
         GROUP BY s.userid
       `)
-    ),
-    db.$queryRaw<CountRow[]>(Prisma.sql`
+    );
+  }
+  rows.push(
+    await db.$queryRaw<CountRow[]>(Prisma.sql`
       SELECT s.user_id AS userId, COUNT(*) AS plays
       FROM lazer_scores s
       JOIN users u ON u.id = s.user_id
@@ -39,7 +43,7 @@ async function countPlays(year: number) {
         AND u.privileges & 1
       GROUP BY s.user_id
     `)
-  ]);
+  );
 
   const perUser: Record<number, number> = {};
   for (const row of rows.flat()) {
@@ -66,6 +70,10 @@ async function loadCounts(year: number) {
   if ((await redis.set(lockKey, '1', 'EX', 300, 'NX')) !== 'OK') return waitForCounts(key);
 
   try {
+    // Another process may have finished between our cache miss and taking the lock.
+    const fresh = await redis.get(key);
+    if (fresh) return JSON.parse(fresh) as number[];
+
     const counts = await countPlays(year);
     await redis.set(key, JSON.stringify(counts), 'EX', TTL);
     return counts;
@@ -82,7 +90,12 @@ export async function dedication(year: number, plays: number) {
 
   let pending = inflight.get(year);
   if (!pending) {
-    pending = loadCounts(year).finally(() => inflight.delete(year));
+    pending = loadCounts(year)
+      .catch((error) => {
+        console.error('wrapped: counting plays failed', error);
+        return null;
+      })
+      .finally(() => inflight.delete(year));
     inflight.set(year, pending);
   }
 

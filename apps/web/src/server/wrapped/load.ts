@@ -43,7 +43,7 @@ interface LazerRow {
   time: bigint | number | string;
 }
 
-// Plays are built before their maps are known, so seconds starts at the recorded playtime.
+// Plays are built before their maps are known, so seconds starts at 0 and playtime waits to be applied.
 type Loaded = Play & { playtime: number };
 
 export async function loadMaps(md5s: string[]) {
@@ -170,7 +170,10 @@ async function lazerPlays(userId: number, start: number, end: number) {
   });
 }
 
-export async function loadPlays(userId: number, year: number): Promise<Play[]> {
+export async function loadPlays(
+  userId: number,
+  year: number
+): Promise<{ plays: Play[]; maps: Record<string, MapRecord> }> {
   const { start, end } = yearRange(year);
   const [stable, lazer] = await Promise.all([
     stablePlays(userId, start, end),
@@ -179,10 +182,11 @@ export async function loadPlays(userId: number, year: number): Promise<Play[]> {
   const loaded = [...stable, ...lazer];
   const maps = await loadMaps(loaded.map((play) => play.md5));
 
-  return loaded.map(({ playtime, ...play }) => {
+  const plays = loaded.map(({ playtime, ...play }) => {
     const length = maps[play.md5]?.hitLength ?? 0;
     return { ...play, seconds: playtime > 0 ? playtime : length / rateOf(play) };
   });
+  return { plays, maps };
 }
 
 export async function firstPlacesSet(userId: number, year: number) {
