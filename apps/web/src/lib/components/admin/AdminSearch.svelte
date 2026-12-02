@@ -40,6 +40,8 @@
     | { kind: 'more'; href: string; label: string };
 
   let dialog = $state<HTMLDialogElement>();
+  // A text selection let go over the backdrop also fires a click on it.
+  let pressedBackdrop = false;
   let input = $state<HTMLInputElement>();
   let term = $state('');
   let sel = $state(0);
@@ -189,8 +191,9 @@
   class="admin-palette"
   aria-label="Search"
   onclose={() => (open = false)}
+  onpointerdown={(event) => (pressedBackdrop = event.target === dialog)}
   onclick={(event) => {
-    if (event.target === dialog) open = false;
+    if (pressedBackdrop && event.target === dialog) open = false;
   }}
 >
   <div class="palette-find">

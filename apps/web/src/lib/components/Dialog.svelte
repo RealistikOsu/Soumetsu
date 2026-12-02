@@ -12,6 +12,8 @@
   } = $props();
 
   let dialog = $state<HTMLDialogElement>();
+  // A text selection that starts inside and is let go over the backdrop also fires a click on the backdrop.
+  let pressedBackdrop = false;
 
   $effect(() => {
     if (!dialog) return;
@@ -24,8 +26,9 @@
   bind:this={dialog}
   class="dialog {className}"
   onclose={() => (open = false)}
+  onpointerdown={(event) => (pressedBackdrop = event.target === dialog)}
   onclick={(event) => {
-    if (event.target === dialog) open = false;
+    if (pressedBackdrop && event.target === dialog) open = false;
   }}
 >
   {@render children()}
