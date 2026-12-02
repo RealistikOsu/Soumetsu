@@ -46,9 +46,12 @@ interface LazerRow {
 // Plays are built before their maps are known, so seconds starts at 0 and playtime waits to be applied.
 type Loaded = Play & { playtime: number };
 
-// Stable stores the client's elapsed time in milliseconds; lazer stores none, so its plays fall back to the map length.
+// Stable stores the client's elapsed time in milliseconds, pauses included, so a play left paused can claim hours.
+// It's capped at the map's length; lazer stores none, so its plays use the length outright.
 export function secondsOf(playtime: number, hitLength: number, play: Play) {
-  return playtime > 0 ? playtime / 1000 : hitLength / rateOf(play);
+  const length = hitLength / rateOf(play);
+  if (playtime <= 0) return length;
+  return length > 0 ? Math.min(playtime / 1000, length) : playtime / 1000;
 }
 
 export async function loadMaps(md5s: string[]) {
