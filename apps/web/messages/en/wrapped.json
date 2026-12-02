@@ -265,7 +265,7 @@
       "declarations": ["input ar", "local arText = ar: number"],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. The circles showed up before you finished reading the title."
+        "arText=*": "AR {arText}. The circles showed up seconds before you had to hit them. Plenty of time to panic."
       }
     }
   ],
@@ -274,7 +274,7 @@
       "declarations": ["input ar", "local arText = ar: number"],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. The circles were gone before your eyes got there."
+        "arText=*": "AR {arText}. The circles showed up about when you had to hit them."
       }
     }
   ],

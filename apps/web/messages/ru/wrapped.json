@@ -291,7 +291,7 @@
       "declarations": ["input ar", "local arText = ar: number"],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Кружки появлялись раньше, чем получалось дочитать название."
+        "arText=*": "AR {arText}. Кружки появлялись за несколько секунд до удара. Времени запаниковать хватало."
       }
     }
   ],
@@ -300,7 +300,7 @@
       "declarations": ["input ar", "local arText = ar: number"],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Кружки исчезали раньше, чем до них добирались глаза."
+        "arText=*": "AR {arText}. Кружки появлялись примерно тогда, когда по ним уже надо было попасть."
       }
     }
   ],

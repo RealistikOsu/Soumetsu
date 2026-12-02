@@ -269,7 +269,7 @@
       "declarations": ["input ar", "local arText = ar: number"],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. A körök előbb jelentek meg, mint ahogy végigolvastad volna a címet."
+        "arText=*": "AR {arText}. A körök másodpercekkel a kattintás előtt megjelentek. Bőven volt idő pánikolni."
       }
     }
   ],
@@ -278,7 +278,7 @@
       "declarations": ["input ar", "local arText = ar: number"],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. A körök eltűntek, mire a szemed odaért."
+        "arText=*": "AR {arText}. A körök nagyjából akkor jelentek meg, amikor már el kellett találni őket."
       }
     }
   ],

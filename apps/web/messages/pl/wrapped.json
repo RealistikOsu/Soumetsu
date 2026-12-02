@@ -291,7 +291,7 @@
       "declarations": ["input ar", "local arText = ar: number"],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Kółka pojawiały się, zanim dało się doczytać tytuł."
+        "arText=*": "AR {arText}. Kółka pojawiały się kilka sekund przed kliknięciem. Dużo czasu na panikę."
       }
     }
   ],
@@ -300,7 +300,7 @@
       "declarations": ["input ar", "local arText = ar: number"],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Kółka znikały, zanim oczy zdążyły tam dotrzeć."
+        "arText=*": "AR {arText}. Kółka pojawiały się mniej więcej wtedy, kiedy trzeba było w nie trafić."
       }
     }
   ],
