@@ -478,10 +478,10 @@
       ],
       "selectors": ["coinsPlural"],
       "match": {
-        "coinsPlural=one": "{coinsText} moneta trafiła do RealistikBota. Kupił sobie za nią supportera.",
-        "coinsPlural=few": "{coinsText} monety trafiły do RealistikBota. Kupił sobie za nie supportera.",
-        "coinsPlural=many": "{coinsText} monet trafiło do RealistikBota. Kupił sobie za nie supportera.",
-        "coinsPlural=other": "{coinsText} monety trafiło do RealistikBota. Kupił sobie za nie supportera."
+        "coinsPlural=one": "{coinsText} moneta poszła do Tuska. Für Deutschland!",
+        "coinsPlural=few": "{coinsText} monety poszły do Tuska. Für Deutschland!",
+        "coinsPlural=many": "{coinsText} monet poszło do Tuska. Für Deutschland!",
+        "coinsPlural=other": "{coinsText} monety poszło do Tuska. Für Deutschland!"
       }
     }
   ],
