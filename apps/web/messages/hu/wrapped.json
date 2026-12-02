@@ -251,7 +251,7 @@
       "declarations": ["input pp", "input clock", "local ppText = pp: number"],
       "selectors": ["ppText"],
       "match": {
-        "ppText=*": "{ppText}pp egy hétköznap {clock}-kor. Nem dolgoznod kellett volna?"
+        "ppText=*": "{ppText}pp egy hétköznap {clock}-kor. A főnököd vagy a tanárod azt hiszi, dolgozol."
       }
     }
   ],
@@ -319,8 +319,8 @@
       ],
       "selectors": ["passesPlural"],
       "match": {
-        "passesPlural=one": "Ezt a mapot csak {passesText} játékos teljesítette. Ritka példány.",
-        "passesPlural=other": "Ezt a mapot csak {passesText} játékos teljesítette. Ritka példány."
+        "passesPlural=one": "Ezt a mapot csak {passesText} játékos teljesítette. Találd ki, ki.",
+        "passesPlural=other": "Ezt a mapot csak {passesText} játékos teljesítette. A többi valószínűleg a multid."
       }
     }
   ],
@@ -458,8 +458,8 @@
       ],
       "selectors": ["coinsPlural"],
       "match": {
-        "coinsPlural=one": "{coinsText} érmét nyertél RealistikBottól. Még mindig nem tette túl magát rajta.",
-        "coinsPlural=other": "{coinsText} érmét nyertél RealistikBottól. Még mindig nem tette túl magát rajta."
+        "coinsPlural=one": "{coinsText} érmét nyertél RealistikBottól. A NAV már tudja.",
+        "coinsPlural=other": "{coinsText} érmét nyertél RealistikBottól. A NAV már tudja."
       }
     }
   ],
@@ -543,8 +543,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countText} névváltás. Attól még tudjuk, hogy te vagy az.",
-        "countPlural=other": "{countText} névváltás. Attól még tudjuk, hogy te vagy az."
+        "countPlural=one": "{countText} névváltás. Tanúvédelmi program?",
+        "countPlural=other": "{countText} névváltás. Tanúvédelmi program?"
       }
     }
   ],
@@ -586,8 +586,8 @@
       ],
       "selectors": ["setsPlural"],
       "match": {
-        "setsPlural=one": "{setsText} rankolt szett. Szívesen, farmerek.",
-        "setsPlural=other": "{setsText} rankolt szett. Szívesen, farmerek."
+        "setsPlural=one": "{setsText} rankolt szett. A farmerek már szobrot építenek neked.",
+        "setsPlural=other": "{setsText} rankolt szett. A farmerek már szobrot építenek neked."
       }
     }
   ],
@@ -628,8 +628,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countText} korlátozás. Valaki valahol még mindig azt gépeli, hogy „a tesóm volt”.",
-        "countPlural=other": "{countText} korlátozás. Valahol {countText} ember még mindig azt gépeli, hogy „a tesóm volt”."
+        "countPlural=one": "{countText} korlátozás. Valakinek az öccse most nagy bajban van.",
+        "countPlural=other": "{countText} korlátozás. Ez rengeteg öcs."
       }
     }
   ],

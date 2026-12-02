@@ -253,18 +253,18 @@
       ],
       "selectors": ["playsPlural", "hour"],
       "match": {
-        "playsPlural=one, hour=4": "{playsText} zagranie, a szczyt formy o 4:00 nad ranem. Sen to skill issue.",
-        "playsPlural=one, hour=5": "{playsText} zagranie, a szczyt formy o 5:00 nad ranem. Sen to skill issue.",
-        "playsPlural=one, hour=*": "{playsText} zagranie, a szczyt formy o {hour}:00 w nocy. Sen to skill issue.",
-        "playsPlural=few, hour=4": "{playsText} zagrania, a szczyt formy o 4:00 nad ranem. Sen to skill issue.",
-        "playsPlural=few, hour=5": "{playsText} zagrania, a szczyt formy o 5:00 nad ranem. Sen to skill issue.",
-        "playsPlural=few, hour=*": "{playsText} zagrania, a szczyt formy o {hour}:00 w nocy. Sen to skill issue.",
-        "playsPlural=many, hour=4": "{playsText} zagrań, a szczyt formy o 4:00 nad ranem. Sen to skill issue.",
-        "playsPlural=many, hour=5": "{playsText} zagrań, a szczyt formy o 5:00 nad ranem. Sen to skill issue.",
-        "playsPlural=many, hour=*": "{playsText} zagrań, a szczyt formy o {hour}:00 w nocy. Sen to skill issue.",
-        "playsPlural=other, hour=4": "{playsText} zagrania, a szczyt formy o 4:00 nad ranem. Sen to skill issue.",
-        "playsPlural=other, hour=5": "{playsText} zagrania, a szczyt formy o 5:00 nad ranem. Sen to skill issue.",
-        "playsPlural=other, hour=*": "{playsText} zagrania, a szczyt formy o {hour}:00 w nocy. Sen to skill issue."
+        "playsPlural=one, hour=4": "{playsText} zagranie, a szczyt formy o 4:00 nad ranem. Jak kebab na dworcu.",
+        "playsPlural=one, hour=5": "{playsText} zagranie, a szczyt formy o 5:00 nad ranem. Jak kebab na dworcu.",
+        "playsPlural=one, hour=*": "{playsText} zagranie, a szczyt formy o {hour}:00 w nocy. Jak kebab na dworcu.",
+        "playsPlural=few, hour=4": "{playsText} zagrania, a szczyt formy o 4:00 nad ranem. Jak kebab na dworcu.",
+        "playsPlural=few, hour=5": "{playsText} zagrania, a szczyt formy o 5:00 nad ranem. Jak kebab na dworcu.",
+        "playsPlural=few, hour=*": "{playsText} zagrania, a szczyt formy o {hour}:00 w nocy. Jak kebab na dworcu.",
+        "playsPlural=many, hour=4": "{playsText} zagrań, a szczyt formy o 4:00 nad ranem. Jak kebab na dworcu.",
+        "playsPlural=many, hour=5": "{playsText} zagrań, a szczyt formy o 5:00 nad ranem. Jak kebab na dworcu.",
+        "playsPlural=many, hour=*": "{playsText} zagrań, a szczyt formy o {hour}:00 w nocy. Jak kebab na dworcu.",
+        "playsPlural=other, hour=4": "{playsText} zagrania, a szczyt formy o 4:00 nad ranem. Jak kebab na dworcu.",
+        "playsPlural=other, hour=5": "{playsText} zagrania, a szczyt formy o 5:00 nad ranem. Jak kebab na dworcu.",
+        "playsPlural=other, hour=*": "{playsText} zagrania, a szczyt formy o {hour}:00 w nocy. Jak kebab na dworcu."
       }
     }
   ],
@@ -273,7 +273,7 @@
       "declarations": ["input pp", "input clock", "local ppText = pp: number"],
       "selectors": ["ppText"],
       "match": {
-        "ppText=*": "{ppText}pp w dzień roboczy o {clock}. A praca sama się zrobi?"
+        "ppText=*": "{ppText}pp w dzień roboczy o {clock}. Szef albo nauczyciel myśli, że coś robisz."
       }
     }
   ],
@@ -341,10 +341,10 @@
       ],
       "selectors": ["passesPlural"],
       "match": {
-        "passesPlural=one": "Ta mapa ma tylko {passesText} passa. Rzadki okaz.",
-        "passesPlural=few": "Ta mapa ma tylko {passesText} passy. Rzadki okaz.",
-        "passesPlural=many": "Ta mapa ma tylko {passesText} passów. Rzadki okaz.",
-        "passesPlural=other": "Ta mapa ma tylko {passesText} passa. Rzadki okaz."
+        "passesPlural=one": "Tylko {passesText} gracz ma tu passa. Ty. Chyba że to multikonto.",
+        "passesPlural=few": "Tylko {passesText} graczy ma tu passa. Reszta to pewnie twoje multikonta.",
+        "passesPlural=many": "Tylko {passesText} graczy ma tu passa. Reszta to pewnie twoje multikonta.",
+        "passesPlural=other": "Tylko {passesText} graczy ma tu passa. Reszta to pewnie twoje multikonta."
       }
     }
   ],
@@ -413,7 +413,7 @@
       "declarations": ["input share", "local shareText = share: number"],
       "selectors": ["shareText"],
       "match": {
-        "shareText=*": "{shareText}% na Relax. Klawisze Z i X wciąż jak nowe."
+        "shareText=*": "{shareText}% na Relax. Z i X przeszły na emeryturę."
       }
     }
   ],
@@ -461,14 +461,14 @@
       ],
       "selectors": ["placesPlural"],
       "match": {
-        "placesPlural=one": "W górę o {placesText} miejsce. Wszyscy wyprzedzeni zostali powiadomieni.",
-        "placesPlural=few": "W górę o {placesText} miejsca. Wszyscy wyprzedzeni zostali powiadomieni.",
-        "placesPlural=many": "W górę o {placesText} miejsc. Wszyscy wyprzedzeni zostali powiadomieni.",
-        "placesPlural=other": "W górę o {placesText} miejsca. Wszyscy wyprzedzeni zostali powiadomieni."
+        "placesPlural=one": "W górę o {placesText} miejsce. Wolniej niż ceny w Żabce.",
+        "placesPlural=few": "W górę o {placesText} miejsca. Szybciej niż ceny w Żabce.",
+        "placesPlural=many": "W górę o {placesText} miejsc. Szybciej niż ceny w Żabce.",
+        "placesPlural=other": "W górę o {placesText} miejsca. Szybciej niż ceny w Żabce."
       }
     }
   ],
-  "wrapped_quip_rank_default": "Ranking w tym roku nie urósł. Zwalamy to na rework pp.",
+  "wrapped_quip_rank_default": "Ranking stoi w miejscu. Jak budowa CPK.",
   "wrapped_quip_casino_lost": [
     {
       "declarations": [
@@ -494,10 +494,10 @@
       ],
       "selectors": ["coinsPlural"],
       "match": {
-        "coinsPlural=one": "RealistikBot stracił przez ciebie {coinsText} monetę. Dalej nie może się pozbierać.",
-        "coinsPlural=few": "RealistikBot stracił przez ciebie {coinsText} monety. Dalej nie może się pozbierać.",
-        "coinsPlural=many": "RealistikBot stracił przez ciebie {coinsText} monet. Dalej nie może się pozbierać.",
-        "coinsPlural=other": "RealistikBot stracił przez ciebie {coinsText} monety. Dalej nie może się pozbierać."
+        "coinsPlural=one": "{coinsText} moneta wygrana od RealistikBota. Urząd skarbowy już wie.",
+        "coinsPlural=few": "{coinsText} monety wygrane od RealistikBota. Urząd skarbowy już wie.",
+        "coinsPlural=many": "{coinsText} monet wygranych od RealistikBota. Urząd skarbowy już wie.",
+        "coinsPlural=other": "{coinsText} monety wygrane od RealistikBota. Urząd skarbowy już wie."
       }
     }
   ],
@@ -511,10 +511,10 @@
       ],
       "selectors": ["gamesPlural"],
       "match": {
-        "gamesPlural=one": "{gamesText} gra w Miny. Następne pole jednak nie było bezpieczne.",
-        "gamesPlural=few": "{gamesText} gry w Miny. Następne pole jednak nie było bezpieczne.",
-        "gamesPlural=many": "{gamesText} gier w Miny. Następne pole jednak nie było bezpieczne.",
-        "gamesPlural=other": "{gamesText} gry w Miny. Następne pole jednak nie było bezpieczne."
+        "gamesPlural=one": "{gamesText} gra w Miny. Saper myli się raz. Ty też.",
+        "gamesPlural=few": "{gamesText} gry w Miny. Saper myli się raz, ty {gamesText} razy.",
+        "gamesPlural=many": "{gamesText} gier w Miny. Saper myli się raz, ty {gamesText} razy.",
+        "gamesPlural=other": "{gamesText} gry w Miny. Saper myli się raz, ty {gamesText} razy."
       }
     }
   ],
@@ -543,10 +543,10 @@
       ],
       "selectors": ["coinsPlural"],
       "match": {
-        "coinsPlural=one": "{coinsText} moneta wydana w sklepie. Dobry wygląd kosztuje.",
-        "coinsPlural=few": "{coinsText} monety wydane w sklepie. Dobry wygląd kosztuje.",
-        "coinsPlural=many": "{coinsText} monet wydanych w sklepie. Dobry wygląd kosztuje.",
-        "coinsPlural=other": "{coinsText} monety wydane w sklepie. Dobry wygląd kosztuje."
+        "coinsPlural=one": "{coinsText} moneta w sklepie. Mama myśli, że to na korepetycje.",
+        "coinsPlural=few": "{coinsText} monety w sklepie. Mama myśli, że to na korepetycje.",
+        "coinsPlural=many": "{coinsText} monet w sklepie. Mama myśli, że to na korepetycje.",
+        "coinsPlural=other": "{coinsText} monety w sklepie. Mama myśli, że to na korepetycje."
       }
     }
   ],
@@ -591,10 +591,10 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countText} zmiana nicku. I tak wiemy, że to ty.",
-        "countPlural=few": "{countText} zmiany nicku. I tak wiemy, że to ty.",
-        "countPlural=many": "{countText} zmian nicku. I tak wiemy, że to ty.",
-        "countPlural=other": "{countText} zmiany nicku. I tak wiemy, że to ty."
+        "countPlural=one": "{countText} zmiana nicku. Świadek koronny?",
+        "countPlural=few": "{countText} zmiany nicku. Świadek koronny?",
+        "countPlural=many": "{countText} zmian nicku. Świadek koronny?",
+        "countPlural=other": "{countText} zmiany nicku. Świadek koronny?"
       }
     }
   ],
@@ -607,10 +607,10 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countText} komentarz. Ktoś tu ma zdanie.",
-        "countPlural=few": "{countText} komentarze. Ktoś tu ma zdanie.",
-        "countPlural=many": "{countText} komentarzy. Ktoś tu ma zdanie.",
-        "countPlural=other": "{countText} komentarza. Ktoś tu ma zdanie."
+        "countPlural=one": "{countText} komentarz. Na Wykop jeszcze za mało.",
+        "countPlural=few": "{countText} komentarze. Wykop by cię przyjął.",
+        "countPlural=many": "{countText} komentarzy. Wykop by cię przyjął.",
+        "countPlural=other": "{countText} komentarza. Wykop by cię przyjął."
       }
     }
   ],

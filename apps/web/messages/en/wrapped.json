@@ -247,7 +247,7 @@
       "declarations": ["input pp", "input clock", "input day", "local ppText = pp: number"],
       "selectors": ["ppText"],
       "match": {
-        "ppText=*": "{ppText}pp at {clock} on a {day}. Weren't you supposed to be at work?"
+        "ppText=*": "{ppText}pp at {clock} on a {day}. Your boss, or your teacher, thinks you were busy."
       }
     }
   ],
@@ -316,7 +316,7 @@
       "selectors": ["passesPlural"],
       "match": {
         "passesPlural=one": "Only {passesText} player has ever passed this. Guess who.",
-        "passesPlural=other": "Only {passesText} players have ever passed this. You're one of them."
+        "passesPlural=other": "Only {passesText} players have ever passed this. The rest are probably your alts."
       }
     }
   ],
@@ -454,8 +454,8 @@
       ],
       "selectors": ["coinsPlural"],
       "match": {
-        "coinsPlural=one": "You took {coinsText} coin off RealistikBot. It's still not over it.",
-        "coinsPlural=other": "You took {coinsText} coins off RealistikBot. It's still not over it."
+        "coinsPlural=one": "You took {coinsText} coin off RealistikBot. The taxman has been notified.",
+        "coinsPlural=other": "You took {coinsText} coins off RealistikBot. The taxman has been notified."
       }
     }
   ],
@@ -539,8 +539,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "One name change. We still know it's you.",
-        "countPlural=other": "{countText} name changes. We still know it's you."
+        "countPlural=one": "One name change. Witness protection?",
+        "countPlural=other": "{countText} name changes. Witness protection?"
       }
     }
   ],
@@ -582,8 +582,8 @@
       ],
       "selectors": ["setsPlural"],
       "match": {
-        "setsPlural=one": "{setsText} set ranked. You're welcome, farmers.",
-        "setsPlural=other": "{setsText} sets ranked. You're welcome, farmers."
+        "setsPlural=one": "{setsText} set ranked. Farmers are building you a small statue.",
+        "setsPlural=other": "{setsText} sets ranked. Farmers are building you a statue."
       }
     }
   ],
@@ -624,8 +624,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "One restriction. Somewhere, someone is still typing \"it was my brother\".",
-        "countPlural=other": "{countText} restrictions. Somewhere, {countText} people are still typing \"it was my brother\"."
+        "countPlural=one": "One restriction. Somebody's little brother is in big trouble.",
+        "countPlural=other": "{countText} restrictions. That's a lot of little brothers."
       }
     }
   ],

@@ -273,7 +273,7 @@
       "declarations": ["input pp", "input clock", "local ppText = pp: number"],
       "selectors": ["ppText"],
       "match": {
-        "ppText=*": "{ppText}pp в будний день в {clock}. А работа сама себя сделает?"
+        "ppText=*": "{ppText}pp в будний день в {clock}. Начальник или учитель уверены, что ты занят делом."
       }
     }
   ],
@@ -341,10 +341,10 @@
       ],
       "selectors": ["passesPlural"],
       "match": {
-        "passesPlural=one": "У этой карты всего {passesText} пасс. Редкий зверь.",
-        "passesPlural=few": "У этой карты всего {passesText} пасса. Редкий зверь.",
-        "passesPlural=many": "У этой карты всего {passesText} пассов. Редкий зверь.",
-        "passesPlural=other": "У этой карты всего {passesText} пасса. Редкий зверь."
+        "passesPlural=one": "У этой карты всего {passesText} пасс. Угадай чей.",
+        "passesPlural=few": "У этой карты всего {passesText} пасса. Остальные, наверное, твои твинки.",
+        "passesPlural=many": "У этой карты всего {passesText} пассов. Остальные, наверное, твои твинки.",
+        "passesPlural=other": "У этой карты всего {passesText} пасса. Остальные, наверное, твои твинки."
       }
     }
   ],
@@ -494,10 +494,10 @@
       ],
       "selectors": ["coinsPlural"],
       "match": {
-        "coinsPlural=one": "RealistikBot остался без {coinsText} монеты из-за тебя. До сих пор не отошёл.",
-        "coinsPlural=few": "RealistikBot остался без {coinsText} монет из-за тебя. До сих пор не отошёл.",
-        "coinsPlural=many": "RealistikBot остался без {coinsText} монет из-за тебя. До сих пор не отошёл.",
-        "coinsPlural=other": "RealistikBot остался без {coinsText} монеты из-за тебя. До сих пор не отошёл."
+        "coinsPlural=one": "Выигрыш у RealistikBot: {coinsText} монета. Налоговая уже в курсе.",
+        "coinsPlural=few": "Выигрыш у RealistikBot: {coinsText} монеты. Налоговая уже в курсе.",
+        "coinsPlural=many": "Выигрыш у RealistikBot: {coinsText} монет. Налоговая уже в курсе.",
+        "coinsPlural=other": "Выигрыш у RealistikBot: {coinsText} монеты. Налоговая уже в курсе."
       }
     }
   ],
@@ -591,10 +591,10 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countText} смена ника. Мы всё равно знаем, что это ты.",
-        "countPlural=few": "{countText} смены ника. Мы всё равно знаем, что это ты.",
-        "countPlural=many": "{countText} смен ника. Мы всё равно знаем, что это ты.",
-        "countPlural=other": "{countText} смены ника. Мы всё равно знаем, что это ты."
+        "countPlural=one": "{countText} смена ника. Программа защиты свидетелей?",
+        "countPlural=few": "{countText} смены ника. Программа защиты свидетелей?",
+        "countPlural=many": "{countText} смен ника. Программа защиты свидетелей?",
+        "countPlural=other": "{countText} смены ника. Программа защиты свидетелей?"
       }
     }
   ],
@@ -640,10 +640,10 @@
       ],
       "selectors": ["setsPlural"],
       "match": {
-        "setsPlural=one": "{setsText} сет в ранкеде. Фармеры, не благодарите.",
-        "setsPlural=few": "{setsText} сета в ранкеде. Фармеры, не благодарите.",
-        "setsPlural=many": "{setsText} сетов в ранкеде. Фармеры, не благодарите.",
-        "setsPlural=other": "{setsText} сета в ранкеде. Фармеры, не благодарите."
+        "setsPlural=one": "{setsText} сет в ранкеде. Фармеры уже строят тебе памятник.",
+        "setsPlural=few": "{setsText} сета в ранкеде. Фармеры уже строят тебе памятник.",
+        "setsPlural=many": "{setsText} сетов в ранкеде. Фармеры уже строят тебе памятник.",
+        "setsPlural=other": "{setsText} сета в ранкеде. Фармеры уже строят тебе памятник."
       }
     }
   ],
@@ -688,10 +688,10 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countText} рестрикт. Где-то {countText} человек до сих пор пишет «это был мой брат».",
-        "countPlural=few": "{countText} рестрикта. Где-то {countText} человека до сих пор пишут «это был мой брат».",
-        "countPlural=many": "{countText} рестриктов. Где-то {countText} человек до сих пор пишут «это был мой брат».",
-        "countPlural=other": "{countText} рестрикта. Где-то {countText} человека до сих пор пишут «это был мой брат»."
+        "countPlural=one": "{countText} рестрикт. У чьего-то младшего брата большие проблемы.",
+        "countPlural=few": "{countText} рестрикта. Это очень много младших братьев.",
+        "countPlural=many": "{countText} рестриктов. Это очень много младших братьев.",
+        "countPlural=other": "{countText} рестрикта. Это очень много младших братьев."
       }
     }
   ],
