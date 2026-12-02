@@ -288,19 +288,29 @@
   ],
   "wrapped_quip_interesting_ar": [
     {
-      "declarations": ["input ar", "local arText = ar: number"],
+      "declarations": [
+        "input ar",
+        "input approach",
+        "local arText = ar: number",
+        "local approachText = approach: number"
+      ],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Kółka pojawiały się kilka sekund przed kliknięciem. Dużo czasu na panikę."
+        "arText=*": "AR {arText}. Każde kółko wisiało {approachText} s, zanim trzeba było w nie trafić. Dużo czasu na panikę."
       }
     }
   ],
   "wrapped_quip_interesting_ar_high": [
     {
-      "declarations": ["input ar", "local arText = ar: number"],
+      "declarations": [
+        "input ar",
+        "input approach",
+        "local arText = ar: number",
+        "local approachText = approach: number"
+      ],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Kółka pojawiały się mniej więcej wtedy, kiedy trzeba było w nie trafić."
+        "arText=*": "AR {arText}. {approachText} s od pojawienia się kółka do kliknięcia. Mrugniesz i miss."
       }
     }
   ],

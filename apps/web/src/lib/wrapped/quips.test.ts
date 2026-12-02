@@ -182,13 +182,16 @@ describe('interesting', () => {
       { kind: 'rare', passes: 3 },
       { kind: 'ar', value: -5 }
     ];
-    expect(pick(all)).toEqual({ key: 'wrapped_quip_interesting_ar', params: { ar: -5 } });
+    expect(pick(all)).toEqual({
+      key: 'wrapped_quip_interesting_ar',
+      params: { ar: -5, approach: 2.4 }
+    });
   });
 
   test('ar above 11 has its own line', () => {
     expect(pick([{ kind: 'ar', value: 11.67 }])).toEqual({
       key: 'wrapped_quip_interesting_ar_high',
-      params: { ar: 11.67 }
+      params: { ar: 11.67, approach: 0.2 }
     });
   });
 

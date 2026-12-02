@@ -59,13 +59,18 @@ function top(s: WrappedSummary) {
 // Odd settings say the most about a play, a #1 the least, since it's usually also a top play.
 const STRENGTH: Signal['kind'][] = ['ar', 'od', 'cs', 'rare', 'length', 'harder', 'first'];
 
+// osu!'s preempt formula, extended past 0 and 10 the same way the game does.
+const approachSeconds = (ar: number) =>
+  Math.round(ar < 5 ? 12 + 1.2 * (5 - ar) : 12 - 1.5 * (ar - 5)) / 10;
+
 function interesting(s: WrappedSummary) {
   const signals = s.interesting?.signals ?? [];
   const signal = signals.toSorted((a, b) => STRENGTH.indexOf(a.kind) - STRENGTH.indexOf(b.kind))[0];
   switch (signal?.kind) {
     case 'ar':
       return line(signal.value < 0 ? 'interesting_ar' : 'interesting_ar_high', {
-        ar: signal.value
+        ar: signal.value,
+        approach: approachSeconds(signal.value)
       });
     case 'od':
       return line('interesting_od', { od: signal.value });

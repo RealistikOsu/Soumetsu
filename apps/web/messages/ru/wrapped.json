@@ -288,19 +288,29 @@
   ],
   "wrapped_quip_interesting_ar": [
     {
-      "declarations": ["input ar", "local arText = ar: number"],
+      "declarations": [
+        "input ar",
+        "input approach",
+        "local arText = ar: number",
+        "local approachText = approach: number"
+      ],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Кружки появлялись за несколько секунд до удара. Времени запаниковать хватало."
+        "arText=*": "AR {arText}. Каждый кружок висел {approachText} с, прежде чем по нему надо было попасть. Времени запаниковать хватало."
       }
     }
   ],
   "wrapped_quip_interesting_ar_high": [
     {
-      "declarations": ["input ar", "local arText = ar: number"],
+      "declarations": [
+        "input ar",
+        "input approach",
+        "local arText = ar: number",
+        "local approachText = approach: number"
+      ],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Кружки появлялись примерно тогда, когда по ним уже надо было попасть."
+        "arText=*": "AR {arText}. {approachText} с от появления кружка до удара. Моргнёшь, и мисс."
       }
     }
   ],
