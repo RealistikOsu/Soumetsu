@@ -98,7 +98,7 @@ export async function fullComboPp(beatmapId: number, mode: number, mods: Mod[], 
         beatmap_id: beatmapId,
         mode,
         mods: mods.reduce((bits, mod) => bits | (LEGACY[mod.acronym] ?? 0), 0),
-        lazer_mods: mods,
+        lazer_mods: lazerList(mods),
         max_combo: map.max_combo,
         accuracy: accuracy(mode, fc),
         miss_count: 0
