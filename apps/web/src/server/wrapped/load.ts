@@ -95,7 +95,7 @@ export async function loadMaps(md5s: string[]) {
   return maps;
 }
 
-function rateOf(play: Play) {
+export function rateOf(play: Play) {
   for (const acronym of LAZER_RATE_MODS) {
     if (!play.mods.includes(acronym)) continue;
     const custom = play.settings?.[acronym]?.speed_change;

@@ -106,3 +106,56 @@ export async function fullComboPp(beatmapId: number, mode: number, mods: Mod[], 
   const results = (await response.json().catch(() => null)) as { pp?: number }[] | null;
   return results?.[0]?.pp ?? null;
 }
+
+export interface DifficultyItem {
+  beatmapId: number;
+  mode: number;
+  mods: string[];
+  settings?: Record<string, Record<string, unknown>>;
+  lazer: boolean;
+  maxCombo: number;
+}
+
+export interface Difficulty {
+  stars: number;
+  ar: number;
+  od: number;
+}
+
+const DIFFICULTY_CHUNK = 100;
+
+// Stars, AR and OD with mods applied, null where the service couldn't calculate the map.
+export async function difficultyOf(items: DifficultyItem[]) {
+  const results: (Difficulty | null)[] = [];
+  for (let at = 0; at < items.length; at += DIFFICULTY_CHUNK) {
+    const chunk = items.slice(at, at + DIFFICULTY_CHUNK);
+    const response = await fetch(`${config.performanceUrl}/api/v1/calculate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(
+        chunk.map((item) => ({
+          beatmap_id: item.beatmapId,
+          mode: item.mode,
+          mods: item.mods.reduce((bits, acronym) => bits | (LEGACY[acronym] ?? 0), 0),
+          lazer_mods: item.mods.map((acronym): Mod => ({
+            acronym,
+            settings: (item.settings?.[acronym] ?? null) as Mod['settings']
+          })),
+          lazer: item.lazer,
+          max_combo: item.maxCombo,
+          accuracy: 100,
+          miss_count: 0
+        }))
+      ),
+      signal: AbortSignal.timeout(10000)
+    }).catch(() => null);
+    const body = response?.ok
+      ? ((await response.json().catch(() => null)) as Difficulty[] | null)
+      : null;
+    for (let i = 0; i < chunk.length; i++) {
+      const result = body?.[i];
+      results.push(result?.stars ? { stars: result.stars, ar: result.ar, od: result.od } : null);
+    }
+  }
+  return results;
+}

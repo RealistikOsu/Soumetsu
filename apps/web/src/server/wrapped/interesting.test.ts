@@ -1,0 +1,270 @@
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
+import type { Signal } from '$lib/wrapped/types';
+import type { MapRecord } from './load';
+import type { Play } from './plays';
+
+let passes: Record<string, number> = {};
+let firsts: { score_id: bigint; relax: number }[] = [];
+let rawQueries: string[] = [];
+
+mock.module('$server/db', () => ({
+  db: {
+    beatmaps: {
+      findMany: async ({ where }: { where: { beatmap_md5: { in: string[] } } }) =>
+        where.beatmap_md5.in.map((md5) => ({ beatmap_md5: md5, max_combo: 500 }))
+    },
+    $queryRaw: async (query: { sql: string; values: unknown[] }) => {
+      rawQueries.push(query.sql);
+      if (query.sql.includes('first_places')) return firsts;
+      const key = String(query.values[0]);
+      return [{ total: BigInt(passes[key] ?? 1000) }];
+    }
+  }
+}));
+
+const { difficultyOf } = await import('../pp');
+const { effectiveCs, pickInteresting, scoreSignals, signalsFor } = await import('./interesting');
+
+type Item = { beatmap_id: number; mods: number; lazer_mods: unknown; max_combo: number };
+type Difficulty = { stars: number; ar: number; od: number };
+
+const realFetch = globalThis.fetch;
+let bodies: Item[][] = [];
+let difficulty: Record<number, Difficulty> = {};
+let failFetch = false;
+
+beforeEach(() => {
+  passes = {};
+  firsts = [];
+  rawQueries = [];
+  bodies = [];
+  difficulty = {};
+  failFetch = false;
+  globalThis.fetch = (async (_url: string, init: { body: string }) => {
+    if (failFetch) throw new Error('down');
+    const items = JSON.parse(init.body) as Item[];
+    bodies.push(items);
+    const results = items.map((item) => ({
+      ...(difficulty[item.beatmap_id] ?? { stars: 5, ar: 9, od: 8 }),
+      pp: 100,
+      max_combo: item.max_combo
+    }));
+    return new Response(JSON.stringify(results));
+  }) as unknown as typeof fetch;
+});
+
+afterEach(() => {
+  globalThis.fetch = realFetch;
+});
+
+function mapOf(id: number, extra: Partial<MapRecord> = {}): MapRecord {
+  return {
+    beatmapId: id,
+    setId: id,
+    artist: 'a',
+    title: 't',
+    version: 'v',
+    mapperId: 1,
+    hitLength: 120,
+    ar: 9,
+    od: 8,
+    cs: 4,
+    stars: 5,
+    passcount: 1000,
+    ...extra
+  };
+}
+
+function playOf(id: number, extra: Partial<Play> = {}): Play {
+  return {
+    ref: `0:${id}`,
+    md5: `md5-${id}`,
+    mode: 0,
+    rx: 0,
+    mods: [],
+    accuracy: 98,
+    pp: 100,
+    passed: true,
+    time: 1_780_000_000,
+    seconds: 120,
+    ...extra
+  };
+}
+
+describe('effectiveCs', () => {
+  test('HR multiplies and caps', () => {
+    expect(effectiveCs(4, ['HR'])).toBeCloseTo(5.2);
+    expect(effectiveCs(8, ['HR'])).toBe(10);
+  });
+
+  test('EZ halves', () => {
+    expect(effectiveCs(4, ['EZ'])).toBe(2);
+  });
+
+  test('rate mods leave it alone', () => {
+    expect(effectiveCs(4, ['DT'])).toBe(4);
+  });
+
+  test('difficulty adjust sets it outright', () => {
+    expect(effectiveCs(4, ['DA'], { DA: { circle_size: 1 } })).toBe(1);
+  });
+});
+
+describe('difficultyOf', () => {
+  const item = (id: number, mods: string[] = []) => ({
+    beatmapId: id,
+    mode: 0,
+    mods,
+    lazer: false,
+    maxCombo: 500
+  });
+
+  test('batches by 100 and keeps order', async () => {
+    const items = Array.from({ length: 250 }, (_, i) => item(i + 1));
+    difficulty[2] = { stars: 6.5, ar: 10.33, od: 9.1 };
+    const results = await difficultyOf(items);
+    expect(bodies.map((body) => body.length)).toEqual([100, 100, 50]);
+    expect(results).toHaveLength(250);
+    expect(results[1]).toEqual({ stars: 6.5, ar: 10.33, od: 9.1 });
+  });
+
+  test('sends legacy bits and the lazer list', async () => {
+    await difficultyOf([
+      { ...item(1, ['HD', 'DT']), settings: { DT: { speed_change: 1.3 } }, lazer: true }
+    ]);
+    expect(bodies[0][0].mods).toBe(72);
+    expect(bodies[0][0].lazer_mods).toEqual([
+      { acronym: 'HD', settings: null },
+      { acronym: 'DT', settings: { speed_change: 1.3 } }
+    ]);
+    expect(bodies[0][0].max_combo).toBe(500);
+  });
+
+  test('a failed item is null', async () => {
+    difficulty[1] = { stars: 0, ar: 0, od: 0 };
+    expect(await difficultyOf([item(1), item(2)])).toEqual([null, { stars: 5, ar: 9, od: 8 }]);
+  });
+
+  test('a failed request is null for its items', async () => {
+    failFetch = true;
+    expect(await difficultyOf([item(1)])).toEqual([null]);
+  });
+});
+
+describe('signalsFor', () => {
+  test('AR below 0', () => {
+    expect(signalsFor(playOf(1), mapOf(1, { ar: -5 }), 5, 1000, false)).toEqual([
+      { kind: 'ar', value: -5 }
+    ]);
+  });
+
+  test('AR above 10', () => {
+    expect(signalsFor(playOf(1), mapOf(1, { ar: 10.333333 }), 5, 1000, false)).toEqual([
+      { kind: 'ar', value: 10.33 }
+    ]);
+  });
+
+  test('length counts the rate', () => {
+    expect(
+      signalsFor(playOf(1, { mods: ['HT'] }), mapOf(1, { hitLength: 252 }), 5, 1000, false)
+    ).toEqual([{ kind: 'length', seconds: 336 }]);
+  });
+
+  test('few passes', () => {
+    expect(signalsFor(playOf(1), mapOf(1), 5, 3, false)).toEqual([{ kind: 'rare', passes: 3 }]);
+  });
+
+  test('far harder than usual', () => {
+    expect(signalsFor(playOf(1), mapOf(1, { stars: 7.1 }), 5, 1000, false)).toEqual([
+      { kind: 'harder', stars: 2.1 }
+    ]);
+  });
+
+  test('holding first', () => {
+    expect(signalsFor(playOf(1), mapOf(1), 5, 1000, true)).toEqual([{ kind: 'first' }]);
+  });
+
+  test('nothing special', () => {
+    expect(signalsFor(playOf(1), mapOf(1), 5, 1000, false)).toEqual([]);
+  });
+});
+
+describe('scoreSignals', () => {
+  test('odd plays beat raw pp', () => {
+    const odd: Signal[] = [
+      { kind: 'ar', value: -5 },
+      { kind: 'length', seconds: 336 },
+      { kind: 'rare', passes: 3 }
+    ];
+    expect(scoreSignals(odd, 150)).toBeGreaterThan(scoreSignals([], 600));
+  });
+
+  test('without signals the highest pp wins', () => {
+    expect(scoreSignals([], 600)).toBeGreaterThan(scoreSignals([], 500));
+  });
+});
+
+describe('pickInteresting', () => {
+  const maps = { 'md5-1': mapOf(1), 'md5-2': mapOf(2), 'md5-3': mapOf(3) };
+  const plays = [
+    playOf(1, { pp: 600 }),
+    playOf(2, { pp: 200 }),
+    playOf(3, { pp: 300, passed: false })
+  ];
+
+  test('no passes gives nothing', async () => {
+    expect(await pickInteresting(1, [playOf(1, { passed: false })], maps, null)).toBeNull();
+  });
+
+  test('the service AR makes a play stand out', async () => {
+    difficulty[2] = { stars: 5, ar: -5, od: 8 };
+    const play = await pickInteresting(1, plays, maps, null);
+    expect(play?.ref).toBe('0:2');
+    expect(play?.picked).toBe(false);
+    expect(play?.signals).toEqual([{ kind: 'ar', value: -5 }]);
+    expect(play?.map).toEqual({ beatmapId: 2, setId: 2, artist: 'a', title: 't', version: 'v' });
+  });
+
+  test('few passes and first places count', async () => {
+    passes['md5-2'] = 2;
+    firsts = [{ score_id: 2n, relax: 0 }];
+    const play = await pickInteresting(1, plays, maps, null);
+    expect(play?.ref).toBe('0:2');
+    expect(play?.signals).toEqual([{ kind: 'rare', passes: 2 }, { kind: 'first' }]);
+  });
+
+  test('a first place on another board is not this play', async () => {
+    firsts = [{ score_id: 2n, relax: 1 }];
+    const play = await pickInteresting(1, plays, maps, null);
+    expect(play?.ref).toBe('0:1');
+    expect(play?.signals).toEqual([]);
+  });
+
+  test('the owner pick wins', async () => {
+    difficulty[1] = { stars: 5, ar: -5, od: 8 };
+    const play = await pickInteresting(1, plays, maps, '0:2');
+    expect(play?.ref).toBe('0:2');
+    expect(play?.picked).toBe(true);
+  });
+
+  test('a pick from outside this year is ignored', async () => {
+    const play = await pickInteresting(1, plays, maps, '0:99');
+    expect(play?.ref).toBe('0:1');
+    expect(play?.picked).toBe(false);
+  });
+
+  test('a failed play cannot be picked', async () => {
+    const play = await pickInteresting(1, plays, maps, '0:3');
+    expect(play?.ref).toBe('0:1');
+  });
+
+  test('usual is the median of the top plays', async () => {
+    const many = [playOf(1, { pp: 600 }), playOf(2, { pp: 500 }), playOf(3, { pp: 400 })];
+    difficulty[1] = { stars: 4, ar: 9, od: 8 };
+    difficulty[2] = { stars: 5, ar: 9, od: 8 };
+    difficulty[3] = { stars: 6.5, ar: 9, od: 8 };
+    const play = await pickInteresting(1, many, maps, null);
+    expect(play?.ref).toBe('0:3');
+    expect(play?.signals).toEqual([{ kind: 'harder', stars: 1.5 }]);
+  });
+});
