@@ -43,7 +43,12 @@ function overview(s: WrappedSummary) {
 }
 
 function top(s: WrappedSummary) {
-  const best = s.topPlays[0];
+  const best = s.boards
+    .flatMap((board) => board.topPlays.slice(0, 1))
+    .reduce<WrappedSummary['boards'][number]['topPlays'][number] | undefined>(
+      (top, play) => (top && top.pp >= play.pp ? top : play),
+      undefined
+    );
   const pp = Math.round(best?.pp ?? 0);
   if (best) {
     const at = new Date(best.time * 1000);

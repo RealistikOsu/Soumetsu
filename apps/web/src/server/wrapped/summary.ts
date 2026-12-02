@@ -164,6 +164,10 @@ async function rebuildRow(userId: number, year: number, row: Row, now: Date) {
   });
 }
 
+// Summaries from before top plays were split by board can't be shown, whoever is looking.
+const outdated = (row: Row) =>
+  (row.data as unknown as WrappedSummary).boards.some((board) => !board.topPlays);
+
 // A dedication count that failed would otherwise stay missing for good once the year is over.
 function needsRebuild(row: Row, year: number, now: Date) {
   const data = row.data as unknown as WrappedSummary;
@@ -203,8 +207,8 @@ export async function wrappedFor(
       shareKey: row.share_key
     });
     if (!visible) throw notFound();
-    // Only the owner pays for a rebuild; share links get the stored copy.
-    if (isOwner && needsRebuild(row, year, now)) {
+    // Only the owner pays for a routine rebuild; share links get the stored copy.
+    if ((isOwner && needsRebuild(row, year, now)) || outdated(row)) {
       const stale = row;
       row = await shared(userId, year, () => rebuildRow(userId, year, stale, now));
     }

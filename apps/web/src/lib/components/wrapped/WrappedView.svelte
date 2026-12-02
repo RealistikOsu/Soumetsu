@@ -56,7 +56,8 @@
 
   // Held here rather than in the pages, which remount on every flip, so the cover behind a list page
   // follows what's selected and coming back to a page finds it as it was left.
-  const selected = $state({ top: 0, maps: 0, mappers: 0, artists: 0 });
+  const selected = $state({ topBoard: 0, top: 0, maps: 0, mappers: 0, artists: 0 });
+  const topBoards = $derived(summary.boards.filter((board) => board.topPlays.length));
   let mapperChoice = $state<MapperTab | null>(null);
   const mapperTab = $derived<MapperTab>(
     mapperChoice ?? (summary.mappers.length ? 'mappers' : 'artists')
@@ -85,7 +86,9 @@
   const pages = $derived.by(() => {
     const s = summary;
     const list: [WrappedPage, number | null][] = [['overview', null]];
-    if (s.topPlays.length) list.push(['top', s.topPlays[selected.top].map.setId]);
+    if (topBoards.length) {
+      list.push(['top', topBoards[selected.topBoard].topPlays[selected.top].map.setId]);
+    }
     if (s.interesting) list.push(['interesting', s.interesting.map.setId]);
     if (s.mostPlayed.length) list.push(['maps', s.mostPlayed[selected.maps].map.setId]);
     if (s.mappers.length || s.artists.length) {
@@ -114,7 +117,12 @@
     {#if shown === 'overview'}
       <Overview {summary} user={loaded.user} {mainHistory} />
     {:else if shown === 'top'}
-      <TopPlays {summary} bind:selected={selected.top} />
+      <TopPlays
+        {summary}
+        boards={topBoards}
+        bind:board={selected.topBoard}
+        bind:selected={selected.top}
+      />
     {:else if shown === 'interesting' && summary.interesting}
       <Interesting
         {summary}

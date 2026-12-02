@@ -127,7 +127,7 @@ const stored = (generatedAt: Date, extra: Partial<Row> = {}): Row => ({
   user_id: 1,
   year: 2026,
   share_key: 'key',
-  data: { year: 2026, interesting: null },
+  data: { year: 2026, boards: [], interesting: null },
   pick: null,
   generated_at: generatedAt,
   ...extra
@@ -203,7 +203,7 @@ describe('buildSummary', () => {
 
   test('stores only the shown map fields', async () => {
     const summary = await buildSummary(1, 2026, null);
-    expect(summary.topPlays[0].map).toEqual(map);
+    expect(summary.boards[0].topPlays[0].map).toEqual(map);
     expect(summary.mostPlayed[0].map).toEqual(map);
   });
 });
@@ -276,6 +276,14 @@ describe('wrappedFor', () => {
     expect(result.summary).toEqual(row.data as never);
   });
 
+  test('a summary from before top plays were per board is rebuilt for anyone', async () => {
+    row = stored(new Date('2026-12-09T23:00:00Z'), {
+      data: { year: 2026, boards: [{ mode: 0, rx: 0, plays: 1 }], interesting: null }
+    });
+    await wrappedFor(1, 2026, null, 'key', now);
+    expect(builds).toBe(1);
+  });
+
   test('a share link gets a stale row as stored, without a rebuild', async () => {
     row = stored(new Date('2026-12-08T00:00:00Z'));
     const result = await wrappedFor(1, 2026, 2, 'key', now);
@@ -303,7 +311,7 @@ describe('wrappedFor', () => {
 
   test('a missing dedication is rebuilt for the owner, even after the year', async () => {
     const later = new Date('2027-01-05T00:00:00Z');
-    const failed = { year: 2026, plays: 5, dedication: null, interesting: null };
+    const failed = { year: 2026, plays: 5, boards: [], dedication: null, interesting: null };
     row = stored(new Date('2027-01-02T00:00:00Z'), { data: failed });
     await wrappedFor(1, 2026, 2, 'key', later);
     expect(builds).toBe(0);
@@ -316,7 +324,7 @@ describe('wrappedFor', () => {
 
   test('no plays means no dedication and no rebuild', async () => {
     const later = new Date('2027-01-05T00:00:00Z');
-    const empty = { year: 2026, plays: 0, dedication: null, interesting: null };
+    const empty = { year: 2026, plays: 0, boards: [], dedication: null, interesting: null };
     row = stored(new Date('2027-01-02T00:00:00Z'), { data: empty });
     await wrappedFor(1, 2026, 1, null, later);
     expect(builds).toBe(0);
@@ -346,7 +354,7 @@ describe('setPick', () => {
 
   test('stores the pick and rebuilds only the interesting play', async () => {
     row = stored(new Date('2026-12-09T12:00:00Z'), {
-      data: { year: 2026, plays: 77, interesting: null }
+      data: { year: 2026, plays: 77, boards: [], interesting: null }
     });
     const interesting = await setPick(1, 2026, '0:1', now);
     expect(interesting).toEqual({ ref: '0:1', picked: true } as never);
@@ -355,6 +363,7 @@ describe('setPick', () => {
     expect(updates[0].data).toEqual({
       year: 2026,
       plays: 77,
+      boards: [],
       interesting: { ref: '0:1', picked: true }
     });
   });
@@ -367,7 +376,7 @@ describe('setPick', () => {
 
   test('waits for a rebuild in flight instead of saving over it', async () => {
     row = stored(new Date('2026-12-08T00:00:00Z'), {
-      data: { year: 2026, plays: 77, interesting: null }
+      data: { year: 2026, plays: 77, boards: [], interesting: null }
     });
     const release = hold();
     const viewing = wrappedFor(1, 2026, 1, null, now);

@@ -94,18 +94,25 @@ export interface StaffSummary {
   } | null;
 }
 
+export interface WrappedBoard {
+  mode: number;
+  rx: number;
+  plays: number;
+  // Weighted like the profile's: each map's best pass, by pp, 0.95 per place.
+  accuracy: number;
+  topPlays: WrappedPlay[];
+}
+
 export interface WrappedSummary {
   year: number;
   plays: number;
   seconds: number;
-  accuracy: number;
   dedication: number | null;
   peakHour: number | null;
-  boards: { mode: number; rx: number; plays: number }[];
+  boards: WrappedBoard[];
   modes: [number, number, number, number];
   mods: { combo: string; plays: number }[];
   firstPlaces: number;
-  topPlays: WrappedPlay[];
   interesting: InterestingPlay | null;
   mostPlayed: { map: WrappedMap; plays: number; bestAccuracy: number }[];
   mappers: {

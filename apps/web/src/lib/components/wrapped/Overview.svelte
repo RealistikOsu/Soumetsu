@@ -54,7 +54,7 @@
   const boardName = (b: { mode: number; rx: number }) => `${modeNames[b.mode]} ${relaxNames[b.rx]}`;
 
   const net = $derived(summary.casino?.net ?? 0);
-  const best = $derived(summary.topPlays[0]);
+  const best = $derived(board.topPlays[0]);
 </script>
 
 <div class="wrapped-head">
@@ -91,7 +91,7 @@
   </div>
   <div class="wrapped-stat">
     <small>{m.wrapped_stat_accuracy_avg()}</small>
-    <b>{number(summary.accuracy, 2)}%</b>
+    <b>{number(board.accuracy, 2)}%</b>
   </div>
   {#if best}
     <div class="wrapped-stat">
@@ -118,11 +118,11 @@
 <Quip quip={quipFor('overview', summary)} />
 
 <div class="wrapped-rows">
-  {#if summary.topPlays.length}
+  {#if board.topPlays.length}
     <div>
       <h4>{m.wrapped_page_top()}</h4>
       <div class="wrapped-mini">
-        {#each summary.topPlays.slice(0, 5) as play, i (play.ref)}
+        {#each board.topPlays.slice(0, 5) as play, i (play.ref)}
           <div
             style:background-image="url({coverUrl(play.map.setId)})"
             title="{play.map.artist} - {play.map.title} [{play.map.version}]"

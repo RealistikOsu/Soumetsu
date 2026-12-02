@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { WrappedMap } from '$lib/wrapped/types';
-import { shownMods, splitSong, summarisePlays, type Play } from './plays';
+import { shownMods, splitSong, summarisePlays, weightedAccuracy, type Play } from './plays';
 
 const map = (id: number, artist = 'xi', setId = id): WrappedMap => ({
   beatmapId: id,
@@ -51,37 +51,57 @@ describe('splitSong', () => {
 });
 
 describe('summarisePlays', () => {
-  test('counts every play and averages passed accuracy', () => {
-    const summary = summarisePlays(
-      [play({ accuracy: 98 }), play({ accuracy: 96 }), play({ accuracy: 50, passed: false })],
-      maps
-    );
+  test('counts every play and its time', () => {
+    const summary = summarisePlays([play(), play(), play({ passed: false })], maps);
     expect(summary.plays).toBe(3);
     expect(summary.seconds).toBe(180);
-    expect(summary.accuracy).toBe(97);
   });
 
   test('top plays are passed only, pp desc, capped at 10', () => {
-    const plays = Array.from({ length: 12 }, (_, i) => play({ pp: 100 + i }));
-    plays.push(play({ pp: 999, passed: false }));
-    const { topPlays } = summarisePlays(plays, maps);
+    const many: Record<string, WrappedMap> = {};
+    const plays = Array.from({ length: 12 }, (_, i) => {
+      many[`m${i}`] = map(i);
+      return play({ md5: `m${i}`, pp: 100 + i });
+    });
+    plays.push(play({ md5: 'm0', pp: 999, passed: false }));
+    const [{ topPlays }] = summarisePlays(plays, many).boards;
     expect(topPlays).toHaveLength(10);
     expect(topPlays[0].pp).toBe(111);
     expect(topPlays.some((p) => p.pp === 999)).toBe(false);
   });
 
-  test('plays on maps that give no pp stay out of top plays', () => {
-    const { topPlays } = summarisePlays(
-      [play({ pp: 900, ranked: false }), play({ pp: 100 })],
+  test('a map shows once, with its best pass', () => {
+    const [{ topPlays }] = summarisePlays(
+      [play({ pp: 300 }), play({ pp: 500 }), play({ md5: 'b', pp: 400 })],
+      maps
+    ).boards;
+    expect(topPlays.map((p) => p.pp)).toEqual([500, 400]);
+  });
+
+  test('top plays and accuracy are per board', () => {
+    const { boards } = summarisePlays(
+      [play({ rx: 1, pp: 700, accuracy: 96 }), play({ rx: 1 }), play({ rx: 0, pp: 200 })],
       maps
     );
+    expect(boards.map((b) => [b.rx, b.topPlays.map((p) => p.pp)])).toEqual([
+      [1, [700]],
+      [0, [200]]
+    ]);
+    expect(boards[0].accuracy).toBe(96);
+  });
+
+  test('plays on maps that give no pp stay out of top plays', () => {
+    const [{ topPlays }] = summarisePlays(
+      [play({ pp: 900, ranked: false }), play({ md5: 'b', pp: 100 })],
+      maps
+    ).boards;
     expect(topPlays.map((p) => p.pp)).toEqual([100]);
   });
 
   test('missing maps count in totals only', () => {
     const summary = summarisePlays([play({ md5: 'x' }), play({ md5: 'x' })], maps);
     expect(summary.plays).toBe(2);
-    expect(summary.topPlays).toEqual([]);
+    expect(summary.boards[0].topPlays).toEqual([]);
     expect(summary.mostPlayed).toEqual([]);
     expect(summary.artists).toEqual([]);
   });
@@ -97,7 +117,11 @@ describe('summarisePlays', () => {
       ],
       maps
     );
-    expect(summary.boards[0]).toEqual({ mode: 0, rx: 1, plays: 3 });
+    expect(summary.boards.map(({ mode, rx, plays }) => ({ mode, rx, plays }))[0]).toEqual({
+      mode: 0,
+      rx: 1,
+      plays: 3
+    });
     expect(summary.modes).toEqual([4, 0, 0, 1]);
   });
 
@@ -179,5 +203,16 @@ describe('shownMods', () => {
   test('default speeds show as the plain mod', () => {
     expect(shownMods({ mods: ['DT'], settings: { DT: { speed_change: 1.5 } } })).toEqual(['DT']);
     expect(shownMods({ mods: ['HD', 'NC'] })).toEqual(['HD', 'NC']);
+  });
+});
+
+describe('weightedAccuracy', () => {
+  test('higher pp plays weigh more, 0.95 per place', () => {
+    const accuracy = weightedAccuracy([play({ accuracy: 100 }), play({ accuracy: 90 })]);
+    expect(accuracy).toBeCloseTo((100 + 90 * 0.95) / 1.95);
+  });
+
+  test('no passes is 0', () => {
+    expect(weightedAccuracy([])).toBe(0);
   });
 });

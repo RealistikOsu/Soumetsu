@@ -48,19 +48,25 @@ const THURSDAY_1441 = Date.UTC(2026, 2, 12, 14, 41) / 1000;
 const THURSDAY_1700 = Date.UTC(2026, 2, 12, 17, 0) / 1000;
 const SATURDAY_1200 = Date.UTC(2026, 2, 14, 12, 0) / 1000;
 
+const board = (mode: number, rx: number, plays: number, topPlays: WrappedPlay[] = []) => ({
+  mode,
+  rx,
+  plays,
+  accuracy: 97.84,
+  topPlays
+});
+
 function summary(over: Partial<WrappedSummary> = {}): WrappedSummary {
   return {
     year: 2026,
     plays: 4212,
     seconds: 219_600,
-    accuracy: 97.84,
     dedication: 4,
     peakHour: 20,
-    boards: [{ mode: 0, rx: 0, plays: 4212 }],
+    boards: [board(0, 0, 4212, [play(588, SATURDAY_1200)])],
     modes: [4212, 0, 0, 0],
     mods: [{ combo: 'HDDT', plays: 1600 }],
     firstPlaces: 37,
-    topPlays: [play(588, SATURDAY_1200)],
     interesting: null,
     mostPlayed: [{ map, plays: 96, bestAccuracy: 99 }],
     mappers: [{ name: 'm', plays: 412, bestPp: 540, maps: 14, cover: 1, avatar: null }],
@@ -99,6 +105,8 @@ function summary(over: Partial<WrappedSummary> = {}): WrappedSummary {
   };
 }
 
+const topped = (plays: WrappedPlay[]) => summary({ boards: [board(0, 0, 4212, plays)] });
+
 const social = (over: Partial<NonNullable<WrappedSummary['social']>>) =>
   summary({ social: { ...summary().social!, ...over } });
 
@@ -124,7 +132,7 @@ describe('overview', () => {
 
 describe('top', () => {
   test('a best play set during weekday working hours gets the work line', () => {
-    const quip = quipFor('top', summary({ topPlays: [play(588.4, THURSDAY_1441)] }));
+    const quip = quipFor('top', topped([play(588.4, THURSDAY_1441)]));
     expect(quip).toEqual({
       key: 'wrapped_quip_top_work',
       params: { pp: 588, clock: '14:41', day: 'Thursday' }
@@ -132,7 +140,7 @@ describe('top', () => {
   });
 
   test('after 5pm or at the weekend it is the default', () => {
-    expect(quipFor('top', summary({ topPlays: [play(588, THURSDAY_1700)] }))).toEqual({
+    expect(quipFor('top', topped([play(588, THURSDAY_1700)]))).toEqual({
       key: 'wrapped_quip_top_default',
       params: { pp: 588 }
     });
@@ -141,7 +149,7 @@ describe('top', () => {
 
   test('only the best play counts', () => {
     const plays = [play(600, SATURDAY_1200), play(500, THURSDAY_1441)];
-    expect(quipFor('top', summary({ topPlays: plays })).key).toBe('wrapped_quip_top_default');
+    expect(quipFor('top', topped(plays)).key).toBe('wrapped_quip_top_default');
   });
 });
 
@@ -160,12 +168,12 @@ describe("in the viewer's zone", () => {
   test('working hours, clock and weekday are local', () => {
     const thursdayOneAm = Date.UTC(2026, 2, 12, 1, 0) / 1000;
     inZone('Asia/Tokyo', () => {
-      expect(quipFor('top', summary({ topPlays: [play(588, thursdayOneAm)] }))).toEqual({
+      expect(quipFor('top', topped([play(588, thursdayOneAm)]))).toEqual({
         key: 'wrapped_quip_top_work',
         params: { pp: 588, clock: '10:00', day: 'Thursday' }
       });
       // 14:41 UTC is 23:41 in Tokyo.
-      expect(quipFor('top', summary({ topPlays: [play(588, THURSDAY_1441)] })).key).toBe(
+      expect(quipFor('top', topped([play(588, THURSDAY_1441)])).key).toBe(
         'wrapped_quip_top_default'
       );
     });
@@ -269,11 +277,7 @@ describe('interesting', () => {
 });
 
 describe('mods', () => {
-  const boards = [
-    { mode: 0, rx: 1, plays: 2000 },
-    { mode: 0, rx: 4, plays: 611 },
-    { mode: 0, rx: 0, plays: 1601 }
-  ];
+  const boards = [board(0, 1, 2000), board(0, 4, 611), board(0, 0, 1601)];
 
   test('more than half relax (stable and lazer) gets the relax line', () => {
     expect(quipFor('mods', summary({ boards }))).toEqual({
@@ -283,11 +287,7 @@ describe('mods', () => {
   });
 
   test('more than half autopilot (stable and lazer) gets the autopilot line', () => {
-    const ap = [
-      { mode: 0, rx: 2, plays: 300 },
-      { mode: 0, rx: 5, plays: 100 },
-      { mode: 0, rx: 0, plays: 100 }
-    ];
+    const ap = [board(0, 2, 300), board(0, 5, 100), board(0, 0, 100)];
     expect(quipFor('mods', summary({ boards: ap, plays: 500 }))).toEqual({
       key: 'wrapped_quip_mods_autopilot',
       params: { share: 80 }
@@ -295,10 +295,7 @@ describe('mods', () => {
   });
 
   test('exactly half is not more than half', () => {
-    const even = [
-      { mode: 0, rx: 1, plays: 50 },
-      { mode: 0, rx: 0, plays: 50 }
-    ];
+    const even = [board(0, 1, 50), board(0, 0, 50)];
     expect(quipFor('mods', summary({ boards: even, plays: 100 })).key).toBe(
       'wrapped_quip_mods_default'
     );
@@ -501,7 +498,7 @@ describe('messages', () => {
   const cases: [Page, WrappedSummary, { rankFrom?: number; rankTo?: number }?][] = [
     ['overview', summary({ peakHour: 3 })],
     ['overview', summary()],
-    ['top', summary({ topPlays: [play(588, THURSDAY_1441)] })],
+    ['top', topped([play(588, THURSDAY_1441)])],
     ['top', summary()],
     ...(
       [
@@ -527,12 +524,9 @@ describe('messages', () => {
     ['maps', summary()],
     ['mappers', summary()],
     ['mappers', summary({ mappers: [] })],
-    [
-      'mods',
-      summary({ boards: [{ mode: 0, rx: 1, plays: 10 }], modes: [399, 1, 0, 0], plays: 400 })
-    ],
+    ['mods', summary({ boards: [board(0, 1, 10)], modes: [399, 1, 0, 0], plays: 400 })],
     ['mods', summary()],
-    ['mods', summary({ boards: [{ mode: 0, rx: 2, plays: 10 }] })],
+    ['mods', summary({ boards: [board(0, 2, 10)] })],
     ['mods', summary({ mods: [{ combo: '', plays: 10 }] })],
     ['rank', summary(), { rankFrom: 10, rankTo: 5 }],
     ['rank', summary()],

@@ -1,5 +1,5 @@
 import { STABLE_MODS } from '$lib/mods';
-import type { WrappedMap, WrappedPlay, WrappedSummary } from '$lib/wrapped/types';
+import type { WrappedBoard, WrappedMap, WrappedSummary } from '$lib/wrapped/types';
 
 export interface Play {
   ref: string;
@@ -19,16 +19,7 @@ export interface Play {
 
 type PlaySummary = Pick<
   WrappedSummary,
-  | 'plays'
-  | 'seconds'
-  | 'accuracy'
-  | 'peakHour'
-  | 'boards'
-  | 'modes'
-  | 'mods'
-  | 'topPlays'
-  | 'mostPlayed'
-  | 'artists'
+  'plays' | 'seconds' | 'peakHour' | 'boards' | 'modes' | 'mods' | 'mostPlayed' | 'artists'
 >;
 
 export const DEFAULT_RATE: Record<string, number> = { DT: 1.5, NC: 1.5, HT: 0.75, DC: 0.75 };
@@ -79,8 +70,31 @@ function mostCommon<K>(counts: Map<K, number>, limit: number) {
   return [...counts].sort((a, b) => b[1] - a[1]).slice(0, limit);
 }
 
+const TOP_PLAYS = 10;
+const WEIGHTED = 100;
+
+// Each map's best pass on maps that give pp, so the same map can't fill the list.
+export function boardBest(plays: Play[]) {
+  const best = new Map<string, Play>();
+  for (const p of plays) {
+    if (!p.passed || !p.ranked) continue;
+    const held = best.get(p.md5);
+    if (!held || p.pp > held.pp) best.set(p.md5, p);
+  }
+  return [...best.values()].sort((a, b) => b.pp - a.pp);
+}
+
+export function weightedAccuracy(best: Play[]) {
+  let sum = 0;
+  let weights = 0;
+  best.slice(0, WEIGHTED).forEach((p, i) => {
+    sum += p.accuracy * 0.95 ** i;
+    weights += 0.95 ** i;
+  });
+  return weights ? sum / weights : 0;
+}
+
 export function summarisePlays(plays: Play[], maps: Record<string, WrappedMap>): PlaySummary {
-  const passed = plays.filter((p) => p.passed);
   const known = plays.filter((p) => maps[p.md5]);
 
   const boards = new Map<string, { mode: number; rx: number; plays: number }>();
@@ -100,20 +114,25 @@ export function summarisePlays(plays: Play[], maps: Record<string, WrappedMap>):
     hours.set(hour, (hours.get(hour) ?? 0) + 1);
   }
 
-  const topPlays: WrappedPlay[] = known
-    .filter((p) => p.passed && p.ranked)
-    .sort((a, b) => b.pp - a.pp)
-    .slice(0, 10)
-    .map((p) => ({
-      ref: p.ref,
-      map: maps[p.md5],
-      mode: p.mode,
-      rx: p.rx,
-      mods: shownMods(p),
-      pp: p.pp,
-      accuracy: p.accuracy,
-      time: p.time
-    }));
+  const withBest = [...boards.values()]
+    .sort((a, b) => b.plays - a.plays)
+    .map((board): WrappedBoard => {
+      const best = boardBest(known.filter((p) => p.mode === board.mode && p.rx === board.rx));
+      return {
+        ...board,
+        accuracy: weightedAccuracy(best),
+        topPlays: best.slice(0, TOP_PLAYS).map((p) => ({
+          ref: p.ref,
+          map: maps[p.md5],
+          mode: p.mode,
+          rx: p.rx,
+          mods: shownMods(p),
+          pp: p.pp,
+          accuracy: p.accuracy,
+          time: p.time
+        }))
+      };
+    });
 
   const perMap = new Map<string, { plays: number; bestAccuracy: number }>();
   for (const p of known) {
@@ -157,12 +176,10 @@ export function summarisePlays(plays: Play[], maps: Record<string, WrappedMap>):
   return {
     plays: plays.length,
     seconds,
-    accuracy: passed.length ? passed.reduce((sum, p) => sum + p.accuracy, 0) / passed.length : 0,
     peakHour: peak ? peak[0] : null,
-    boards: [...boards.values()].sort((a, b) => b.plays - a.plays),
+    boards: withBest,
     modes,
     mods: mostCommon(combos, 5).map(([combo, count]) => ({ combo, plays: count })),
-    topPlays,
     mostPlayed,
     artists
   };
