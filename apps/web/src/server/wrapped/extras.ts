@@ -191,7 +191,7 @@ export async function social(userId: number, year: number): Promise<SocialSummar
       WHERE uc.user = ${userId}
       LIMIT 1
     `),
-    // comment_date is text, so the range can't use an index; the profile side narrows by prof first.
+    // comment_date is text, so the range can't use an index; both sides narrow by prof or op first.
     db.$queryRaw<{ written: bigint | number; received: bigint | number }[]>(Prisma.sql`
       SELECT
         (SELECT COUNT(*) FROM user_comments

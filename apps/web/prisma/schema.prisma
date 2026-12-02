@@ -329,6 +329,8 @@ model rap_logs {
   text     String @db.Text
   datetime Int
   through  String @db.Text
+
+  @@index([userid, datetime], map: "idx_rap_logs_user_time")
 }
 
 model rx_stats {
@@ -423,6 +425,7 @@ model user_comments {
   comment_date String @default("0") @db.VarChar(30)
 
   @@index([prof], map: "prof")
+  @@index([op], map: "idx_user_comments_op")
 }
 
 model user_pinned {
