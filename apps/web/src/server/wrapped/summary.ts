@@ -10,7 +10,7 @@ import { casino, commissions, daily, shop, social } from './extras';
 import { pickInteresting } from './interesting';
 import { firstPlacesSet, loadPlays, type MapRecord } from './load';
 import { favouriteMappers } from './mappers';
-import { summarisePlays } from './plays';
+import { shownMods, summarisePlays } from './plays';
 import { staff } from './staff';
 
 const PICK_LIST = 50;
@@ -255,7 +255,7 @@ export async function wrappedPlays(userId: number, year: number, now = new Date(
       map: wrappedMap(maps[play.md5]),
       mode: play.mode,
       rx: play.rx,
-      mods: play.mods,
+      mods: shownMods(play),
       pp: play.pp,
       accuracy: play.accuracy,
       time: play.time

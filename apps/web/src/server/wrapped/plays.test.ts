@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { WrappedMap } from '$lib/wrapped/types';
-import { splitSong, summarisePlays, type Play } from './plays';
+import { shownMods, splitSong, summarisePlays, type Play } from './plays';
 
 const map = (id: number, artist = 'xi', setId = id): WrappedMap => ({
   beatmapId: id,
@@ -148,5 +148,19 @@ describe('summarisePlays', () => {
       grouped
     );
     expect(summary.artists).toEqual([{ name: 'xi', plays: 4, bestPp: 200, cover: 20 }]);
+  });
+});
+
+describe('shownMods', () => {
+  test('a custom speed shows next to its mod', () => {
+    expect(shownMods({ mods: ['EZ', 'HT'], settings: { HT: { speed_change: 0.85 } } })).toEqual([
+      'EZ',
+      'HT(0.85x)'
+    ]);
+  });
+
+  test('default speeds show as the plain mod', () => {
+    expect(shownMods({ mods: ['DT'], settings: { DT: { speed_change: 1.5 } } })).toEqual(['DT']);
+    expect(shownMods({ mods: ['HD', 'NC'] })).toEqual(['HD', 'NC']);
   });
 });

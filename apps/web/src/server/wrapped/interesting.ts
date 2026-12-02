@@ -3,7 +3,7 @@ import { db } from '$server/db';
 import { difficultyOf } from '$server/pp';
 import type { InterestingPlay, Signal } from '$lib/wrapped/types';
 import { rateOf, STABLE_TABLES, type MapRecord } from './load';
-import type { Play } from './plays';
+import { shownMods, type Play } from './plays';
 
 const USUAL_PLAYS = 50;
 const USUAL_MINIMUM = 5;
@@ -185,7 +185,7 @@ export async function pickInteresting(
     map: { beatmapId, setId, artist, title, version },
     mode: play.mode,
     rx: play.rx,
-    mods: play.mods,
+    mods: shownMods(play),
     pp: play.pp,
     accuracy: play.accuracy,
     time: play.time,

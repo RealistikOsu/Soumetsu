@@ -29,6 +29,20 @@ type PlaySummary = Pick<
   | 'artists'
 >;
 
+export const DEFAULT_RATE: Record<string, number> = { DT: 1.5, NC: 1.5, HT: 0.75, DC: 0.75 };
+
+// The label players know a custom speed by: HT(0.85x).
+export function shownMods(play: Pick<Play, 'mods' | 'settings'>) {
+  return play.mods.map((acronym) => {
+    const rate = play.settings?.[acronym]?.speed_change;
+    const custom =
+      typeof rate === 'number' &&
+      acronym in DEFAULT_RATE &&
+      Math.abs(rate - DEFAULT_RATE[acronym]) >= 0.001;
+    return custom ? `${acronym}(${rate}x)` : acronym;
+  });
+}
+
 export function splitSong(songName: string, diffName: string) {
   const suffix = ` [${diffName}]`;
   const name = songName.endsWith(suffix) ? songName.slice(0, -suffix.length) : songName;
@@ -82,7 +96,7 @@ export function summarisePlays(plays: Play[], maps: Record<string, WrappedMap>):
       map: maps[p.md5],
       mode: p.mode,
       rx: p.rx,
-      mods: p.mods,
+      mods: shownMods(p),
       pp: p.pp,
       accuracy: p.accuracy,
       time: p.time

@@ -3,7 +3,7 @@ import { db } from '$server/db';
 import { modAcronyms } from '$lib/mods';
 import type { WrappedMap } from '$lib/wrapped/types';
 import { yearRange } from '$lib/wrapped/year';
-import { splitSong, type Play } from './plays';
+import { DEFAULT_RATE, splitSong, type Play } from './plays';
 
 export type MapRecord = WrappedMap & {
   mapperId: number;
@@ -17,7 +17,6 @@ export type MapRecord = WrappedMap & {
 
 export const STABLE_TABLES = ['scores', 'scores_relax', 'scores_ap'];
 const CHUNK = 1000;
-const LAZER_RATE_MODS = ['DT', 'NC', 'HT', 'DC'];
 
 interface StableRow {
   id: bigint | number;
@@ -29,6 +28,7 @@ interface StableRow {
   completed: number;
   time: number;
   playtime: number;
+  playback_rate: number | string;
 }
 
 interface LazerRow {
@@ -104,13 +104,19 @@ export async function loadMaps(md5s: string[]) {
 }
 
 export function rateOf(play: Play) {
-  for (const acronym of LAZER_RATE_MODS) {
-    if (!play.mods.includes(acronym)) continue;
-    const custom = play.settings?.[acronym]?.speed_change;
-    if (typeof custom === 'number' && custom > 0) return custom;
-    return acronym === 'DT' || acronym === 'NC' ? 1.5 : 0.75;
-  }
-  return 1;
+  const rated = play.mods.find((acronym) => acronym in DEFAULT_RATE);
+  if (!rated) return 1;
+  const custom = play.settings?.[rated]?.speed_change;
+  return typeof custom === 'number' && custom > 0 ? custom : DEFAULT_RATE[rated];
+}
+
+// Stable keeps a custom speed (HT at 0.85x) in playback_rate rather than in the mod bits.
+export function stableMods(bits: number, playbackRate: number) {
+  const mods = modAcronyms(bits);
+  const rated = mods.find((acronym) => acronym in DEFAULT_RATE);
+  if (!rated || !playbackRate || Math.abs(playbackRate - DEFAULT_RATE[rated]) < 0.001)
+    return { mods };
+  return { mods, settings: { [rated]: { speed_change: playbackRate } } };
 }
 
 function lazerMods(raw: LazerRow['mods']) {
@@ -128,7 +134,7 @@ async function stablePlays(userId: number, start: number, end: number) {
   const perTable = await Promise.all(
     STABLE_TABLES.map(async (table, rx) => {
       const rows = await db.$queryRaw<StableRow[]>(Prisma.sql`
-        SELECT id, beatmap_md5, play_mode, mods, accuracy, pp, completed, time, playtime
+        SELECT id, beatmap_md5, play_mode, mods, accuracy, pp, completed, time, playtime, playback_rate
         FROM ${Prisma.raw(table)}
         WHERE userid = ${userId} AND time >= ${start} AND time < ${end}
       `);
@@ -137,7 +143,7 @@ async function stablePlays(userId: number, start: number, end: number) {
         md5: row.beatmap_md5,
         mode: Number(row.play_mode),
         rx,
-        mods: modAcronyms(Number(row.mods)),
+        ...stableMods(Number(row.mods), Number(row.playback_rate)),
         accuracy: Number(row.accuracy),
         pp: Number(row.pp),
         passed: Number(row.completed) >= 2,
