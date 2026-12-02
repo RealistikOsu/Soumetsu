@@ -86,7 +86,10 @@
 
   function onkeydown(event: KeyboardEvent) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.target instanceof Element && event.target.closest('input, select, textarea, dialog'))
+    if (
+      event.target instanceof Element &&
+      event.target.closest('input, select, textarea, dialog, [role="tablist"]')
+    )
       return;
     if (event.key === 'ArrowLeft') go(index - 1);
     else if (event.key === 'ArrowRight') go(index + 1);

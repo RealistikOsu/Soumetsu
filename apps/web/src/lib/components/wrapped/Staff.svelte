@@ -10,6 +10,7 @@
   import type { StaffSummary, WrappedSummary } from '$lib/wrapped/types';
   import Count from './Count.svelte';
   import Quip from './Quip.svelte';
+  import WrappedTabs from './WrappedTabs.svelte';
 
   let {
     summary,
@@ -21,7 +22,12 @@
     tab: StaffTab;
   } = $props();
 
-  const tabs = $derived((['nominator', 'moderator'] as const).filter((t) => staff[t]));
+  const tabs = $derived(
+    [
+      { id: 'nominator' as const, label: m.wrapped_tab_nominator() },
+      { id: 'moderator' as const, label: m.wrapped_tab_moderator() }
+    ].filter((t) => staff[t.id])
+  );
   const nominator = $derived(staff.nominator);
   const moderator = $derived(staff.moderator);
 
@@ -34,7 +40,7 @@
       ? [
           { label: m.wrapped_stat_sets_ranked(), value: nominator.ranked, colour: 'var(--green)' },
           { label: m.wrapped_stat_sets_loved(), value: nominator.loved, colour: 'var(--pink)' },
-          { label: m.wrapped_stat_unranked(), value: nominator.unranked, colour: 'var(--muted)' }
+          { label: m.wrapped_stat_unranked(), value: nominator.unranked, colour: 'var(--text)' }
         ].filter((c) => c.value > 0)
       : []
   );
@@ -57,19 +63,9 @@
 
 <h1 class="wrapped-title"><small>{summary.year}</small>{m.wrapped_page_staff()}</h1>
 
-<div class="wrapped-tabs" role="tablist">
-  {#each tabs as t (t)}
-    <button
-      type="button"
-      role="tab"
-      class:active={t === tab}
-      aria-selected={t === tab}
-      onclick={() => (tab = t)}
-    >
-      {t === 'nominator' ? m.wrapped_tab_nominator() : m.wrapped_tab_moderator()}
-    </button>
-  {/each}
-</div>
+{#if tabs.length > 1}
+  <WrappedTabs {tabs} bind:active={tab} />
+{/if}
 
 {#if tab === 'nominator' && nominator}
   <div class="wrapped-stats">

@@ -9,6 +9,7 @@
   import type { WrappedSummary } from '$lib/wrapped/types';
   import CoverStrip from './CoverStrip.svelte';
   import Quip from './Quip.svelte';
+  import WrappedTabs from './WrappedTabs.svelte';
 
   let {
     summary,
@@ -21,7 +22,12 @@
     selected: number;
   } = $props();
 
-  const tabs = $derived((['mappers', 'artists'] as const).filter((t) => summary[t].length > 0));
+  const tabs = $derived(
+    [
+      { id: 'mappers' as const, label: m.wrapped_tab_mappers() },
+      { id: 'artists' as const, label: m.wrapped_tab_artists() }
+    ].filter((t) => summary[t.id].length > 0)
+  );
   const list = $derived(summary[tab]);
   const entry = $derived(list[selected]);
 </script>
@@ -29,19 +35,7 @@
 <h1 class="wrapped-title"><small>{summary.year}</small>{m.wrapped_page_mappers()}</h1>
 
 {#if tabs.length > 1}
-  <div class="wrapped-tabs" role="tablist">
-    {#each tabs as t (t)}
-      <button
-        type="button"
-        role="tab"
-        class:active={t === tab}
-        aria-selected={t === tab}
-        onclick={() => (tab = t)}
-      >
-        {t === 'mappers' ? m.wrapped_tab_mappers() : m.wrapped_tab_artists()}
-      </button>
-    {/each}
-  </div>
+  <WrappedTabs {tabs} bind:active={tab} />
 {/if}
 
 <CoverStrip sets={list.map((e) => e.cover)} labels={list.map((e) => e.name)} bind:selected />
