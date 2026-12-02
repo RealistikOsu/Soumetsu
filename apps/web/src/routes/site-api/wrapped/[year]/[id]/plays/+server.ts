@@ -1,0 +1,8 @@
+import { handle, ok } from '$server/respond';
+import { ownerOf } from '$server/wrapped/params';
+import { wrappedPlays } from '$server/wrapped/summary';
+
+export const GET = handle(async ({ request, params }) => {
+  const { id, year } = await ownerOf(request, params);
+  return ok(await wrappedPlays(id, year));
+});

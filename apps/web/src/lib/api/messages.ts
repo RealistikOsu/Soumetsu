@@ -136,6 +136,9 @@ const messages: Record<string, Message> = {
   'casino.no_game': m.casino_err_no_game,
   'casino.invalid_move': m.casino_err_invalid_move,
 
+  'wrapped.not_found': m.common_error_user_not_found,
+  'wrapped.invalid_pick': m.common_error_invalid_request,
+
   network_error: m.common_error_network
 };
 
