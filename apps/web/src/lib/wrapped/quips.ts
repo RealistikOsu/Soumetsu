@@ -68,7 +68,7 @@ function interesting(s: WrappedSummary) {
   const signal = signals.toSorted((a, b) => STRENGTH.indexOf(a.kind) - STRENGTH.indexOf(b.kind))[0];
   switch (signal?.kind) {
     case 'ar':
-      return line(signal.value < 0 ? 'interesting_ar' : 'interesting_ar_high', {
+      return line(signal.value < 5 ? 'interesting_ar' : 'interesting_ar_high', {
         ar: signal.value,
         approach: approachSeconds(signal.value)
       });

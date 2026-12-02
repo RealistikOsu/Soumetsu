@@ -12,6 +12,9 @@ const COUNTED = 30;
 const LONG = 300;
 const RARE = 10;
 const HARDER = 1;
+// Low AR only stands out on maps too hard for it to be a beginner's default.
+const LOW_AR = 5;
+const LOW_AR_STARS = 5;
 
 const round = (value: number) => Math.round(value * 100) / 100;
 // DT pushes AR10 to 11 and OD past 10 on ordinary maps, so only going beyond that counts.
@@ -41,7 +44,8 @@ export function signalsFor(
   holdsFirst: boolean
 ): Signal[] {
   const signals: Signal[] = [];
-  if (beyond('ar', map.ar) > 0) signals.push({ kind: 'ar', value: round(map.ar) });
+  const lowAr = map.ar < LOW_AR && map.stars >= LOW_AR_STARS;
+  if (beyond('ar', map.ar) > 0 || lowAr) signals.push({ kind: 'ar', value: round(map.ar) });
   if (beyond('od', map.od) > 0) signals.push({ kind: 'od', value: round(map.od) });
   // CS only means circle size in standard and catch.
   if (play.mode === 0 || play.mode === 2) {
@@ -60,6 +64,8 @@ export function signalsFor(
 function weight(signal: Signal) {
   switch (signal.kind) {
     case 'ar':
+      if (signal.value >= 0 && signal.value < LOW_AR) return (3 * (LOW_AR - signal.value)) / LOW_AR;
+      return 3 + beyond('ar', signal.value);
     case 'od':
     case 'cs':
       return 3 + beyond(signal.kind, signal.value);

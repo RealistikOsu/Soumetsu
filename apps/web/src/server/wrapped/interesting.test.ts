@@ -158,6 +158,16 @@ describe('signalsFor', () => {
     ]);
   });
 
+  test('low AR on a hard map', () => {
+    expect(signalsFor(playOf(1), mapOf(1, { ar: 0, stars: 8.5 }), 8.5, 1000, false)).toEqual([
+      { kind: 'ar', value: 0 }
+    ]);
+  });
+
+  test('low AR on an easy map is ordinary', () => {
+    expect(signalsFor(playOf(1), mapOf(1, { ar: 4, stars: 2 }), 2, 1000, false)).toEqual([]);
+  });
+
   test('AR above 11', () => {
     expect(signalsFor(playOf(1), mapOf(1, { ar: 11.333333 }), 5, 1000, false)).toEqual([
       { kind: 'ar', value: 11.33 }
@@ -208,6 +218,12 @@ describe('scoreSignals', () => {
       { kind: 'rare', passes: 3 }
     ];
     expect(scoreSignals(odd, 150)).toBeGreaterThan(scoreSignals([], 600));
+  });
+
+  test('the lower the AR, the more it counts', () => {
+    expect(scoreSignals([{ kind: 'ar', value: 4 }], 0)).toBeCloseTo(0.6);
+    expect(scoreSignals([{ kind: 'ar', value: 0 }], 0)).toBe(3);
+    expect(scoreSignals([{ kind: 'ar', value: -2 }], 0)).toBe(5);
   });
 
   test('AR is measured from 11', () => {
