@@ -274,7 +274,7 @@
       ],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Minden kör {approachText} másodpercig ott lógott, mielőtt el kellett találni. Bőven volt idő pánikolni."
+        "arText=*": "AR {arText}. Minden kör {approachText} másodperccel előre szólt. Többel, mint a főbérlőd."
       }
     }
   ],

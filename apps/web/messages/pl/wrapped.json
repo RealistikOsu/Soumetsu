@@ -296,7 +296,7 @@
       ],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Każde kółko wisiało {approachText} s, zanim trzeba było w nie trafić. Dużo czasu na panikę."
+        "arText=*": "AR {arText}. Kółka przyjeżdżały {approachText} s przed czasem. Intercity może tylko pomarzyć."
       }
     }
   ],

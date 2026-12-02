@@ -270,7 +270,7 @@
       ],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Every circle hung around for {approachText}s before you had to hit it. Plenty of time to panic."
+        "arText=*": "AR {arText}. Every circle gave you {approachText}s notice. More than your landlord gives."
       }
     }
   ],
