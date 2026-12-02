@@ -51,7 +51,7 @@ async function mirrorCreator(setId: number) {
   }
 }
 
-export async function favouriteMappers(plays: Play[], maps: Record<string, MapRecord>) {
+export function playsPerSet(plays: Play[], maps: Record<string, MapRecord>) {
   const perSet: Record<number, { plays: number; bestPp: number; mapperId: number }> = {};
   for (const play of plays) {
     const map = maps[play.md5];
@@ -60,11 +60,14 @@ export async function favouriteMappers(plays: Play[], maps: Record<string, MapRe
     entry.plays++;
     if (play.passed) entry.bestPp = Math.max(entry.bestPp, play.pp);
   }
-
-  const top = Object.entries(perSet)
+  return Object.entries(perSet)
     .map(([setId, entry]) => ({ setId: Number(setId), ...entry }))
     .sort((a, b) => b.plays - a.plays)
     .slice(0, TOP_SETS);
+}
+
+export async function favouriteMappers(plays: Play[], maps: Record<string, MapRecord>) {
+  const top = playsPerSet(plays, maps);
 
   const uploaded = top.filter((set) => set.setId >= UPLOADED_SETS);
   const users = uploaded.length

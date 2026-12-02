@@ -1,17 +1,7 @@
-import { describe, expect, mock, test } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
 import type { MapRecord } from './load';
+import { groupMappers, playsPerSet } from './mappers';
 import type { Play } from './plays';
-
-mock.module('$server/db', () => ({
-  db: {
-    users: {
-      findMany: async ({ where }: { where: { id: { in: number[] } } }) =>
-        where.id.in.map((id) => ({ id, username: `mapper${id}` }))
-    }
-  }
-}));
-
-const { favouriteMappers, groupMappers } = await import('./mappers');
 
 describe('groupMappers', () => {
   test('merges sets by creator', () => {
@@ -43,12 +33,11 @@ describe('groupMappers', () => {
   });
 });
 
-describe('favouriteMappers', () => {
-  const uploaded = 1_000_000_001;
-  const map = { beatmapId: 1, setId: uploaded, mapperId: 7 } as MapRecord;
-  const play = (pp: number, passed: boolean): Play => ({
+describe('playsPerSet', () => {
+  const map = { beatmapId: 1, setId: 5, mapperId: 7 } as MapRecord;
+  const play = (pp: number, passed: boolean, md5 = 'a'): Play => ({
     ref: `0:${pp}`,
-    md5: 'a',
+    md5,
     mode: 0,
     rx: 0,
     mods: [],
@@ -59,8 +48,10 @@ describe('favouriteMappers', () => {
     seconds: 60
   });
 
-  test('counts every play but takes best pp from passes', async () => {
-    const mappers = await favouriteMappers([play(120, true), play(400, false)], { a: map });
-    expect(mappers).toEqual([{ name: 'mapper7', plays: 2, bestPp: 120, maps: 1, cover: uploaded }]);
+  test('counts every play but takes best pp from passes', () => {
+    const sets = playsPerSet([play(120, true), play(400, false), play(900, true, 'gone')], {
+      a: map
+    });
+    expect(sets).toEqual([{ setId: 5, plays: 2, bestPp: 120, mapperId: 7 }]);
   });
 });
