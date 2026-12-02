@@ -511,8 +511,24 @@
     font-weight: 600;
   }
 
-  .wrapped-dialog > .btn {
+  .wrapped-dialog > .btn,
+  .wrapped-dialog > .input {
     margin-bottom: 10px;
+  }
+
+  .wrapped-dialog > .input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+  }
+
+  .wrapped-dialog > .input:focus {
+    border-color: var(--blue);
+    outline: none;
   }
 
   .wrapped-dialog ul {

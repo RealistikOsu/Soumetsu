@@ -67,6 +67,8 @@
   "wrapped_pick_another": "Wybierz inny wynik",
   "wrapped_pick_title": "Wybierz wynik",
   "wrapped_pick_empty": "Nie ma z czego wybierać.",
+  "wrapped_pick_search": "Szukaj po piosence, mapie albo modzie",
+  "wrapped_pick_no_match": "Nic nie pasuje.",
   "wrapped_pick_reset": "Przywróć automatyczny wybór",
   "wrapped_stat_best_accuracy": "Najlepsza celność",
   "wrapped_tab_mappers": "Mapperzy",

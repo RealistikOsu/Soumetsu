@@ -65,6 +65,8 @@
   "wrapped_pick_another": "Válassz másikat",
   "wrapped_pick_title": "Válassz eredményt",
   "wrapped_pick_empty": "Nincs miből választani.",
+  "wrapped_pick_search": "Keresés dal, map vagy mod szerint",
+  "wrapped_pick_no_match": "Nincs ilyen játékod.",
   "wrapped_pick_reset": "Vissza az automatikus választáshoz",
   "wrapped_stat_best_accuracy": "Legjobb pontosság",
   "wrapped_tab_mappers": "Mapperek",

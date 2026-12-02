@@ -397,7 +397,7 @@ describe('wrappedPlays', () => {
       play('0:4', 900, true, 'unknown'),
       ...Array.from({ length: 60 }, (_, i) => play(`1:${i}`, i))
     ];
-    const best = await wrappedPlays(1, 2026, now);
+    const best = await wrappedPlays(1, 2026, '', now);
     expect(best).toHaveLength(50);
     expect(best[0]).toEqual({
       ref: '0:2',
@@ -412,8 +412,14 @@ describe('wrappedPlays', () => {
     expect(best[1].ref).toBe('0:1');
   });
 
+  test('the pick list searches song names', async () => {
+    plays = [play('0:1', 100), play('0:2', 300)];
+    expect(await wrappedPlays(1, 2026, '  t   v ', now)).toHaveLength(2);
+    expect(await wrappedPlays(1, 2026, 'heat abnormal', now)).toEqual([]);
+  });
+
   test('rejects years outside the window', async () => {
-    const error = (await rejection(wrappedPlays(1, 2027, now))) as Failure;
+    const error = (await rejection(wrappedPlays(1, 2027, '', now))) as Failure;
     expect(error.status).toBe(404);
   });
 });

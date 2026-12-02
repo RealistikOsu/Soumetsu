@@ -10,7 +10,7 @@ import { casino, commissions, daily, shop, social } from './extras';
 import { pickInteresting } from './interesting';
 import { firstPlacesSet, loadPlays, type MapRecord } from './load';
 import { favouriteMappers } from './mappers';
-import { shownMods, summarisePlays } from './plays';
+import { shownMods, summarisePlays, type Play } from './plays';
 import { staff } from './staff';
 
 const PICK_LIST = 50;
@@ -242,12 +242,18 @@ export async function setPick(
   return interesting;
 }
 
-export async function wrappedPlays(userId: number, year: number, now = new Date()) {
+export async function wrappedPlays(userId: number, year: number, term = '', now = new Date()) {
   checkYear(year, now);
   await rowFor(userId, year, now);
   const { plays, maps } = await loadPlays(userId, year);
+  const words = term.toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = (play: Play) => {
+    const { artist, title, version } = maps[play.md5];
+    const text = `${artist} ${title} ${version} ${play.mods.join(' ')}`.toLowerCase();
+    return words.every((word) => text.includes(word));
+  };
   return plays
-    .filter((play) => play.passed && maps[play.md5])
+    .filter((play) => play.passed && maps[play.md5] && matches(play))
     .sort((a, b) => b.pp - a.pp)
     .slice(0, PICK_LIST)
     .map((play): WrappedPlay => ({

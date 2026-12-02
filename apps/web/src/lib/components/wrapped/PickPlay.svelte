@@ -23,7 +23,15 @@
     onpick: (play: InterestingPlay | null) => void;
   } = $props();
 
-  const plays = query((signal) => wrappedPlays(year, userId, signal));
+  let search = $state('');
+  let term = $state('');
+  let timer: ReturnType<typeof setTimeout>;
+  const plays = query((signal) => wrappedPlays(year, userId, term, signal));
+
+  function onSearch() {
+    clearTimeout(timer);
+    timer = setTimeout(() => (term = search.trim()), 250);
+  }
 
   let busy = $state(false);
   let failure = $state<string | null>(null);
@@ -60,6 +68,15 @@
       {m.wrapped_pick_reset()}
     </button>
   {/if}
+  <input
+    class="input"
+    autocomplete="off"
+    type="search"
+    placeholder={m.wrapped_pick_search()}
+    aria-label={m.wrapped_pick_search()}
+    bind:value={search}
+    oninput={onSearch}
+  />
   {#if plays.state.status === 'ready'}
     {#if plays.state.data.length}
       <ul>
@@ -87,7 +104,7 @@
         {/each}
       </ul>
     {:else}
-      <p class="muted">{m.wrapped_pick_empty()}</p>
+      <p class="muted">{term ? m.wrapped_pick_no_match() : m.wrapped_pick_empty()}</p>
     {/if}
   {:else if plays.state.status === 'error'}
     <p class="dialog-note">{describe(plays.state.error)}</p>

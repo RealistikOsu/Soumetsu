@@ -65,6 +65,8 @@
   "wrapped_pick_another": "Pick another play",
   "wrapped_pick_title": "Pick a play",
   "wrapped_pick_empty": "No passes to pick from.",
+  "wrapped_pick_search": "Search by song, map or mod",
+  "wrapped_pick_no_match": "No plays match that.",
   "wrapped_pick_reset": "Reset to automatic",
   "wrapped_stat_best_accuracy": "Best accuracy",
   "wrapped_tab_mappers": "Mappers",

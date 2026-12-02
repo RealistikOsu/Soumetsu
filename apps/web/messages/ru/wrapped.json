@@ -67,6 +67,8 @@
   "wrapped_pick_another": "Выбрать другой скор",
   "wrapped_pick_title": "Выбери скор",
   "wrapped_pick_empty": "Выбирать не из чего.",
+  "wrapped_pick_search": "Поиск по песне, карте или моду",
+  "wrapped_pick_no_match": "Таких плеев нет.",
   "wrapped_pick_reset": "Вернуть автоматический выбор",
   "wrapped_stat_best_accuracy": "Лучшая точность",
   "wrapped_tab_mappers": "Маперы",
