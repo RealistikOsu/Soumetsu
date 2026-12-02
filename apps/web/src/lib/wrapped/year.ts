@@ -24,3 +24,6 @@ export function isStale(generatedAt: Date, year: number, now: Date): boolean {
   if (now.getTime() < end) return now.getTime() - generatedAt.getTime() >= DAY_MS;
   return generatedAt.getTime() < end;
 }
+
+// Statistics captures are stamped in milliseconds.
+export const inYear = (ms: number, year: number) => new Date(ms).getUTCFullYear() === year;

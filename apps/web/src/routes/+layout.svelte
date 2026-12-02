@@ -18,8 +18,9 @@
 
   let { children }: { children: Snippet } = $props();
 
-  // The API reference brings its own sidebar and search, so it takes the whole screen.
-  const bare = $derived(page.route.id === '/doc/api');
+  // The API reference brings its own sidebar and search, and Wrapped its own top bar, so both take the
+  // whole screen.
+  const bare = $derived(page.route.id === '/doc/api' || page.route.id === '/wrapped/[year]/[id]');
 
   onMount(() => {
     document.documentElement.lang = getLocale();
