@@ -603,3 +603,15 @@ model casino_game_config {
   created_at  DateTime? @default(now()) @db.Timestamp(0)
   updated_at  DateTime? @default(now()) @db.Timestamp(0)
 }
+
+model wrapped_summaries {
+  id           Int      @id @default(autoincrement()) @db.UnsignedInt
+  user_id      Int
+  year         Int      @db.SmallInt
+  share_key    String   @db.Char(32)
+  data         Json
+  pick         String?  @db.VarChar(32)
+  generated_at DateTime @db.DateTime(0)
+
+  @@unique([user_id, year], map: "uq_wrapped_summaries_user_year")
+}
