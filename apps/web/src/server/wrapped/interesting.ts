@@ -2,11 +2,11 @@ import { Prisma } from '$server/generated/client';
 import { db } from '$server/db';
 import { difficultyOf } from '$server/pp';
 import type { InterestingPlay, Signal } from '$lib/wrapped/types';
-import { rateOf, type MapRecord } from './load';
+import { rateOf, STABLE_TABLES, type MapRecord } from './load';
 import type { Play } from './plays';
 
-const STABLE_TABLES = ['scores', 'scores_relax', 'scores_ap'];
 const USUAL_PLAYS = 50;
+const USUAL_MINIMUM = 5;
 const CANDIDATES = 200;
 const COUNTED = 30;
 const LONG = 300;
@@ -142,11 +142,20 @@ export async function pickInteresting(
   // Where the service failed, the map's own values stand in, which keeps AR and OD inside the range.
   const modded = candidates.map((play, i) => ({ ...maps[play.md5], ...difficulties[i] }));
 
-  const usualStars = median(modded.slice(0, USUAL_PLAYS).map((map) => map.stars));
+  // Relax and autopilot stars run lower, so each board is compared with itself.
+  const boardStars: Record<string, number[]> = {};
+  candidates.forEach((play, i) => {
+    const stars = (boardStars[`${play.mode}:${play.rx}`] ??= []);
+    if (stars.length < USUAL_PLAYS) stars.push(modded[i].stars);
+  });
+  const usualOf = (play: Play) => {
+    const stars = boardStars[`${play.mode}:${play.rx}`];
+    return stars.length < USUAL_MINIMUM ? Infinity : median(stars);
+  };
   const firsts = await firstPlaces(userId, candidates);
   const scored = candidates.map((play, i) => {
     const holdsFirst = firsts.has(play.ref);
-    const signals = signalsFor(play, modded[i], usualStars, Infinity, holdsFirst);
+    const signals = signalsFor(play, modded[i], usualOf(play), Infinity, holdsFirst);
     return { play, map: modded[i], holdsFirst, signals, score: scoreSignals(signals, play.pp) };
   });
 
@@ -156,7 +165,13 @@ export async function pickInteresting(
   await Promise.all(
     counted.map(async (entry) => {
       const passes = await passCount(entry.play, entry.map);
-      entry.signals = signalsFor(entry.play, entry.map, usualStars, passes, entry.holdsFirst);
+      entry.signals = signalsFor(
+        entry.play,
+        entry.map,
+        usualOf(entry.play),
+        passes,
+        entry.holdsFirst
+      );
       entry.score = scoreSignals(entry.signals, entry.play.pp);
     })
   );

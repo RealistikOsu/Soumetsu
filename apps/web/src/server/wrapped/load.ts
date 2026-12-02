@@ -15,7 +15,7 @@ export type MapRecord = WrappedMap & {
   passcount: number;
 };
 
-const STABLE_TABLES = ['scores', 'scores_relax', 'scores_ap'];
+export const STABLE_TABLES = ['scores', 'scores_relax', 'scores_ap'];
 const CHUNK = 1000;
 const LAZER_RATE_MODS = ['DT', 'NC', 'HT', 'DC'];
 

@@ -273,13 +273,31 @@ describe('pickInteresting', () => {
     expect(play?.ref).toBe('0:1');
   });
 
-  test('usual is the median of the top plays', async () => {
-    const many = [playOf(1, { pp: 600 }), playOf(2, { pp: 500 }), playOf(3, { pp: 400 })];
-    difficulty[1] = { stars: 4, ar: 9, od: 8 };
-    difficulty[2] = { stars: 5, ar: 9, od: 8 };
-    difficulty[3] = { stars: 6.5, ar: 9, od: 8 };
-    const play = await pickInteresting(1, many, maps, null);
-    expect(play?.ref).toBe('0:3');
+  const board = (rx: number, stars: number[], firstId: number) =>
+    stars.map((value, i) => {
+      const id = firstId + i;
+      difficulty[id] = { stars: value, ar: 9, od: 8 };
+      return playOf(id, { ref: `${rx}:${id}`, rx, pp: 1000 - id });
+    });
+  const mapsFor = (plays: Play[]) =>
+    Object.fromEntries(plays.map((play) => [play.md5, mapOf(Number(play.md5.slice(4)))]));
+
+  test('usual is the median of the same board', async () => {
+    const many = board(0, [4, 5, 5, 5, 6.5], 1);
+    const play = await pickInteresting(1, many, mapsFor(many), null);
+    expect(play?.ref).toBe('0:5');
     expect(play?.signals).toEqual([{ kind: 'harder', stars: 1.5 }]);
+  });
+
+  test("relax's lower stars don't make vanilla look harder", async () => {
+    const many = [...board(1, Array(10).fill(3), 1), ...board(0, [5, 5, 5, 5, 5], 11)];
+    const play = await pickInteresting(1, many, mapsFor(many), null);
+    expect(play?.signals).toEqual([]);
+  });
+
+  test('a board with too few plays has no usual', async () => {
+    const many = [...board(1, Array(10).fill(3), 1), ...board(0, [7], 11)];
+    const play = await pickInteresting(1, many, mapsFor(many), null);
+    expect(play?.signals).toEqual([]);
   });
 });
