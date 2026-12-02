@@ -1,6 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { tabInk } from '@soumetsu/ui';
+  import { query } from '$lib/api/query.svelte';
+  import { hasWrapped } from '$lib/api/wrapped';
   import { bannerUrl } from '$lib/assets';
   import { Privilege } from '$lib/auth/privileges';
   import { session } from '$lib/auth/session.svelte';
@@ -39,6 +41,21 @@
   ]);
 
   const wrappedYear = wrappedSeason();
+  // Someone else's recap only exists once they've opened it themselves.
+  const theirWrapped = query((signal) =>
+    wrappedYear && !profile.own
+      ? hasWrapped(wrappedYear, id, signal).catch(() => false)
+      : Promise.resolve(false)
+  );
+  const wrappedLink = $derived(
+    !wrappedYear || !base
+      ? null
+      : profile.own
+        ? '/wrapped'
+        : theirWrapped.state.status === 'ready' && theirWrapped.state.data
+          ? `/wrapped/${wrappedYear}/${id}`
+          : null
+  );
   let menu = $state<HTMLDetailsElement>();
   let reporting = $state(false);
 </script>
@@ -127,8 +144,8 @@
       {/if}
     </div>
     <div class="head-actions">
-      {#if profile.own && base && wrappedYear}
-        <a class="btn head-wrapped" href="/wrapped">
+      {#if wrappedLink && wrappedYear}
+        <a class="btn head-wrapped" href={wrappedLink}>
           <i class="fa-solid fa-gift"></i>{m.wrapped_profile_button({ year: wrappedYear })}
         </a>
       {/if}

@@ -21,14 +21,12 @@
     pages,
     year,
     userId,
-    share,
     children,
     backdrop
   }: {
     pages: PageInfo[];
     year: number;
     userId: number;
-    share: string | null;
     children: Snippet<[WrappedPage]>;
     backdrop?: Snippet<[WrappedPage]>;
   } = $props();
@@ -117,9 +115,7 @@
   // The clipboard can be refused (no permission, or an insecure origin); the button then just stays as it is.
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(
-        `${location.origin}/wrapped/${year}/${userId}?share=${share}`
-      );
+      await navigator.clipboard.writeText(`${location.origin}/wrapped/${year}/${userId}`);
     } catch {
       return;
     }
@@ -148,11 +144,9 @@
     <a class="logo" href="/"><img src="/img/logo.png" alt="RealistikOsu" /></a>
     <span>{m.wrapped_title({ year })}</span>
     <div class="wrapped-actions">
-      {#if share}
-        <button class="btn btn-blue" type="button" onclick={copyLink}>
-          {copied ? m.wrapped_copied() : m.wrapped_share()}
-        </button>
-      {/if}
+      <button class="btn btn-blue" type="button" onclick={copyLink}>
+        {copied ? m.wrapped_copied() : m.wrapped_share()}
+      </button>
       <a class="btn" href="/u/{userId}" aria-label={m.wrapped_close()}>
         <i class="fa-solid fa-xmark"></i>
       </a>

@@ -1,4 +1,4 @@
-import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { Prisma } from '$server/generated/client';
 import { db } from '$server/db';
 import { Failure } from '$server/respond';
@@ -70,19 +70,12 @@ export async function buildSummary(
   };
 }
 
-export function canView(input: {
+// Anyone can see a public player's recap once it exists; a restricted one is only theirs.
+export const canView = (input: {
   viewerId: number | null;
   ownerId: number;
   ownerPublic: boolean;
-  share: string | null;
-  shareKey: string | null;
-}) {
-  if (input.viewerId === input.ownerId) return true;
-  if (!input.ownerPublic || input.shareKey === null || input.share === null) return false;
-  const given = Buffer.from(input.share);
-  const expected = Buffer.from(input.shareKey);
-  return given.length === expected.length && timingSafeEqual(given, expected);
-}
+}) => input.viewerId === input.ownerId || input.ownerPublic;
 
 function checkYear(year: number, now: Date) {
   if (year < FIRST_YEAR || year > wrappedYear(now)) throw notFound();
@@ -178,11 +171,10 @@ export async function wrappedFor(
   userId: number,
   year: number,
   viewer: number | null,
-  share: string | null,
   now = new Date()
 ): Promise<{
   summary: WrappedSummary;
-  share: string | null;
+  owner: boolean;
   user: { id: number; username: string };
 }> {
   checkYear(year, now);
@@ -195,19 +187,17 @@ export async function wrappedFor(
 
   let row = await findRow(userId, year);
   if (!row) {
-    // Only the owner's own visit creates a snapshot, so a share link can't make one.
+    // Only the owner's own visit creates a snapshot, so a visitor can't start a build.
     if (!isOwner) throw notFound();
     row = await shared(userId, year, () => createRow(userId, year, now));
   } else {
     const visible = canView({
       viewerId: viewer,
       ownerId: userId,
-      ownerPublic: isPublic(Number(owner.privileges)),
-      share,
-      shareKey: row.share_key
+      ownerPublic: isPublic(Number(owner.privileges))
     });
     if (!visible) throw notFound();
-    // Only the owner pays for a routine rebuild; share links get the stored copy.
+    // Only the owner pays for a routine rebuild; visitors get the stored copy.
     if ((isOwner && needsRebuild(row, year, now)) || outdated(row)) {
       const stale = row;
       row = await shared(userId, year, () => rebuildRow(userId, year, stale, now));
@@ -216,9 +206,29 @@ export async function wrappedFor(
 
   return {
     summary: row.data as unknown as WrappedSummary,
-    share: isOwner ? row.share_key : null,
+    owner: isOwner,
     user: { id: owner.id, username: owner.username }
   };
+}
+
+// Whether a profile can link to the player's recap without building one.
+export async function hasWrapped(
+  userId: number,
+  year: number,
+  viewer: number | null,
+  now = new Date()
+) {
+  checkYear(year, now);
+  const [owner, row] = await Promise.all([
+    db.users.findUnique({ where: { id: userId }, select: { privileges: true } }),
+    findRow(userId, year)
+  ]);
+  if (!owner || !row) return false;
+  return canView({
+    viewerId: viewer,
+    ownerId: userId,
+    ownerPublic: isPublic(Number(owner.privileges))
+  });
 }
 
 export async function setPick(

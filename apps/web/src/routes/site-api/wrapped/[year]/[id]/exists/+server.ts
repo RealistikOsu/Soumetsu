@@ -1,0 +1,10 @@
+import { optionalCaller } from '$server/auth';
+import { handle, ok } from '$server/respond';
+import { paramsOf } from '$server/wrapped/params';
+import { hasWrapped } from '$server/wrapped/summary';
+
+export const GET = handle(async ({ request, params }) => {
+  const { id, year } = paramsOf(params);
+  const viewer = (await optionalCaller(request))?.id ?? null;
+  return ok(await hasWrapped(id, year, viewer));
+});

@@ -13,11 +13,7 @@
   );
   const year = $derived(Number(page.params.year));
   const id = $derived(Number(page.params.id));
-  const share = $derived(page.url.searchParams.get('share'));
-
-  const data = query((signal) =>
-    valid ? wrapped(year, id, share, signal) : Promise.resolve(null)
-  );
+  const data = query((signal) => (valid ? wrapped(year, id, signal) : Promise.resolve(null)));
   const loaded = $derived(data.state.status === 'ready' ? data.state.data : null);
 
   const missing = $derived(

@@ -110,7 +110,8 @@ mock.module('./extras', () => ({
 const realStaff = await import('./staff');
 mock.module('./staff', () => ({ ...realStaff, staff: async () => null }));
 
-const { buildSummary, canView, setPick, wrappedFor, wrappedPlays } = await import('./summary');
+const { buildSummary, canView, hasWrapped, setPick, wrappedFor, wrappedPlays } =
+  await import('./summary');
 
 // Module mocks last for the whole run, so the real modules go back for the files that test them.
 afterAll(() => {
@@ -169,23 +170,14 @@ function hold() {
 }
 
 describe('canView', () => {
-  const base = { viewerId: 9, ownerId: 5, ownerPublic: true, share: 'k', shareKey: 'k' };
-
   test('owner always sees theirs', () => {
-    expect(
-      canView({ viewerId: 5, ownerId: 5, ownerPublic: false, share: null, shareKey: 'k' })
-    ).toBe(true);
+    expect(canView({ viewerId: 5, ownerId: 5, ownerPublic: false })).toBe(true);
   });
 
-  test('stranger cases all 404', () => {
-    expect(canView({ ...base, share: 'nope' })).toBe(false);
-    expect(canView({ ...base, share: null })).toBe(false);
-    expect(canView({ ...base, ownerPublic: false })).toBe(false);
-    expect(canView({ ...base, share: null, shareKey: null })).toBe(false);
-    expect(canView({ ...base, viewerId: null, share: null, shareKey: null })).toBe(false);
-    expect(canView({ ...base, share: 'kk' })).toBe(false);
-    expect(canView(base)).toBe(true);
-    expect(canView({ ...base, viewerId: null })).toBe(true);
+  test('anyone sees a public player, nobody else a restricted one', () => {
+    expect(canView({ viewerId: 9, ownerId: 5, ownerPublic: true })).toBe(true);
+    expect(canView({ viewerId: null, ownerId: 5, ownerPublic: true })).toBe(true);
+    expect(canView({ viewerId: 9, ownerId: 5, ownerPublic: false })).toBe(false);
   });
 });
 
@@ -211,7 +203,7 @@ describe('buildSummary', () => {
 describe('wrappedFor', () => {
   test('rejects years outside the window', async () => {
     for (const year of [2027, 2025]) {
-      const error = await rejection(wrappedFor(1, year, 1, null, now));
+      const error = await rejection(wrappedFor(1, year, 1, now));
       expect(error).toBeInstanceOf(Failure);
       expect((error as Failure).status).toBe(404);
       expect((error as Failure).code).toBe('wrapped.not_found');
@@ -221,58 +213,58 @@ describe('wrappedFor', () => {
 
   test('unknown owner 404s', async () => {
     owner = null;
-    const error = (await rejection(wrappedFor(1, 2026, 1, null, now))) as Failure;
+    const error = (await rejection(wrappedFor(1, 2026, 1, now))) as Failure;
     expect(error.code).toBe('wrapped.not_found');
     expect(builds).toBe(0);
   });
 
   test('stranger never triggers a build', async () => {
-    const error = (await rejection(wrappedFor(1, 2026, 2, 'key', now))) as Failure;
+    const error = (await rejection(wrappedFor(1, 2026, 2, now))) as Failure;
     expect(error.status).toBe(404);
     expect(builds).toBe(0);
     expect(creates).toEqual([]);
   });
 
-  test('owner builds the first snapshot and gets the share key', async () => {
-    const result = await wrappedFor(1, 2026, 1, null, now);
+  test('owner builds the first snapshot', async () => {
+    const result = await wrappedFor(1, 2026, 1, now);
     expect(builds).toBe(1);
     expect(creates).toHaveLength(1);
     expect(creates[0].share_key).toMatch(/^[0-9a-f]{32}$/);
     expect(creates[0].generated_at).toEqual(now);
-    expect(result.share).toBe(creates[0].share_key);
+    expect(result.owner).toBe(true);
     expect(result.user).toEqual({ id: 1, username: 'aochi' });
     expect(result.summary.plays).toBe(1);
   });
 
   test('a lost race reads the winning row', async () => {
     createFails = true;
-    const result = await wrappedFor(1, 2026, 1, null, now);
-    expect(result.share).toBe('winner');
+    const result = await wrappedFor(1, 2026, 1, now);
+    expect(result.summary).toBeDefined();
+    expect(creates).toEqual([]);
   });
 
   test('reuses a fresh row, rebuilds a stale one', async () => {
     row = stored(new Date('2026-12-09T12:00:00Z'));
-    const fresh = await wrappedFor(1, 2026, 1, null, now);
+    const fresh = await wrappedFor(1, 2026, 1, now);
     expect(builds).toBe(0);
     expect(upserts).toEqual([]);
     expect(fresh.summary).toEqual(row.data as never);
 
     row = stored(new Date('2026-12-08T00:00:00Z'), { pick: '0:1' });
-    const rebuilt = await wrappedFor(1, 2026, 1, null, now);
+    const rebuilt = await wrappedFor(1, 2026, 1, now);
     expect(builds).toBe(1);
     expect(upserts).toHaveLength(1);
     expect(upserts[0].create.share_key).toBe('key');
     expect(upserts[0].update.share_key).toBeUndefined();
     expect(upserts[0].update.generated_at).toEqual(now);
     expect(picks).toEqual(['0:1']);
-    expect(rebuilt.share).toBe('key');
     expect(rebuilt.summary.plays).toBe(1);
   });
 
-  test('strangers get the summary with the right key but never the key itself', async () => {
+  test('visitors get the summary, not as its owner', async () => {
     row = stored(new Date('2026-12-09T12:00:00Z'));
-    const result = await wrappedFor(1, 2026, 2, 'key', now);
-    expect(result.share).toBeNull();
+    const result = await wrappedFor(1, 2026, 2, now);
+    expect(result.owner).toBe(false);
     expect(result.summary).toEqual(row.data as never);
   });
 
@@ -280,31 +272,28 @@ describe('wrappedFor', () => {
     row = stored(new Date('2026-12-09T23:00:00Z'), {
       data: { year: 2026, boards: [{ mode: 0, rx: 0, plays: 1 }], interesting: null }
     });
-    await wrappedFor(1, 2026, null, 'key', now);
+    await wrappedFor(1, 2026, null, now);
     expect(builds).toBe(1);
   });
 
-  test('a share link gets a stale row as stored, without a rebuild', async () => {
+  test('a visitor gets a stale row as stored, without a rebuild', async () => {
     row = stored(new Date('2026-12-08T00:00:00Z'));
-    const result = await wrappedFor(1, 2026, 2, 'key', now);
+    const result = await wrappedFor(1, 2026, 2, now);
     expect(builds).toBe(0);
     expect(upserts).toEqual([]);
     expect(result.summary).toEqual(row.data as never);
   });
 
   test('concurrent first visits share one build', async () => {
-    const [a, b] = await Promise.all([
-      wrappedFor(1, 2026, 1, null, now),
-      wrappedFor(1, 2026, 1, null, now)
-    ]);
+    const [a, b] = await Promise.all([wrappedFor(1, 2026, 1, now), wrappedFor(1, 2026, 1, now)]);
     expect(builds).toBe(1);
     expect(creates).toHaveLength(1);
-    expect(a.share).toBe(b.share);
+    expect(a.summary).toEqual(b.summary);
   });
 
   test('concurrent stale visits share one rebuild', async () => {
     row = stored(new Date('2026-12-08T00:00:00Z'));
-    await Promise.all([wrappedFor(1, 2026, 1, null, now), wrappedFor(1, 2026, 1, null, now)]);
+    await Promise.all([wrappedFor(1, 2026, 1, now), wrappedFor(1, 2026, 1, now)]);
     expect(builds).toBe(1);
     expect(upserts).toHaveLength(1);
   });
@@ -313,10 +302,10 @@ describe('wrappedFor', () => {
     const later = new Date('2027-01-05T00:00:00Z');
     const failed = { year: 2026, plays: 5, boards: [], dedication: null, interesting: null };
     row = stored(new Date('2027-01-02T00:00:00Z'), { data: failed });
-    await wrappedFor(1, 2026, 2, 'key', later);
+    await wrappedFor(1, 2026, 2, later);
     expect(builds).toBe(0);
 
-    const result = await wrappedFor(1, 2026, 1, null, later);
+    const result = await wrappedFor(1, 2026, 1, later);
     expect(builds).toBe(1);
     expect(upserts).toHaveLength(1);
     expect(result.summary.dedication).toBe(12);
@@ -326,16 +315,28 @@ describe('wrappedFor', () => {
     const later = new Date('2027-01-05T00:00:00Z');
     const empty = { year: 2026, plays: 0, boards: [], dedication: null, interesting: null };
     row = stored(new Date('2027-01-02T00:00:00Z'), { data: empty });
-    await wrappedFor(1, 2026, 1, null, later);
+    await wrappedFor(1, 2026, 1, later);
     expect(builds).toBe(0);
   });
 
-  test('a restricted owner is hidden even with the key', async () => {
+  test('a restricted owner is hidden from others', async () => {
     owner = { id: 1, username: 'aochi', privileges: 0n };
     row = stored(new Date('2026-12-09T12:00:00Z'));
-    const error = (await rejection(wrappedFor(1, 2026, null, 'key', now))) as Failure;
+    const error = (await rejection(wrappedFor(1, 2026, null, now))) as Failure;
     expect(error.code).toBe('wrapped.not_found');
-    expect((await wrappedFor(1, 2026, 1, null, now)).share).toBe('key');
+    expect((await wrappedFor(1, 2026, 1, now)).owner).toBe(true);
+  });
+});
+
+describe('hasWrapped', () => {
+  test('only once the owner has opened theirs, and never for a restricted one', async () => {
+    expect(await hasWrapped(1, 2026, 2, now)).toBe(false);
+    row = stored(new Date('2026-12-09T12:00:00Z'));
+    expect(await hasWrapped(1, 2026, 2, now)).toBe(true);
+    expect(builds).toBe(0);
+    owner = { id: 1, username: 'aochi', privileges: 0n };
+    expect(await hasWrapped(1, 2026, 2, now)).toBe(false);
+    expect(await hasWrapped(1, 2026, 1, now)).toBe(true);
   });
 });
 
@@ -379,7 +380,7 @@ describe('setPick', () => {
       data: { year: 2026, plays: 77, boards: [], interesting: null }
     });
     const release = hold();
-    const viewing = wrappedFor(1, 2026, 1, null, now);
+    const viewing = wrappedFor(1, 2026, 1, now);
     await Bun.sleep(1);
     const picking = setPick(1, 2026, '0:1', now);
     release();

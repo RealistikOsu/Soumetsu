@@ -109,7 +109,7 @@
   });
 </script>
 
-<WrappedShell {pages} {year} userId={id} share={loaded.share}>
+<WrappedShell {pages} {year} userId={id}>
   {#snippet backdrop(shown)}
     <Backdrop page={shown} {summary} rank={rankPoints} {staffTab} />
   {/snippet}
@@ -127,7 +127,7 @@
       <Interesting
         {summary}
         play={summary.interesting}
-        owner={loaded.share !== null}
+        owner={loaded.owner}
         userId={id}
         onpick={(play) => (picked = play)}
       />
