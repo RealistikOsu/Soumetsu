@@ -22,6 +22,8 @@ let upserts: { create: Row; update: Partial<Row> }[] = [];
 let updates: Partial<Row>[] = [];
 let createFails = false;
 let picks: (string | null)[] = [];
+let gate: Promise<void> | null = null;
+let topPercent: number | null = 12;
 
 const play = (ref: string, pp: number, passed = true, md5 = 'a'): Play => ({
   ref,
@@ -56,7 +58,8 @@ mock.module('$server/db', () => ({
       },
       upsert: async (args: { create: Row; update: Partial<Row> }) => {
         upserts.push(args);
-        return { ...row!, ...args.update };
+        row = { ...row!, ...args.update };
+        return row;
       },
       update: async ({ data }: { data: Partial<Row> }) => {
         updates.push(data);
@@ -72,6 +75,7 @@ mock.module('./load', () => ({
   ...realLoad,
   loadPlays: async () => {
     builds++;
+    if (gate) await gate;
     return {
       plays,
       maps: {
@@ -92,7 +96,7 @@ mock.module('./interesting', () => ({
 const realMappers = await import('./mappers');
 mock.module('./mappers', () => ({ ...realMappers, favouriteMappers: async () => [] }));
 const realDedication = await import('./dedication');
-mock.module('./dedication', () => ({ ...realDedication, dedication: async () => 12 }));
+mock.module('./dedication', () => ({ ...realDedication, dedication: async () => topPercent }));
 const realExtras = await import('./extras');
 mock.module('./extras', () => ({
   ...realExtras,
@@ -137,7 +141,21 @@ beforeEach(() => {
   createFails = false;
   picks = [];
   plays = [play('0:1', 100)];
+  gate = null;
+  topPercent = 12;
 });
+
+// Holds every loadPlays until the returned release is called.
+function hold() {
+  let release = () => {};
+  gate = new Promise((resolve) => {
+    release = () => {
+      gate = null;
+      resolve();
+    };
+  });
+  return release;
+}
 
 describe('canView', () => {
   const base = { viewerId: 9, ownerId: 5, ownerPublic: true, share: 'k', shareKey: 'k' };
@@ -255,6 +273,44 @@ describe('wrappedFor', () => {
     expect(result.summary).toEqual(row.data as never);
   });
 
+  test('concurrent first visits share one build', async () => {
+    const [a, b] = await Promise.all([
+      wrappedFor(1, 2026, 1, null, now),
+      wrappedFor(1, 2026, 1, null, now)
+    ]);
+    expect(builds).toBe(1);
+    expect(creates).toHaveLength(1);
+    expect(a.share).toBe(b.share);
+  });
+
+  test('concurrent stale visits share one rebuild', async () => {
+    row = stored(new Date('2026-12-08T00:00:00Z'));
+    await Promise.all([wrappedFor(1, 2026, 1, null, now), wrappedFor(1, 2026, 1, null, now)]);
+    expect(builds).toBe(1);
+    expect(upserts).toHaveLength(1);
+  });
+
+  test('a missing dedication is rebuilt for the owner, even after the year', async () => {
+    const later = new Date('2027-01-05T00:00:00Z');
+    const failed = { year: 2026, plays: 5, dedication: null, interesting: null };
+    row = stored(new Date('2027-01-02T00:00:00Z'), { data: failed });
+    await wrappedFor(1, 2026, 2, 'key', later);
+    expect(builds).toBe(0);
+
+    const result = await wrappedFor(1, 2026, 1, null, later);
+    expect(builds).toBe(1);
+    expect(upserts).toHaveLength(1);
+    expect(result.summary.dedication).toBe(12);
+  });
+
+  test('no plays means no dedication and no rebuild', async () => {
+    const later = new Date('2027-01-05T00:00:00Z');
+    const empty = { year: 2026, plays: 0, dedication: null, interesting: null };
+    row = stored(new Date('2027-01-02T00:00:00Z'), { data: empty });
+    await wrappedFor(1, 2026, 1, null, later);
+    expect(builds).toBe(0);
+  });
+
   test('a restricted owner is hidden even with the key', async () => {
     owner = { id: 1, username: 'aochi', privileges: 0n };
     row = stored(new Date('2026-12-09T12:00:00Z'));
@@ -296,6 +352,21 @@ describe('setPick', () => {
     row = stored(new Date('2026-12-09T12:00:00Z'), { pick: '0:1' });
     expect(await setPick(1, 2026, null, now)).toBeNull();
     expect(updates[0].pick).toBeNull();
+  });
+
+  test('waits for a rebuild in flight instead of saving over it', async () => {
+    row = stored(new Date('2026-12-08T00:00:00Z'), {
+      data: { year: 2026, plays: 77, interesting: null }
+    });
+    const release = hold();
+    const viewing = wrappedFor(1, 2026, 1, null, now);
+    await Bun.sleep(1);
+    const picking = setPick(1, 2026, '0:1', now);
+    release();
+    await Promise.all([viewing, picking]);
+    expect(upserts).toHaveLength(1);
+    expect(updates).toHaveLength(1);
+    expect((updates[0].data as { plays: number }).plays).toBe(1);
   });
 
   test('builds the snapshot first when there is none', async () => {

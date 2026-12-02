@@ -114,8 +114,60 @@ async function createRow(userId: number, year: number, now: Date): Promise<Row> 
   }
 }
 
+// One write per recap at a time: concurrent owner visits share the build in flight, and a pick waits for it
+// rather than saving over what it wrote.
+const inflight = new Map<string, Promise<Row>>();
+
+function track(key: string, write: Promise<Row>) {
+  inflight.set(key, write);
+  write
+    .finally(() => {
+      if (inflight.get(key) === write) inflight.delete(key);
+    })
+    .catch(() => {});
+  return write;
+}
+
+function shared(userId: number, year: number, build: () => Promise<Row>) {
+  const key = `${userId}:${year}`;
+  return inflight.get(key) ?? track(key, build());
+}
+
+async function queued(userId: number, year: number, write: () => Promise<Row>) {
+  const key = `${userId}:${year}`;
+  for (let running = inflight.get(key); running; running = inflight.get(key)) {
+    await running.catch(() => {});
+  }
+  return track(key, write());
+}
+
 async function rowFor(userId: number, year: number, now: Date) {
-  return (await findRow(userId, year)) ?? (await createRow(userId, year, now));
+  return (
+    (await findRow(userId, year)) ??
+    (await shared(userId, year, () => createRow(userId, year, now)))
+  );
+}
+
+async function rebuildRow(userId: number, year: number, row: Row, now: Date) {
+  const summary = asJson(await buildSummary(userId, year, row.pick));
+  return db.wrapped_summaries.upsert({
+    where: { user_id_year: { user_id: userId, year } },
+    create: {
+      user_id: userId,
+      year,
+      share_key: row.share_key,
+      data: summary,
+      pick: row.pick,
+      generated_at: now
+    },
+    update: { data: summary, generated_at: now }
+  });
+}
+
+// A dedication count that failed would otherwise stay missing for good once the year is over.
+function needsRebuild(row: Row, year: number, now: Date) {
+  const data = row.data as unknown as WrappedSummary;
+  return isStale(row.generated_at, year, now) || (data.dedication === null && data.plays > 0);
 }
 
 export async function wrappedFor(
@@ -141,7 +193,7 @@ export async function wrappedFor(
   if (!row) {
     // Only the owner's own visit creates a snapshot, so a share link can't make one.
     if (!isOwner) throw notFound();
-    row = await createRow(userId, year, now);
+    row = await shared(userId, year, () => createRow(userId, year, now));
   } else {
     const visible = canView({
       viewerId: viewer,
@@ -152,20 +204,9 @@ export async function wrappedFor(
     });
     if (!visible) throw notFound();
     // Only the owner pays for a rebuild; share links get the stored copy.
-    if (isOwner && isStale(row.generated_at, year, now)) {
-      const summary = asJson(await buildSummary(userId, year, row.pick));
-      row = await db.wrapped_summaries.upsert({
-        where: { user_id_year: { user_id: userId, year } },
-        create: {
-          user_id: userId,
-          year,
-          share_key: row.share_key,
-          data: summary,
-          pick: row.pick,
-          generated_at: now
-        },
-        update: { data: summary, generated_at: now }
-      });
+    if (isOwner && needsRebuild(row, year, now)) {
+      const stale = row;
+      row = await shared(userId, year, () => rebuildRow(userId, year, stale, now));
     }
   }
 
@@ -187,12 +228,16 @@ export async function setPick(
   if (ref !== null && !plays.some((play) => play.ref === ref && play.passed && maps[play.md5])) {
     throw new Failure(400, 'wrapped.invalid_pick');
   }
-  const row = await rowFor(userId, year, now);
-  const interesting = await pickInteresting(userId, plays, maps, ref);
-  const summary = { ...(row.data as unknown as WrappedSummary), interesting };
-  await db.wrapped_summaries.update({
-    where: { user_id_year: { user_id: userId, year } },
-    data: { pick: ref, data: asJson(summary) }
+  let interesting: InterestingPlay | null = null;
+  await queued(userId, year, async () => {
+    // The row is read inside the queue, so a rebuild that just finished isn't saved over.
+    const row = (await findRow(userId, year)) ?? (await createRow(userId, year, now));
+    interesting = await pickInteresting(userId, plays, maps, ref);
+    const summary = { ...(row.data as unknown as WrappedSummary), interesting };
+    return db.wrapped_summaries.update({
+      where: { user_id_year: { user_id: userId, year } },
+      data: { pick: ref, data: asJson(summary) }
+    });
   });
   return interesting;
 }
