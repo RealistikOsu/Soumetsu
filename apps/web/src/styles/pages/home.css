@@ -280,3 +280,28 @@
 .top-score[aria-hidden='true']::before {
   display: none;
 }
+
+.wrapped-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  border-top: 2px solid var(--orange);
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 12px 16px;
+  background: var(--panel);
+}
+
+.wrapped-banner i {
+  color: var(--orange);
+}
+
+.wrapped-banner span {
+  margin-left: auto;
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.wrapped-banner:hover {
+  background: var(--panel-2);
+}

@@ -9,6 +9,7 @@
   import { decorationClass } from '$lib/decorations';
   import { monthYear, timeAgo } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
+  import { wrappedSeason } from '$lib/wrapped/entry';
   import { playStyleNames } from '$lib/playstyles';
   import { getProfile } from '$lib/profile';
   import Avatar from './Avatar.svelte';
@@ -37,6 +38,7 @@
     { href: `/users/${id}/ranked-play`, label: m.ranked_title() }
   ]);
 
+  const wrappedYear = wrappedSeason();
   let menu = $state<HTMLDetailsElement>();
   let reporting = $state(false);
 </script>
@@ -125,6 +127,11 @@
       {/if}
     </div>
     <div class="head-actions">
+      {#if profile.own && base && wrappedYear}
+        <a class="btn head-wrapped" href="/wrapped">
+          <i class="fa-solid fa-gift"></i>{m.wrapped_profile_button({ year: wrappedYear })}
+        </a>
+      {/if}
       {#if !profile.own && base}<FriendButton {id} />{/if}
       {#if session.user && !profile.own && base}
         <a

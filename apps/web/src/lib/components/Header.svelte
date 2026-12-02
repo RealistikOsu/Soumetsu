@@ -11,6 +11,7 @@
   import { query } from '$lib/api/query.svelte';
   import { number } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
+  import { wrappedSeason } from '$lib/wrapped/entry';
   import Avatar from './Avatar.svelte';
   import PlayerSearch from './PlayerSearch.svelte';
 
@@ -174,6 +175,7 @@
 
   let openMenu = $state<string | null>(null);
   let mobileOpen = $state(false);
+  const wrappedYear = wrappedSeason();
   let meOpen = $state(false);
 
   const isActive = (prefixes: string[]) => prefixes.some((prefix) => path.startsWith(prefix));
@@ -271,6 +273,11 @@
                   count: coins.balance,
                   coins: number(coins.balance)
                 })}
+              </a>
+            {/if}
+            {#if wrappedYear}
+              <a class="me-wrapped" href="/wrapped">
+                <i class="fa-solid fa-gift"></i>{m.wrapped_menu({ year: wrappedYear })}
               </a>
             {/if}
             <a href="/friends"><i class="fa-solid fa-user-group"></i>{m.common_header_friends()}</a>

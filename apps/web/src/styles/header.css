@@ -332,3 +332,7 @@
   font-weight: 600;
   line-height: 15px;
 }
+
+.me-menu .me-wrapped i {
+  color: var(--orange);
+}

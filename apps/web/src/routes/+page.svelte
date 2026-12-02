@@ -16,6 +16,7 @@
   import { fromIso, fullDate, number } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
   import { site } from '$lib/site.svelte';
+  import { wrappedSeason } from '$lib/wrapped/entry';
 
   const modes = [
     {
@@ -70,6 +71,7 @@
   const latestNews = query((signal) => newsList(1, signal, 3));
 
   let active = $state('std');
+  const wrappedYear = wrappedSeason();
 </script>
 
 <svelte:head>
@@ -139,6 +141,14 @@
       {m.home_counter_maps_ranked()}
     </div>
   </div>
+
+  {#if session.user && wrappedYear}
+    <a class="wrapped-banner" href="/wrapped">
+      <i class="fa-solid fa-gift"></i>
+      <b>{m.wrapped_banner({ year: wrappedYear })}</b>
+      <span>{m.wrapped_banner_open()}</span>
+    </a>
+  {/if}
 
   <div class="home">
     <div>

@@ -1288,3 +1288,18 @@
     padding: 10px;
   }
 }
+
+.head-wrapped {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.head-wrapped:hover {
+  border-color: #fff;
+  background: var(--orange);
+}
