@@ -1,8 +1,8 @@
 <script lang="ts">
   import { fadeImages } from '@soumetsu/ui';
   import { onMount, type Snippet } from 'svelte';
-  import { afterNavigate, onNavigate } from '$app/navigation';
-  import { page } from '$app/state';
+  import { afterNavigate, beforeNavigate, onNavigate } from '$app/navigation';
+  import { page, updated } from '$app/state';
   import FloatTip from '$lib/components/FloatTip.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import Header from '$lib/components/Header.svelte';
@@ -35,6 +35,11 @@
   });
 
   afterNavigate(() => flash.navigated());
+
+  // A tab left open across a deploy keeps running the old build, so the next link loads the new one.
+  beforeNavigate(({ willUnload, to }) => {
+    if (updated.current && !willUnload && to?.url) location.href = to.url.href;
+  });
 
   onNavigate((navigation) => {
     if (!document.startViewTransition || reducedMotion()) return;

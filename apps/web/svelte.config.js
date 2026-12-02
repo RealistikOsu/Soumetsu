@@ -6,6 +6,7 @@ export default {
   preprocess: vitePreprocess(),
   kit: {
     adapter: adapter(),
+    version: { pollInterval: 5 * 60 * 1000 },
     alias: {
       $server: 'src/server'
     }
