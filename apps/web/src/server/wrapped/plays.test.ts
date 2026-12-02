@@ -24,6 +24,7 @@ const play = (over: Partial<Play> = {}): Play => ({
   passed: true,
   time: 0,
   seconds: 60,
+  ranked: true,
   ...over
 });
 
@@ -59,6 +60,14 @@ describe('summarisePlays', () => {
     expect(topPlays).toHaveLength(10);
     expect(topPlays[0].pp).toBe(111);
     expect(topPlays.some((p) => p.pp === 999)).toBe(false);
+  });
+
+  test('plays on maps that give no pp stay out of top plays', () => {
+    const { topPlays } = summarisePlays(
+      [play({ pp: 900, ranked: false }), play({ pp: 100 })],
+      maps
+    );
+    expect(topPlays.map((p) => p.pp)).toEqual([100]);
   });
 
   test('missing maps count in totals only', () => {

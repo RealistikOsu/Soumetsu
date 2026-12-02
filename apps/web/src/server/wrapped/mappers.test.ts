@@ -45,7 +45,8 @@ describe('playsPerSet', () => {
     pp,
     passed,
     time: 0,
-    seconds: 60
+    seconds: 60,
+    ranked: true
   });
 
   test('counts every play but takes best pp from passes', () => {

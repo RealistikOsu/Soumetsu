@@ -4,7 +4,7 @@ import type { Play } from './plays';
 mock.module('$server/db', () => ({ db: {} }));
 
 // summary.test.ts mocks loadPlays for the whole run, so only the pure conversion is tested here.
-const { rateOf, secondsOf, stableMods } = await import('./load');
+const { givesPp, rateOf, secondsOf, stableMods } = await import('./load');
 
 const play = (mods: string[] = []): Play => ({
   ref: '0:1',
@@ -16,7 +16,8 @@ const play = (mods: string[] = []): Play => ({
   pp: 100,
   passed: true,
   time: 0,
-  seconds: 0
+  seconds: 0,
+  ranked: true
 });
 
 describe('secondsOf', () => {
@@ -50,5 +51,18 @@ describe('stableMods', () => {
 
   test('the custom speed is the play rate', () => {
     expect(rateOf({ ...play(['HT']), ...stableMods(256, 0.85) })).toBe(0.85);
+  });
+});
+
+describe('givesPp', () => {
+  test('stable counts ranked maps only', () => {
+    expect(givesPp(1, 2)).toBe(true);
+    expect(givesPp(1, 3)).toBe(false);
+    expect(givesPp(0, 5)).toBe(false);
+  });
+
+  test('lazer counts approved maps too, loved still not', () => {
+    expect(givesPp(3, 3)).toBe(true);
+    expect(givesPp(4, 5)).toBe(false);
   });
 });

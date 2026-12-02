@@ -13,6 +13,7 @@ export type MapRecord = WrappedMap & {
   cs: number;
   stars: number;
   passcount: number;
+  ranked: number;
 };
 
 export const STABLE_TABLES = ['scores', 'scores_relax', 'scores_ap'];
@@ -43,12 +44,16 @@ interface LazerRow {
   time: bigint | number | string;
 }
 
-// Plays are built before their maps are known, so seconds starts at 0 and playtime waits to be applied.
-type Loaded = Play & { playtime: number };
+// Plays are built before their maps are known, so seconds and ranked wait for them.
+type Loaded = Omit<Play, 'ranked'> & { playtime: number };
 
 // Stable stores the client's elapsed time in milliseconds, pauses included, so a play left paused can claim hours.
 // It's capped at the map's length; lazer stores none, so its plays use the length outright.
-export function secondsOf(playtime: number, hitLength: number, play: Play) {
+export function secondsOf(
+  playtime: number,
+  hitLength: number,
+  play: Pick<Play, 'mods' | 'settings'>
+) {
   const length = hitLength / rateOf(play);
   if (playtime <= 0) return length;
   return length > 0 ? Math.min(playtime / 1000, length) : playtime / 1000;
@@ -76,7 +81,8 @@ export async function loadMaps(md5s: string[]) {
         difficulty_ctb: true,
         difficulty_mania: true,
         passcount: true,
-        mapper_id: true
+        mapper_id: true,
+        ranked: true
       }
     });
     for (const row of rows) {
@@ -96,14 +102,18 @@ export async function loadMaps(md5s: string[]) {
         od: row.od,
         cs: row.cs,
         stars: stars ?? 0,
-        passcount: row.passcount
+        passcount: row.passcount,
+        ranked: row.ranked
       };
     }
   }
   return maps;
 }
 
-export function rateOf(play: Play) {
+// Stable's best plays count ranked maps only; lazer's count approved ones too.
+export const givesPp = (rx: number, status: number) => status === 2 || (rx >= 3 && status === 3);
+
+export function rateOf(play: Pick<Play, 'mods' | 'settings'>) {
   const rated = play.mods.find((acronym) => acronym in DEFAULT_RATE);
   if (!rated) return 1;
   const custom = play.settings?.[rated]?.speed_change;
@@ -196,9 +206,13 @@ export async function loadPlays(
   const loaded = [...stable, ...lazer];
   const maps = await loadMaps(loaded.map((play) => play.md5));
 
-  const plays = loaded.map(({ playtime, ...play }) => {
-    const length = maps[play.md5]?.hitLength ?? 0;
-    return { ...play, seconds: secondsOf(playtime, length, play) };
+  const plays = loaded.map(({ playtime, ...play }): Play => {
+    const map = maps[play.md5];
+    return {
+      ...play,
+      seconds: secondsOf(playtime, map?.hitLength ?? 0, play),
+      ranked: map ? givesPp(play.rx, map.ranked) : false
+    };
   });
   return { plays, maps };
 }

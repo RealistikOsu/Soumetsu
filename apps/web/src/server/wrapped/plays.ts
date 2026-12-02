@@ -13,6 +13,8 @@ export interface Play {
   passed: boolean;
   time: number;
   seconds: number;
+  // Whether the map gives pp on this board, the way the profile's best plays count it.
+  ranked: boolean;
 }
 
 type PlaySummary = Pick<
@@ -88,7 +90,7 @@ export function summarisePlays(plays: Play[], maps: Record<string, WrappedMap>):
   }
 
   const topPlays: WrappedPlay[] = known
-    .filter((p) => p.passed)
+    .filter((p) => p.passed && p.ranked)
     .sort((a, b) => b.pp - a.pp)
     .slice(0, 10)
     .map((p) => ({

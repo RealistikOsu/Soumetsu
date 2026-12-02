@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, mock, test } from 'bun:test';
+import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test';
 import { Prisma } from '$server/generated/client';
 import { Failure } from '$server/respond';
 import type { Play } from './plays';
@@ -35,7 +35,8 @@ const play = (ref: string, pp: number, passed = true, md5 = 'a'): Play => ({
   pp,
   passed,
   time: 1_780_000_000,
-  seconds: 100
+  seconds: 100,
+  ranked: true
 });
 let plays: Play[] = [];
 
@@ -110,6 +111,16 @@ const realStaff = await import('./staff');
 mock.module('./staff', () => ({ ...realStaff, staff: async () => null }));
 
 const { buildSummary, canView, setPick, wrappedFor, wrappedPlays } = await import('./summary');
+
+// Module mocks last for the whole run, so the real modules go back for the files that test them.
+afterAll(() => {
+  mock.module('./load', () => realLoad);
+  mock.module('./interesting', () => realInteresting);
+  mock.module('./mappers', () => realMappers);
+  mock.module('./dedication', () => realDedication);
+  mock.module('./extras', () => realExtras);
+  mock.module('./staff', () => realStaff);
+});
 
 const now = new Date('2026-12-10T00:00:00Z');
 const stored = (generatedAt: Date, extra: Partial<Row> = {}): Row => ({

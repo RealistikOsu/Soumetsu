@@ -71,6 +71,7 @@ function mapOf(id: number, extra: Partial<MapRecord> = {}): MapRecord {
     cs: 4,
     stars: 5,
     passcount: 1000,
+    ranked: 2,
     ...extra
   };
 }
@@ -87,6 +88,7 @@ function playOf(id: number, extra: Partial<Play> = {}): Play {
     passed: true,
     time: 1_780_000_000,
     seconds: 120,
+    ranked: true,
     ...extra
   };
 }
