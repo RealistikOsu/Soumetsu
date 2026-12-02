@@ -91,7 +91,6 @@
   <p class="wrapped-owner">
     {play.picked ? m.wrapped_picked_own() : m.wrapped_picked_auto()}
     <button type="button" onclick={() => (picking = true)}>{m.wrapped_pick_another()}</button>
-    <small>{m.wrapped_pick_only_you()}</small>
   </p>
   {#if picking}
     <PickPlay year={summary.year} {userId} current={play} bind:open={picking} {onpick} />

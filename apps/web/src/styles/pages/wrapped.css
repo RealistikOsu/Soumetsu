@@ -480,11 +480,6 @@
     cursor: pointer;
   }
 
-  .wrapped-owner small {
-    display: block;
-    font-size: 12px;
-  }
-
   .wrapped-dialog {
     width: min(560px, calc(100% - 32px));
     padding: 14px 16px 16px;
