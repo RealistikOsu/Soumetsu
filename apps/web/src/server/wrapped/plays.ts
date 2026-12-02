@@ -46,13 +46,24 @@ export function shownMods(play: Pick<Play, 'mods' | 'settings'>) {
 }
 
 export function splitSong(songName: string, diffName: string) {
+  let name = songName;
+  let version = diffName;
   const suffix = ` [${diffName}]`;
-  const name = songName.endsWith(suffix) ? songName.slice(0, -suffix.length) : songName;
+  if (diffName && songName.endsWith(suffix)) {
+    name = songName.slice(0, -suffix.length);
+  } else if (!diffName && songName.endsWith(']')) {
+    // Some maps have no diff_name, so the version is only in the song name.
+    const open = songName.lastIndexOf(' [');
+    if (open !== -1) {
+      name = songName.slice(0, open);
+      version = songName.slice(open + 2, -1);
+    }
+  }
   const at = name.indexOf(' - ');
   return {
     artist: at === -1 ? '' : name.slice(0, at),
     title: at === -1 ? name : name.slice(at + 3),
-    version: diffName
+    version
   };
 }
 

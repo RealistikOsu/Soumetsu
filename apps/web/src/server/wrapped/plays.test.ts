@@ -37,6 +37,14 @@ describe('splitSong', () => {
     });
   });
 
+  test('a missing diff name comes from the song name', () => {
+    expect(splitSong('KikuoHana - Nobore! Susume! Takai Tou [Collapse]', '')).toEqual({
+      artist: 'KikuoHana',
+      title: 'Nobore! Susume! Takai Tou',
+      version: 'Collapse'
+    });
+  });
+
   test('a name without a separator has no artist', () => {
     expect(splitSong('Untitled [Easy]', 'Easy').artist).toBe('');
   });
