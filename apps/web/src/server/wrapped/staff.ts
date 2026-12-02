@@ -42,6 +42,13 @@ interface LogRow {
   datetime: number;
 }
 
+// A set the player holds the ranking credit for: status 2 ranked, 5 loved.
+interface Credit {
+  setId: number;
+  status: number;
+  at: number;
+}
+
 function busiest(counts: Record<string, number>) {
   let best: string | null = null;
   for (const key of Object.keys(counts).sort()) {
@@ -50,11 +57,13 @@ function busiest(counts: Record<string, number>) {
   return best;
 }
 
-export function summariseLogs(rows: LogRow[]): Pick<StaffSummary, 'nominator' | 'moderator'> {
-  const tally: Record<StaffAction, number> = {
-    ranked: 0,
-    loved: 0,
-    unranked: 0,
+// Ranked and loved come from the credits, which !map and single difficulties also write and a re-rank
+// doesn't repeat. Unranking takes the credit away, so only the logs still have it.
+export function summariseLogs(
+  rows: LogRow[],
+  credits: Credit[]
+): Pick<StaffSummary, 'nominator' | 'moderator'> {
+  const tally = {
     restricted: 0,
     banned: 0,
     rolledBack: 0,
@@ -62,27 +71,31 @@ export function summariseLogs(rows: LogRow[]): Pick<StaffSummary, 'nominator' | 
     renamed: 0,
     edited: 0
   };
-  const days: Record<string, number> = {};
   const months: Record<string, number> = {};
-  const setActions: { setId: number; datetime: number }[] = [];
+  const setActions = credits.map((credit) => ({ setId: credit.setId, datetime: credit.at }));
+  const unranked = new Set<number>();
 
   for (const row of rows) {
     const action = classifyLog(row.text);
-    if (!action) continue;
-    tally[action]++;
-
-    const date = new Date(row.datetime * 1000);
-    if (action === 'ranked' || action === 'loved' || action === 'unranked') {
+    if (!action || action === 'ranked' || action === 'loved') continue;
+    if (action === 'unranked') {
       const setId = Number(row.text.match(/(\d+)$/)?.[1]);
       if (!setId) continue;
+      unranked.add(setId);
       setActions.push({ setId, datetime: row.datetime });
-      const day = date.toISOString().slice(0, 10);
-      days[day] = (days[day] ?? 0) + 1;
-    } else {
-      const month = String(date.getUTCMonth()).padStart(2, '0');
-      months[month] = (months[month] ?? 0) + 1;
+      continue;
     }
+    tally[action]++;
+    const month = String(new Date(row.datetime * 1000).getUTCMonth()).padStart(2, '0');
+    months[month] = (months[month] ?? 0) + 1;
   }
+
+  const perDay: Record<string, Set<number>> = {};
+  for (const { setId, datetime } of setActions) {
+    const day = new Date(datetime * 1000).toISOString().slice(0, 10);
+    (perDay[day] ??= new Set()).add(setId);
+  }
+  const days = Object.fromEntries(Object.entries(perDay).map(([day, sets]) => [day, sets.size]));
 
   const sets = [
     ...new Set(setActions.sort((a, b) => b.datetime - a.datetime).map((action) => action.setId))
@@ -90,26 +103,25 @@ export function summariseLogs(rows: LogRow[]): Pick<StaffSummary, 'nominator' | 
   const busiestDay = busiest(days);
   const busiestMonth = busiest(months);
 
-  const nominated = tally.ranked + tally.loved + tally.unranked;
-  const moderated =
-    tally.restricted +
-    tally.banned +
-    tally.rolledBack +
-    tally.commentsWiped +
-    tally.renamed +
-    tally.edited;
+  const countOf = (status: number) =>
+    new Set(credits.filter((credit) => credit.status === status).map((credit) => credit.setId))
+      .size;
+  const ranked = countOf(2);
+  const loved = countOf(5);
+  const moderated = Object.values(tally).reduce((sum, count) => sum + count, 0);
 
   return {
-    nominator: nominated
-      ? {
-          ranked: tally.ranked,
-          loved: tally.loved,
-          unranked: tally.unranked,
-          busiestDay: busiestDay ? { date: busiestDay, sets: days[busiestDay] } : null,
-          sets,
-          topMap: null
-        }
-      : null,
+    nominator:
+      ranked + loved + unranked.size
+        ? {
+            ranked,
+            loved,
+            unranked: unranked.size,
+            busiestDay: busiestDay ? { date: busiestDay, sets: days[busiestDay] } : null,
+            sets,
+            topMap: null
+          }
+        : null,
     moderator: moderated
       ? {
           restrictions: tally.restricted + tally.banned,
@@ -162,9 +174,24 @@ export async function staff(userId: number, year: number): Promise<StaffSummary 
     FROM rap_logs
     WHERE userid = ${userId} AND datetime >= ${start} AND datetime < ${end}
   `);
+  const credits = await db.$queryRaw<{ setId: number; status: number; at: number | bigint }[]>(
+    Prisma.sql`
+      SELECT b.beatmapset_id AS setId, r.status, MIN(r.ranked_at) AS at
+      FROM beatmap_rankers r
+      JOIN beatmaps b ON b.beatmap_id = r.beatmap_id
+      WHERE r.user_id = ${userId} AND r.ranked_at >= ${start} AND r.ranked_at < ${end}
+        AND r.status IN (2, 5)
+      GROUP BY b.beatmapset_id, r.status
+    `
+  );
 
   const { nominator, moderator } = summariseLogs(
-    rows.map((row) => ({ ...row, datetime: Number(row.datetime) }))
+    rows.map((row) => ({ ...row, datetime: Number(row.datetime) })),
+    credits.map((credit) => ({
+      setId: Number(credit.setId),
+      status: Number(credit.status),
+      at: Number(credit.at)
+    }))
   );
   if (!nominator && !moderator) return null;
 

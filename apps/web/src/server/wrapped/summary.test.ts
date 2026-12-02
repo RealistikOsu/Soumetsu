@@ -114,12 +114,12 @@ const { buildSummary, canView, setPick, wrappedFor, wrappedPlays } = await impor
 
 // Module mocks last for the whole run, so the real modules go back for the files that test them.
 afterAll(() => {
-  mock.module('./load', () => realLoad);
-  mock.module('./interesting', () => realInteresting);
-  mock.module('./mappers', () => realMappers);
-  mock.module('./dedication', () => realDedication);
-  mock.module('./extras', () => realExtras);
-  mock.module('./staff', () => realStaff);
+  mock.module('./load', () => ({ ...realLoad }));
+  mock.module('./interesting', () => ({ ...realInteresting }));
+  mock.module('./mappers', () => ({ ...realMappers }));
+  mock.module('./dedication', () => ({ ...realDedication }));
+  mock.module('./extras', () => ({ ...realExtras }));
+  mock.module('./staff', () => ({ ...realStaff }));
 });
 
 const now = new Date('2026-12-10T00:00:00Z');
