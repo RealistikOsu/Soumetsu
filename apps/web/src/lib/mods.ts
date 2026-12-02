@@ -28,7 +28,7 @@ export function modsText(mods: Mod[]) {
 
 export const hasMod = (mods: Mod[], acronym: string) => mods.some((m) => m.acronym === acronym);
 
-const STABLE_MODS = [
+export const STABLE_MODS = [
   'NF',
   'EZ',
   'TD',
