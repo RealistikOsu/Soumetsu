@@ -14,7 +14,10 @@ const RARE = 10;
 const HARDER = 1;
 
 const round = (value: number) => Math.round(value * 100) / 100;
-const outside = (value: number) => value < 0 || value > 10;
+// DT pushes AR10 to 11 and OD past 10 on ordinary maps, so only going beyond that counts.
+const HIGHEST = { ar: 11, od: Infinity, cs: 10 };
+const beyond = (kind: keyof typeof HIGHEST, value: number) =>
+  value < 0 ? -value : value - HIGHEST[kind];
 
 // The service doesn't report CS, so it's worked out here the way stable does it.
 export function effectiveCs(
@@ -38,12 +41,12 @@ export function signalsFor(
   holdsFirst: boolean
 ): Signal[] {
   const signals: Signal[] = [];
-  if (outside(map.ar)) signals.push({ kind: 'ar', value: round(map.ar) });
-  if (outside(map.od)) signals.push({ kind: 'od', value: round(map.od) });
+  if (beyond('ar', map.ar) > 0) signals.push({ kind: 'ar', value: round(map.ar) });
+  if (beyond('od', map.od) > 0) signals.push({ kind: 'od', value: round(map.od) });
   // CS only means circle size in standard and catch.
   if (play.mode === 0 || play.mode === 2) {
     const cs = effectiveCs(map.cs, play.mods, play.settings);
-    if (outside(cs)) signals.push({ kind: 'cs', value: round(cs) });
+    if (beyond('cs', cs) > 0) signals.push({ kind: 'cs', value: round(cs) });
   }
   const seconds = Math.round(map.hitLength / rateOf(play));
   if (seconds >= LONG) signals.push({ kind: 'length', seconds });
@@ -59,7 +62,7 @@ function weight(signal: Signal) {
     case 'ar':
     case 'od':
     case 'cs':
-      return 3 + (signal.value < 0 ? -signal.value : signal.value - 10);
+      return 3 + beyond(signal.kind, signal.value);
     case 'length':
       return Math.min(4, Math.max(0, (signal.seconds - LONG) / 60));
     case 'rare':

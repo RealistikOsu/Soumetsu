@@ -158,9 +158,20 @@ describe('signalsFor', () => {
     ]);
   });
 
-  test('AR above 10', () => {
-    expect(signalsFor(playOf(1), mapOf(1, { ar: 10.333333 }), 5, 1000, false)).toEqual([
-      { kind: 'ar', value: 10.33 }
+  test('AR above 11', () => {
+    expect(signalsFor(playOf(1), mapOf(1, { ar: 11.333333 }), 5, 1000, false)).toEqual([
+      { kind: 'ar', value: 11.33 }
+    ]);
+  });
+
+  test('DT on AR10 and OD10 is ordinary', () => {
+    const map = mapOf(1, { ar: 11, od: 11.08 });
+    expect(signalsFor(playOf(1, { mods: ['DT'] }), map, 5, 1000, false)).toEqual([]);
+  });
+
+  test('OD below 0', () => {
+    expect(signalsFor(playOf(1), mapOf(1, { od: -2.5 }), 5, 1000, false)).toEqual([
+      { kind: 'od', value: -2.5 }
     ]);
   });
 
@@ -197,6 +208,10 @@ describe('scoreSignals', () => {
       { kind: 'rare', passes: 3 }
     ];
     expect(scoreSignals(odd, 150)).toBeGreaterThan(scoreSignals([], 600));
+  });
+
+  test('AR is measured from 11', () => {
+    expect(scoreSignals([{ kind: 'ar', value: 12 }], 0)).toBe(4);
   });
 
   test('without signals the highest pp wins', () => {
