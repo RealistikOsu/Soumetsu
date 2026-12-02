@@ -103,3 +103,22 @@ export const utcDay = (date: string) =>
     year: 'numeric',
     timeZone: 'UTC'
   });
+
+// "14 Mar", for pages where the year is already shown.
+export const dayMonth = (unixSeconds: number, timeZone?: string) =>
+  new Date(unixSeconds * 1000).toLocaleDateString(intlLocale(), {
+    day: 'numeric',
+    month: 'short',
+    timeZone
+  });
+
+// Month 0 is January.
+export const monthName = (month: number) =>
+  new Date(Date.UTC(2024, month, 1)).toLocaleDateString(intlLocale(), {
+    month: 'long',
+    timeZone: 'UTC'
+  });
+
+// A real minus sign, and a plus for gains.
+export const signed = (value: number) =>
+  `${value < 0 ? '−' : value > 0 ? '+' : ''}${number(Math.abs(value))}`;

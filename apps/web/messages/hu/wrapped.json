@@ -66,6 +66,7 @@
   "wrapped_pick_only_you": "Ezt a gombot csak te látod.",
   "wrapped_pick_title": "Válassz eredményt",
   "wrapped_pick_empty": "Nincs miből választani.",
+  "wrapped_pick_reset": "Vissza az automatikus választáshoz",
   "wrapped_stat_best_accuracy": "Legjobb pontosság",
   "wrapped_tab_mappers": "Mapperek",
   "wrapped_tab_artists": "Előadók",

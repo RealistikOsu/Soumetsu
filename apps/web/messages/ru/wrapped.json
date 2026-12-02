@@ -68,6 +68,7 @@
   "wrapped_pick_only_you": "Эту кнопку видно только тебе.",
   "wrapped_pick_title": "Выбери скор",
   "wrapped_pick_empty": "Выбирать не из чего.",
+  "wrapped_pick_reset": "Вернуть автоматический выбор",
   "wrapped_stat_best_accuracy": "Лучшая точность",
   "wrapped_tab_mappers": "Маперы",
   "wrapped_tab_artists": "Исполнители",

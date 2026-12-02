@@ -302,6 +302,565 @@
     text-shadow: 0 1px 2px #000;
   }
 
+  /* topic pages */
+
+  .wrapped-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .wrapped-title small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .wrapped-stat-wide {
+    grid-column: span 2;
+  }
+
+  .wrapped-stat a {
+    color: inherit;
+  }
+
+  /* the strip of covers on list pages; the selected one is drawn big and sets the background */
+  .wrapped-covers {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .wrapped-covers button {
+    position: relative;
+    flex: none;
+    width: 110px;
+    height: 76px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background-color: var(--panel-2);
+    background-position: center;
+    background-size: cover;
+    color: var(--text);
+    opacity: 0.5;
+    cursor: pointer;
+  }
+
+  .wrapped-covers button:hover {
+    opacity: 0.75;
+  }
+
+  .wrapped-covers button.active {
+    width: 210px;
+    height: 122px;
+    outline: 2px solid #fff;
+    opacity: 1;
+  }
+
+  .wrapped-covers i {
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 800;
+    text-shadow: 0 1px 3px #000;
+  }
+
+  .wrapped-detail {
+    display: grid;
+    grid-template-columns: 1.7fr repeat(3, 1fr);
+    align-items: end;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .wrapped-detail-card {
+    grid-template-columns: 210px 1.6fr 1fr 1fr;
+    margin-top: 18px;
+  }
+
+  .wrapped-card {
+    display: block;
+    height: 122px;
+    border-radius: 4px;
+    outline: 2px solid #fff;
+    background-color: var(--panel-2);
+    background-position: center;
+    background-size: cover;
+  }
+
+  .wrapped-map {
+    min-width: 0;
+  }
+
+  .wrapped-map > :is(a, b) {
+    display: block;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .wrapped-map small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .wrapped-mods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .wrapped-mods span {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #333;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .wrapped-tabs {
+    display: flex;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 12px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .wrapped-tabs button {
+    flex: none;
+    padding: 3px 12px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .wrapped-tabs button:hover {
+    color: var(--text);
+  }
+
+  .wrapped-tabs button.active {
+    background: var(--active);
+    color: var(--text);
+  }
+
+  .wrapped-owner {
+    margin: 8px 0 0 15px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .wrapped-owner button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .wrapped-owner small {
+    display: block;
+    font-size: 12px;
+  }
+
+  .wrapped-dialog {
+    width: min(560px, calc(100% - 32px));
+    padding: 14px 16px 16px;
+    border-top: 2px solid var(--acc);
+  }
+
+  .wrapped-dialog header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .wrapped-dialog h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .wrapped-dialog > .btn {
+    margin-bottom: 10px;
+  }
+
+  .wrapped-dialog ul {
+    max-height: min(60vh, 520px);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  .wrapped-dialog li button {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 6px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .wrapped-dialog li button:hover:not(:disabled),
+  .wrapped-dialog li button.active {
+    background: var(--active);
+  }
+
+  .wrapped-dialog li button:disabled {
+    cursor: default;
+  }
+
+  .wrapped-dialog li i {
+    display: block;
+    height: 40px;
+    border-radius: 4px;
+    background-color: var(--panel-2);
+    background-position: center;
+    background-size: cover;
+  }
+
+  .wrapped-dialog li span {
+    min-width: 0;
+  }
+
+  .wrapped-dialog li span:last-child {
+    text-align: right;
+  }
+
+  .wrapped-dialog li :is(b, small) {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .wrapped-dialog li small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* mods and modes */
+
+  .wrapped-split {
+    display: flex;
+    height: 26px;
+    margin-top: 16px;
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .wrapped-split div {
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    overflow: hidden;
+    color: #111;
+    white-space: nowrap;
+  }
+
+  .wrapped-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .wrapped-legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 5px;
+    border-radius: 2px;
+  }
+
+  .wrapped-stats + .wrapped-legend {
+    margin-top: 16px;
+  }
+
+  /* rank */
+
+  .wrapped-chart {
+    max-width: 860px;
+    margin-top: 14px;
+  }
+
+  .wrapped-chart .chart {
+    padding: 0;
+  }
+
+  .wrapped-chart .line {
+    stroke: var(--acc);
+    stroke-width: 2.5;
+  }
+
+  .wrapped-chart .dot {
+    fill: var(--bg);
+    stroke: var(--acc);
+  }
+
+  .wrapped-chart .dot.active {
+    fill: var(--acc);
+  }
+
+  /* casino, commissions and shop */
+
+  .wrapped-games {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .wrapped-games div {
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: rgb(33 33 33 / 0.9);
+    font-size: 13px;
+  }
+
+  .wrapped-games b {
+    display: block;
+    font-size: 15px;
+  }
+
+  .wrapped-games span {
+    color: var(--muted);
+  }
+
+  .wrapped-games .up {
+    color: var(--green);
+  }
+
+  .wrapped-games .down {
+    color: var(--red);
+  }
+
+  .wrapped-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+
+  .wrapped-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wrapped-list span {
+    color: var(--muted);
+  }
+
+  /* staff */
+
+  .wrapped-ranked {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .wrapped-ranked div {
+    flex: none;
+    width: 110px;
+    height: 42px;
+    border-radius: 4px;
+    background-color: var(--panel-2);
+    background-position: center;
+    background-size: cover;
+  }
+
+  .wrapped-ranked b {
+    display: block;
+    color: var(--text);
+  }
+
+  /* backgrounds drawn from each page's data */
+
+  .wrapped-words {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    color: var(--acc);
+    font-size: 96px;
+    font-weight: 800;
+    line-height: 0.95;
+    white-space: nowrap;
+    opacity: 0.08;
+  }
+
+  .wrapped-big {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0 10px 60px 0;
+    color: var(--acc);
+    font-size: min(220px, 28vw);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0.09;
+  }
+
+  .wrapped-rankline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .wrapped-rankline polygon {
+    fill: var(--acc);
+    opacity: 0.1;
+  }
+
+  .wrapped-rankline polyline {
+    fill: none;
+    stroke: var(--acc);
+    stroke-width: 6;
+    opacity: 0.25;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .wrapped-calendar {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0 24px 90px 0;
+    opacity: 0.5;
+  }
+
+  .wrapped-calendar > div {
+    display: grid;
+    grid-template-rows: repeat(7, 9px);
+    grid-auto-columns: 9px;
+    grid-auto-flow: column;
+    gap: 3px;
+  }
+
+  .wrapped-calendar i {
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.05);
+  }
+
+  .wrapped-calendar i.blank {
+    background: none;
+  }
+
+  .wrapped-avatars > div {
+    position: absolute;
+    top: 60px;
+    right: -20px;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    width: 520px;
+    opacity: 0.14;
+    transform: rotate(-6deg);
+  }
+
+  .wrapped-avatars .avatar {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  .wrapped-avatars b {
+    position: absolute;
+    right: 30px;
+    bottom: 60px;
+    color: var(--acc);
+    font-size: 170px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.1;
+  }
+
+  /* one mark per restriction, every fifth struck through the other four */
+  .wrapped-tally {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    justify-content: flex-end;
+    gap: 10px 18px;
+    padding: 0 24px 90px 45%;
+    opacity: 0.2;
+  }
+
+  .wrapped-tally span {
+    position: relative;
+    display: inline-flex;
+    gap: 7px;
+    height: 46px;
+  }
+
+  .wrapped-tally i {
+    width: 5px;
+    border-radius: 2px;
+    background: var(--acc);
+  }
+
+  .wrapped-tally b {
+    position: absolute;
+    top: 50%;
+    right: -6px;
+    left: -6px;
+    height: 5px;
+    border-radius: 2px;
+    background: var(--acc);
+    transform: rotate(-28deg);
+  }
+
   /* empty, failed */
 
   &.wrapped-message {
@@ -314,6 +873,13 @@
 
   &.wrapped-message p {
     margin: 0;
+  }
+
+  /* four columns of big numbers don't fit a tablet; '#842 → #96' would wrap */
+  @media (min-width: 701px) and (max-width: 900px) {
+    .wrapped-stats {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   @media (max-width: 700px) {
@@ -363,6 +929,84 @@
       max-width: 62px;
     }
 
+    .wrapped-title {
+      font-size: 21px;
+    }
+
+    .wrapped-stat-wide {
+      grid-column: 1 / -1;
+    }
+
+    .wrapped-covers {
+      gap: 8px;
+    }
+
+    .wrapped-covers button {
+      width: 64px;
+      height: 44px;
+    }
+
+    .wrapped-covers button.active {
+      width: 120px;
+      height: 70px;
+    }
+
+    .wrapped-covers i {
+      top: 2px;
+      left: 5px;
+      font-size: 13px;
+    }
+
+    .wrapped-detail,
+    .wrapped-detail-card {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .wrapped-detail :is(.wrapped-map, .wrapped-card) {
+      grid-column: 1 / -1;
+    }
+
+    .wrapped-card {
+      height: 90px;
+    }
+
+    .wrapped-games {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .wrapped-list {
+      grid-template-columns: 1fr;
+    }
+
+    .wrapped-words {
+      font-size: 56px;
+    }
+
+    .wrapped-calendar {
+      padding: 0 12px 70px 0;
+    }
+
+    .wrapped-calendar > div {
+      grid-template-rows: repeat(7, 5px);
+      grid-auto-columns: 5px;
+      gap: 1px;
+    }
+
+    .wrapped-avatars > div {
+      width: 300px;
+    }
+
+    .wrapped-avatars b {
+      bottom: 70px;
+      font-size: 96px;
+    }
+
+    .wrapped-tally {
+      padding: 0 12px 70px 20%;
+    }
+
     .wrapped-switch {
       gap: 8px;
     }
@@ -394,4 +1038,11 @@
 
 .motion .wrapped :is(.wrapped-cover, .wrapped-backdrop) {
   animation: fade 0.4s both;
+}
+
+.motion .wrapped .wrapped-covers button {
+  transition:
+    width 0.2s,
+    height 0.2s,
+    opacity 0.2s;
 }

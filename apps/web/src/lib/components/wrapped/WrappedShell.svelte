@@ -92,10 +92,12 @@
     else if (event.key === 'ArrowRight') go(index + 1);
   }
 
-  // The switcher scrolls sideways on phones, so a swipe there moves the strip, not the page.
+  // Strips that scroll sideways, the rank chart's scrubbing and the pick dialog keep their own swipes.
   function ontouchstart(event: TouchEvent) {
     const [finger] = event.touches;
-    const onStrip = event.target instanceof Element && event.target.closest('.wrapped-thumbs');
+    const onStrip =
+      event.target instanceof Element &&
+      event.target.closest('.wrapped-thumbs, .wrapped-covers, .wrapped-tabs, .chart, dialog');
     touch =
       event.touches.length === 1 && !onStrip ? { x: finger.clientX, y: finger.clientY } : null;
   }

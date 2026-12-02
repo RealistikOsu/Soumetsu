@@ -4,7 +4,7 @@
   import { profileHistory, type ProfileHistory } from '$lib/api/v1';
   import { coverUrl } from '$lib/assets';
   import Avatar from '$lib/components/Avatar.svelte';
-  import { number } from '$lib/format';
+  import { number, signed } from '$lib/format';
   import { isLazer, modeNames, relaxNames } from '$lib/modes';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
@@ -109,9 +109,7 @@
   {#if summary.casino}
     <div class="wrapped-stat">
       <small>{m.wrapped_stat_casino()}</small>
-      <b class:neg={net < 0} class:pos={net > 0}>
-        {net < 0 ? '−' : net > 0 ? '+' : ''}{number(Math.abs(net))}
-      </b>
+      <b class:neg={net < 0} class:pos={net > 0}>{signed(net)}</b>
     </div>
   {/if}
 </div>
