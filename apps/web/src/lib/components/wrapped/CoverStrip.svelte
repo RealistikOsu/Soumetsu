@@ -1,23 +1,23 @@
 <script lang="ts">
-  import { coverUrl } from '$lib/assets';
-
   let {
-    sets,
+    images,
     labels,
+    square = false,
     selected = $bindable(0)
   }: {
-    sets: number[];
+    images: string[];
     labels: string[];
+    square?: boolean;
     selected?: number;
   } = $props();
 </script>
 
-<div class="wrapped-covers">
-  {#each sets as set, i (i)}
+<div class="wrapped-covers" class:square>
+  {#each images as image, i (i)}
     <button
       type="button"
       class:active={i === selected}
-      style:background-image="url({coverUrl(set, 'card')})"
+      style:background-image="url({image})"
       aria-label={labels[i]}
       aria-pressed={i === selected}
       onclick={() => (selected = i)}

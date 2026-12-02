@@ -6,11 +6,18 @@ import type { Play } from './plays';
 describe('groupMappers', () => {
   test('merges sets by creator', () => {
     const [mapper] = groupMappers([
-      { setId: 1, plays: 4, bestPp: 120, creator: 'Sotarks' },
-      { setId: 2, plays: 9, bestPp: 90, creator: 'Sotarks' },
-      { setId: 3, plays: 2, bestPp: 300, creator: 'Sotarks' }
+      { setId: 1, plays: 4, bestPp: 120, creator: 'Sotarks', avatar: null },
+      { setId: 2, plays: 9, bestPp: 90, creator: 'Sotarks', avatar: { osu: true, id: 4452992 } },
+      { setId: 3, plays: 2, bestPp: 300, creator: 'Sotarks', avatar: null }
     ]);
-    expect(mapper).toEqual({ name: 'Sotarks', plays: 15, bestPp: 300, maps: 3, cover: 2 });
+    expect(mapper).toEqual({
+      name: 'Sotarks',
+      plays: 15,
+      bestPp: 300,
+      maps: 3,
+      cover: 2,
+      avatar: { osu: true, id: 4452992 }
+    });
   });
 
   test('sorts by plays and keeps five', () => {
@@ -18,7 +25,8 @@ describe('groupMappers', () => {
       setId: i + 1,
       plays: i + 1,
       bestPp: 10,
-      creator
+      creator,
+      avatar: null
     }));
     const mappers = groupMappers(sets);
     expect(mappers.map((m) => m.name)).toEqual(['g', 'f', 'e', 'd', 'c']);
@@ -26,8 +34,8 @@ describe('groupMappers', () => {
 
   test('drops sets with no creator', () => {
     const mappers = groupMappers([
-      { setId: 1, plays: 50, bestPp: 10, creator: '' },
-      { setId: 2, plays: 1, bestPp: 10, creator: 'xi' }
+      { setId: 1, plays: 50, bestPp: 10, creator: '', avatar: null },
+      { setId: 2, plays: 1, bestPp: 10, creator: 'xi', avatar: null }
     ]);
     expect(mappers.map((m) => m.name)).toEqual(['xi']);
   });

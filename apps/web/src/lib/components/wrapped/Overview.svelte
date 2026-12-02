@@ -3,6 +3,7 @@
   import { profile } from '$lib/api/users';
   import { profileHistory, type ProfileHistory } from '$lib/api/v1';
   import { coverUrl } from '$lib/assets';
+  import { mapperImage } from '$lib/wrapped/mapper';
   import Avatar from '$lib/components/Avatar.svelte';
   import { number, signed } from '$lib/format';
   import { isLazer, modeNames, relaxNames } from '$lib/modes';
@@ -137,7 +138,11 @@
       <h4>{m.wrapped_favourite_mappers()}</h4>
       <div class="wrapped-mini">
         {#each summary.mappers.slice(0, 5) as mapper, i (i)}
-          <div style:background-image="url({coverUrl(mapper.cover)})" title={mapper.name}></div>
+          <div
+            class:square={mapper.avatar}
+            style:background-image="url({mapperImage(mapper)})"
+            title={mapper.name}
+          ></div>
         {/each}
       </div>
     </div>

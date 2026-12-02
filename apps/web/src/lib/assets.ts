@@ -6,6 +6,8 @@ export const clanIconUrl = (id: number) => apiUrl(`/api/v2/clans/${id}/icon`).hr
 
 export const defaultAvatar = '/img/avatar-default.svg';
 
+export const osuAvatarUrl = (id: number) => `https://a.ppy.sh/${id}`;
+
 type CoverSize = 'list' | 'card' | 'cover';
 
 export const coverUrl = (setId: number, size: CoverSize = 'list') =>

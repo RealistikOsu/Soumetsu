@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { coverUrl } from '$lib/assets';
   import { number } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
   import { quipFor } from '$lib/wrapped/quips';
@@ -21,7 +22,7 @@
 <h1 class="wrapped-title"><small>{summary.year}</small>{m.wrapped_page_maps()}</h1>
 
 <CoverStrip
-  sets={summary.mostPlayed.map((p) => p.map.setId)}
+  images={summary.mostPlayed.map((p) => coverUrl(p.map.setId, 'card'))}
   labels={summary.mostPlayed.map((p) => p.map.title)}
   bind:selected
 />

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { coverUrl } from '$lib/assets';
   import { scoreUrl } from '$lib/api/lazerScores';
   import { dayMonth, number } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
@@ -23,7 +24,7 @@
 <h1 class="wrapped-title"><small>{summary.year}</small>{m.wrapped_page_top()}</h1>
 
 <CoverStrip
-  sets={summary.topPlays.map((p) => p.map.setId)}
+  images={summary.topPlays.map((p) => coverUrl(p.map.setId, 'card'))}
   labels={summary.topPlays.map((p) => p.map.title)}
   bind:selected
 />

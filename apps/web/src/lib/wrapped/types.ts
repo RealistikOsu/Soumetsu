@@ -24,6 +24,12 @@ export type Signal =
   | { kind: 'harder'; stars: number }
   | { kind: 'first' };
 
+// Mirror sets are mapped by osu! players, uploaded sets by players here.
+export interface MapperAvatar {
+  osu: boolean;
+  id: number;
+}
+
 export interface InterestingPlay extends WrappedPlay {
   seconds: number;
   signals: Signal[];
@@ -102,7 +108,14 @@ export interface WrappedSummary {
   topPlays: WrappedPlay[];
   interesting: InterestingPlay | null;
   mostPlayed: { map: WrappedMap; plays: number; bestAccuracy: number }[];
-  mappers: { name: string; plays: number; bestPp: number; maps: number; cover: number }[];
+  mappers: {
+    name: string;
+    plays: number;
+    bestPp: number;
+    maps: number;
+    cover: number;
+    avatar: MapperAvatar | null;
+  }[];
   artists: { name: string; plays: number; bestPp: number; cover: number }[];
   casino: CasinoSummary | null;
   commissions: CommissionSummary | null;

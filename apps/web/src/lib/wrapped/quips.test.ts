@@ -63,7 +63,7 @@ function summary(over: Partial<WrappedSummary> = {}): WrappedSummary {
     topPlays: [play(588, SATURDAY_1200)],
     interesting: null,
     mostPlayed: [{ map, plays: 96, bestAccuracy: 99 }],
-    mappers: [{ name: 'm', plays: 412, bestPp: 540, maps: 14, cover: 1 }],
+    mappers: [{ name: 'm', plays: 412, bestPp: 540, maps: 14, cover: 1, avatar: null }],
     artists: [{ name: 'a', plays: 300, bestPp: 500, cover: 1 }],
     casino: { bet: 48_310, net: -6925, games: 1284, biggest: null, perGame: [] },
     commissions: { days: 58, points: 3480, streak: 12, dates: [] },

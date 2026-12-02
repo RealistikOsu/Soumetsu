@@ -3,8 +3,10 @@
 </script>
 
 <script lang="ts">
+  import { coverUrl } from '$lib/assets';
   import { number } from '$lib/format';
   import { m } from '$lib/paraglide/messages';
+  import { mapperImage } from '$lib/wrapped/mapper';
   import { quipFor } from '$lib/wrapped/quips';
   import type { WrappedSummary } from '$lib/wrapped/types';
   import CoverStrip from './CoverStrip.svelte';
@@ -38,7 +40,14 @@
   <WrappedTabs {tabs} bind:active={tab} />
 {/if}
 
-<CoverStrip sets={list.map((e) => e.cover)} labels={list.map((e) => e.name)} bind:selected />
+<CoverStrip
+  images={tab === 'mappers'
+    ? summary.mappers.map(mapperImage)
+    : summary.artists.map((e) => coverUrl(e.cover, 'card'))}
+  labels={list.map((e) => e.name)}
+  square={tab === 'mappers'}
+  bind:selected
+/>
 
 <div class="wrapped-detail">
   <div class="wrapped-map">
