@@ -1,3 +1,4 @@
+import { clock, weekday } from '$lib/format';
 import { modeNames } from '$lib/modes';
 import type { Signal, WrappedSummary } from './types';
 
@@ -30,10 +31,14 @@ const line = (key: string, params: Line['params'] = {}): Line => ({
 
 const percent = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
 
+// The server counts hours in UTC; the joke is about the viewer's own night. Whole hours only, since
+// that's all peakHour has.
+const localHour = (utcHour: number) =>
+  (utcHour - Math.round(new Date().getTimezoneOffset() / 60) + 24) % 24;
+
 function overview(s: WrappedSummary) {
-  if (s.peakHour !== null && s.peakHour <= 5) {
-    return line('overview_night', { plays: s.plays, hour: s.peakHour });
-  }
+  const hour = s.peakHour === null ? null : localHour(s.peakHour);
+  if (hour !== null && hour <= 5) return line('overview_night', { plays: s.plays, hour });
   return line('overview_plays', { plays: s.plays });
 }
 
@@ -42,9 +47,11 @@ function top(s: WrappedSummary) {
   const pp = Math.round(best?.pp ?? 0);
   if (best) {
     const at = new Date(best.time * 1000);
-    const weekday = at.getUTCDay() >= 1 && at.getUTCDay() <= 5;
-    const hour = at.getUTCHours();
-    if (weekday && hour >= 9 && hour < 17) return line('top_work', { pp, at: at.toISOString() });
+    const workday = at.getDay() >= 1 && at.getDay() <= 5;
+    const hour = at.getHours();
+    if (workday && hour >= 9 && hour < 17) {
+      return line('top_work', { pp, clock: clock(best.time), day: weekday(best.time) });
+    }
   }
   return line('top_default', { pp });
 }

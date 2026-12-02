@@ -77,7 +77,7 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countText} különböző mapját játszottad",
+        "countPlural=one": "{countText} mapját játszottad",
         "countPlural=other": "{countText} különböző mapját játszottad"
       }
     }
@@ -231,21 +231,22 @@
         "local playsPlural = plays: plural",
         "local playsText = plays: number"
       ],
-      "selectors": ["playsPlural"],
+      "selectors": ["playsPlural", "hour"],
       "match": {
-        "playsPlural=one": "{playsText} játék, és éjjel {hour} órakor játszol a legtöbbet. Az alvás skill issue.",
-        "playsPlural=other": "{playsText} játék, és éjjel {hour} órakor játszol a legtöbbet. Az alvás skill issue."
+        "playsPlural=one, hour=0": "{playsText} játék, és éjfélkor játszol a legtöbbet. Az alvás skill issue.",
+        "playsPlural=one, hour=4": "{playsText} játék, és hajnali 4 órakor játszol a legtöbbet. Az alvás skill issue.",
+        "playsPlural=one, hour=5": "{playsText} játék, és hajnali 5 órakor játszol a legtöbbet. Az alvás skill issue.",
+        "playsPlural=one, hour=*": "{playsText} játék, és éjjel {hour} órakor játszol a legtöbbet. Az alvás skill issue.",
+        "playsPlural=other, hour=0": "{playsText} játék, és éjfélkor játszol a legtöbbet. Az alvás skill issue.",
+        "playsPlural=other, hour=4": "{playsText} játék, és hajnali 4 órakor játszol a legtöbbet. Az alvás skill issue.",
+        "playsPlural=other, hour=5": "{playsText} játék, és hajnali 5 órakor játszol a legtöbbet. Az alvás skill issue.",
+        "playsPlural=other, hour=*": "{playsText} játék, és éjjel {hour} órakor játszol a legtöbbet. Az alvás skill issue."
       }
     }
   ],
   "wrapped_quip_top_work": [
     {
-      "declarations": [
-        "input pp",
-        "input at",
-        "local ppText = pp: number",
-        "local clock = at: datetime hour=numeric minute=2-digit timeZone=UTC"
-      ],
+      "declarations": ["input pp", "input clock", "local ppText = pp: number"],
       "selectors": ["ppText"],
       "match": {
         "ppText=*": "{ppText}pp egy hétköznap {clock}-kor. Nem dolgoznod kellett volna?"
@@ -306,8 +307,8 @@
       ],
       "selectors": ["passesPlural"],
       "match": {
-        "passesPlural=one": "Ezt a mapot csak {passesText} játékos teljesítette. Kitalálod, ki?",
-        "passesPlural=other": "Ezt a mapot csak {passesText} játékos teljesítette. Az egyik te vagy."
+        "passesPlural=one": "Ezt a mapot csak {passesText} játékos teljesítette. Ritka példány.",
+        "passesPlural=other": "Ezt a mapot csak {passesText} játékos teljesítette. Ritka példány."
       }
     }
   ],
@@ -460,8 +461,8 @@
       ],
       "selectors": ["gamesPlural"],
       "match": {
-        "gamesPlural=one": "{gamesText} kör Aknák. A következő mező mégsem volt biztonságos.",
-        "gamesPlural=other": "{gamesText} kör Aknák. A következő mező mégsem volt biztonságos."
+        "gamesPlural=one": "{gamesText} kör Aknákban. A következő mező mégsem volt biztonságos.",
+        "gamesPlural=other": "{gamesText} kör Aknákban. A következő mező mégsem volt biztonságos."
       }
     }
   ],
@@ -516,7 +517,7 @@
       ],
       "selectors": ["daysPlural"],
       "match": {
-        "daysPlural=one": "{daysText} napi kihívás teljesítve. Valahol mindenki elkezdi.",
+        "daysPlural=one": "{daysText} napi kihívás teljesítve. Napi egy map, és nem rozsdásodsz be.",
         "daysPlural=other": "{daysText} napi kihívás teljesítve. Napi egy map, és nem rozsdásodsz be."
       }
     }

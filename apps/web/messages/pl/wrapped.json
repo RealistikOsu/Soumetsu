@@ -249,23 +249,26 @@
         "local playsPlural = plays: plural",
         "local playsText = plays: number"
       ],
-      "selectors": ["playsPlural"],
+      "selectors": ["playsPlural", "hour"],
       "match": {
-        "playsPlural=one": "{playsText} zagranie, a szczyt formy o {hour}:00 w nocy. Sen to skill issue.",
-        "playsPlural=few": "{playsText} zagrania, a szczyt formy o {hour}:00 w nocy. Sen to skill issue.",
-        "playsPlural=many": "{playsText} zagrań, a szczyt formy o {hour}:00 w nocy. Sen to skill issue.",
-        "playsPlural=other": "{playsText} zagrania, a szczyt formy o {hour}:00 w nocy. Sen to skill issue."
+        "playsPlural=one, hour=4": "{playsText} zagranie, a szczyt formy o 4:00 nad ranem. Sen to skill issue.",
+        "playsPlural=one, hour=5": "{playsText} zagranie, a szczyt formy o 5:00 nad ranem. Sen to skill issue.",
+        "playsPlural=one, hour=*": "{playsText} zagranie, a szczyt formy o {hour}:00 w nocy. Sen to skill issue.",
+        "playsPlural=few, hour=4": "{playsText} zagrania, a szczyt formy o 4:00 nad ranem. Sen to skill issue.",
+        "playsPlural=few, hour=5": "{playsText} zagrania, a szczyt formy o 5:00 nad ranem. Sen to skill issue.",
+        "playsPlural=few, hour=*": "{playsText} zagrania, a szczyt formy o {hour}:00 w nocy. Sen to skill issue.",
+        "playsPlural=many, hour=4": "{playsText} zagrań, a szczyt formy o 4:00 nad ranem. Sen to skill issue.",
+        "playsPlural=many, hour=5": "{playsText} zagrań, a szczyt formy o 5:00 nad ranem. Sen to skill issue.",
+        "playsPlural=many, hour=*": "{playsText} zagrań, a szczyt formy o {hour}:00 w nocy. Sen to skill issue.",
+        "playsPlural=other, hour=4": "{playsText} zagrania, a szczyt formy o 4:00 nad ranem. Sen to skill issue.",
+        "playsPlural=other, hour=5": "{playsText} zagrania, a szczyt formy o 5:00 nad ranem. Sen to skill issue.",
+        "playsPlural=other, hour=*": "{playsText} zagrania, a szczyt formy o {hour}:00 w nocy. Sen to skill issue."
       }
     }
   ],
   "wrapped_quip_top_work": [
     {
-      "declarations": [
-        "input pp",
-        "input at",
-        "local ppText = pp: number",
-        "local clock = at: datetime hour=numeric minute=2-digit timeZone=UTC"
-      ],
+      "declarations": ["input pp", "input clock", "local ppText = pp: number"],
       "selectors": ["ppText"],
       "match": {
         "ppText=*": "{ppText}pp w dzień roboczy o {clock}. A praca sama się zrobi?"
@@ -326,10 +329,10 @@
       ],
       "selectors": ["passesPlural"],
       "match": {
-        "passesPlural=one": "Ta mapa ma tylko {passesText} passa. I to twojego.",
-        "passesPlural=few": "Ta mapa ma tylko {passesText} passy. Jeden z nich jest twój.",
-        "passesPlural=many": "Ta mapa ma tylko {passesText} passów. Jeden z nich jest twój.",
-        "passesPlural=other": "Ta mapa ma tylko {passesText} passa. Jeden z nich jest twój."
+        "passesPlural=one": "Ta mapa ma tylko {passesText} passa. Rzadki okaz.",
+        "passesPlural=few": "Ta mapa ma tylko {passesText} passy. Rzadki okaz.",
+        "passesPlural=many": "Ta mapa ma tylko {passesText} passów. Rzadki okaz.",
+        "passesPlural=other": "Ta mapa ma tylko {passesText} passa. Rzadki okaz."
       }
     }
   ],
@@ -560,7 +563,7 @@
       ],
       "selectors": ["daysPlural"],
       "match": {
-        "daysPlural=one": "{daysText} dzień wyzwania za tobą. Każdy od czegoś zaczyna.",
+        "daysPlural=one": "{daysText} dzień wyzwań za tobą. Mapa dziennie i ręka nie rdzewieje.",
         "daysPlural=few": "{daysText} dni wyzwań za tobą. Mapa dziennie i ręka nie rdzewieje.",
         "daysPlural=many": "{daysText} dni wyzwań za tobą. Mapa dziennie i ręka nie rdzewieje.",
         "daysPlural=other": "{daysText} dnia wyzwań za tobą. Mapa dziennie i ręka nie rdzewieje."

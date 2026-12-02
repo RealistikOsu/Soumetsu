@@ -242,13 +242,7 @@
   ],
   "wrapped_quip_top_work": [
     {
-      "declarations": [
-        "input pp",
-        "input at",
-        "local ppText = pp: number",
-        "local clock = at: datetime hour=numeric minute=2-digit timeZone=UTC",
-        "local day = at: datetime weekday=long timeZone=UTC"
-      ],
+      "declarations": ["input pp", "input clock", "input day", "local ppText = pp: number"],
       "selectors": ["ppText"],
       "match": {
         "ppText=*": "{ppText}pp at {clock} on a {day}. Weren't you supposed to be at work?"

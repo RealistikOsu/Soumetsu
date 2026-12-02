@@ -92,6 +92,9 @@ export const clock = (unixSeconds: number) =>
     minute: '2-digit'
   });
 
+export const weekday = (unixSeconds: number) =>
+  new Date(unixSeconds * 1000).toLocaleDateString(intlLocale(), { weekday: 'long' });
+
 // Daily challenge dates are UTC calendar days, so they're formatted in UTC whatever the viewer's zone.
 export const utcDay = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString(intlLocale(), {

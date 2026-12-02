@@ -249,23 +249,26 @@
         "local playsPlural = plays: plural",
         "local playsText = plays: number"
       ],
-      "selectors": ["playsPlural"],
+      "selectors": ["playsPlural", "hour"],
       "match": {
-        "playsPlural=one": "{playsText} игра, а пик активности в {hour}:00 ночи. Сон тоже надо фармить.",
-        "playsPlural=few": "{playsText} игры, а пик активности в {hour}:00 ночи. Сон тоже надо фармить.",
-        "playsPlural=many": "{playsText} игр, а пик активности в {hour}:00 ночи. Сон тоже надо фармить.",
-        "playsPlural=other": "{playsText} игры, а пик активности в {hour}:00 ночи. Сон тоже надо фармить."
+        "playsPlural=one, hour=4": "{playsText} игра, а пик активности в 4:00 утра. Сон тоже надо фармить.",
+        "playsPlural=one, hour=5": "{playsText} игра, а пик активности в 5:00 утра. Сон тоже надо фармить.",
+        "playsPlural=one, hour=*": "{playsText} игра, а пик активности в {hour}:00 ночи. Сон тоже надо фармить.",
+        "playsPlural=few, hour=4": "{playsText} игры, а пик активности в 4:00 утра. Сон тоже надо фармить.",
+        "playsPlural=few, hour=5": "{playsText} игры, а пик активности в 5:00 утра. Сон тоже надо фармить.",
+        "playsPlural=few, hour=*": "{playsText} игры, а пик активности в {hour}:00 ночи. Сон тоже надо фармить.",
+        "playsPlural=many, hour=4": "{playsText} игр, а пик активности в 4:00 утра. Сон тоже надо фармить.",
+        "playsPlural=many, hour=5": "{playsText} игр, а пик активности в 5:00 утра. Сон тоже надо фармить.",
+        "playsPlural=many, hour=*": "{playsText} игр, а пик активности в {hour}:00 ночи. Сон тоже надо фармить.",
+        "playsPlural=other, hour=4": "{playsText} игры, а пик активности в 4:00 утра. Сон тоже надо фармить.",
+        "playsPlural=other, hour=5": "{playsText} игры, а пик активности в 5:00 утра. Сон тоже надо фармить.",
+        "playsPlural=other, hour=*": "{playsText} игры, а пик активности в {hour}:00 ночи. Сон тоже надо фармить."
       }
     }
   ],
   "wrapped_quip_top_work": [
     {
-      "declarations": [
-        "input pp",
-        "input at",
-        "local ppText = pp: number",
-        "local clock = at: datetime hour=numeric minute=2-digit timeZone=UTC"
-      ],
+      "declarations": ["input pp", "input clock", "local ppText = pp: number"],
       "selectors": ["ppText"],
       "match": {
         "ppText=*": "{ppText}pp в будний день в {clock}. А работа сама себя сделает?"
@@ -326,10 +329,10 @@
       ],
       "selectors": ["passesPlural"],
       "match": {
-        "passesPlural=one": "У этой карты всего {passesText} пасс. И он твой.",
-        "passesPlural=few": "У этой карты всего {passesText} пасса. Один из них твой.",
-        "passesPlural=many": "У этой карты всего {passesText} пассов. Один из них твой.",
-        "passesPlural=other": "У этой карты всего {passesText} пасса. Один из них твой."
+        "passesPlural=one": "У этой карты всего {passesText} пасс. Редкий зверь.",
+        "passesPlural=few": "У этой карты всего {passesText} пасса. Редкий зверь.",
+        "passesPlural=many": "У этой карты всего {passesText} пассов. Редкий зверь.",
+        "passesPlural=other": "У этой карты всего {passesText} пасса. Редкий зверь."
       }
     }
   ],
@@ -560,7 +563,7 @@
       ],
       "selectors": ["daysPlural"],
       "match": {
-        "daysPlural=one": "{daysText} день ежедневного вызова позади. С чего-то надо начинать.",
+        "daysPlural=one": "{daysText} день ежедневного вызова позади. Карта в день, и рука не ржавеет.",
         "daysPlural=few": "{daysText} дня ежедневного вызова позади. Карта в день, и рука не ржавеет.",
         "daysPlural=many": "{daysText} дней ежедневного вызова позади. Карта в день, и рука не ржавеет.",
         "daysPlural=other": "{daysText} дня ежедневного вызова позади. Карта в день, и рука не ржавеет."

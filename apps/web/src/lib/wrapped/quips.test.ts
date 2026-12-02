@@ -1,8 +1,26 @@
-import { describe, expect, test } from 'bun:test';
+import { afterAll, describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { quipFor, type Page, type Quip } from './quips';
 import type { InterestingPlay, Signal, WrappedPlay, WrappedSummary } from './types';
+
+// Times are shown in the viewer's zone, so pin it; the Tokyo test switches it on purpose. Test files
+// share a process, so the zone goes back afterwards.
+const startZone = process.env.TZ;
+process.env.TZ = 'UTC';
+afterAll(() => {
+  if (startZone === undefined) delete process.env.TZ;
+  else process.env.TZ = startZone;
+});
+
+function inZone<T>(zone: string, run: () => T) {
+  process.env.TZ = zone;
+  try {
+    return run();
+  } finally {
+    process.env.TZ = 'UTC';
+  }
+}
 
 const map = { beatmapId: 1, setId: 1, artist: 'a', title: 't', version: 'v' };
 
@@ -103,11 +121,11 @@ describe('overview', () => {
 });
 
 describe('top', () => {
-  test('a best play set during weekday working hours (utc) gets the work line', () => {
+  test('a best play set during weekday working hours gets the work line', () => {
     const quip = quipFor('top', summary({ topPlays: [play(588.4, THURSDAY_1441)] }));
     expect(quip).toEqual({
       key: 'wrapped_quip_top_work',
-      params: { pp: 588, at: '2026-03-12T14:41:00.000Z' }
+      params: { pp: 588, clock: '14:41', day: 'Thursday' }
     });
   });
 
@@ -122,6 +140,33 @@ describe('top', () => {
   test('only the best play counts', () => {
     const plays = [play(600, SATURDAY_1200), play(500, THURSDAY_1441)];
     expect(quipFor('top', summary({ topPlays: plays })).key).toBe('wrapped_quip_top_default');
+  });
+});
+
+describe("in the viewer's zone", () => {
+  test('the peak hour moves by the whole-hour offset', () => {
+    // 20:00 UTC is 5am in Tokyo, 3am UTC is noon there.
+    inZone('Asia/Tokyo', () => {
+      expect(quipFor('overview', summary({ peakHour: 20 }))).toEqual({
+        key: 'wrapped_quip_overview_night',
+        params: { plays: 4212, hour: 5 }
+      });
+      expect(quipFor('overview', summary({ peakHour: 3 })).key).toBe('wrapped_quip_overview_plays');
+    });
+  });
+
+  test('working hours, clock and weekday are local', () => {
+    const thursdayOneAm = Date.UTC(2026, 2, 12, 1, 0) / 1000;
+    inZone('Asia/Tokyo', () => {
+      expect(quipFor('top', summary({ topPlays: [play(588, thursdayOneAm)] }))).toEqual({
+        key: 'wrapped_quip_top_work',
+        params: { pp: 588, clock: '10:00', day: 'Thursday' }
+      });
+      // 14:41 UTC is 23:41 in Tokyo.
+      expect(quipFor('top', summary({ topPlays: [play(588, THURSDAY_1441)] })).key).toBe(
+        'wrapped_quip_top_default'
+      );
+    });
   });
 });
 
