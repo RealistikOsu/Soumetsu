@@ -417,6 +417,15 @@
       }
     }
   ],
+  "wrapped_quip_mods_autopilot": [
+    {
+      "declarations": ["input share", "local shareText = share: number"],
+      "selectors": ["shareText"],
+      "match": {
+        "shareText=*": "{shareText}% на Autopilot. Мышка весь год на больничном."
+      }
+    }
+  ],
   "wrapped_quip_mods_default": [
     {
       "declarations": ["input share", "input combo", "local shareText = share: number"],

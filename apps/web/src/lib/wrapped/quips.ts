@@ -101,16 +101,23 @@ function mappers(s: WrappedSummary) {
 
 function mods(s: WrappedSummary): Quip {
   const total = s.boards.reduce((sum, board) => sum + board.plays, 0);
-  const relax = s.boards
-    .filter((board) => board.rx === 1 || board.rx === 4)
-    .reduce((sum, board) => sum + board.plays, 0);
+  // Stable boards are rx 0..2, lazer repeats them as 3..5.
+  const playsOn = (rx: number) =>
+    s.boards.filter((board) => board.rx % 3 === rx).reduce((sum, board) => sum + board.plays, 0);
+  const relax = playsOn(1);
+  const autopilot = playsOn(2);
   const [favourite] = s.mods;
   const quip: Quip =
     relax * 2 > total
       ? line('mods_relax', { share: percent(relax, total) })
-      : favourite?.combo
-        ? line('mods_default', { combo: favourite.combo, share: percent(favourite.plays, s.plays) })
-        : line('mods_nomod', { share: percent(favourite?.plays ?? 0, s.plays) });
+      : autopilot * 2 > total
+        ? line('mods_autopilot', { share: percent(autopilot, total) })
+        : favourite?.combo
+          ? line('mods_default', {
+              combo: favourite.combo,
+              share: percent(favourite.plays, s.plays)
+            })
+          : line('mods_nomod', { share: percent(favourite?.plays ?? 0, s.plays) });
 
   const played = s.modes.map((plays, mode) => ({ mode, plays })).filter((m) => m.plays > 0);
   const least = played.toSorted((a, b) => a.plays - b.plays)[0];

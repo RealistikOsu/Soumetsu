@@ -259,6 +259,18 @@ describe('mods', () => {
     });
   });
 
+  test('more than half autopilot (stable and lazer) gets the autopilot line', () => {
+    const ap = [
+      { mode: 0, rx: 2, plays: 300 },
+      { mode: 0, rx: 5, plays: 100 },
+      { mode: 0, rx: 0, plays: 100 }
+    ];
+    expect(quipFor('mods', summary({ boards: ap, plays: 500 }))).toEqual({
+      key: 'wrapped_quip_mods_autopilot',
+      params: { share: 80 }
+    });
+  });
+
   test('exactly half is not more than half', () => {
     const even = [
       { mode: 0, rx: 1, plays: 50 },
@@ -492,6 +504,7 @@ describe('messages', () => {
       summary({ boards: [{ mode: 0, rx: 1, plays: 10 }], modes: [399, 1, 0, 0], plays: 400 })
     ],
     ['mods', summary()],
+    ['mods', summary({ boards: [{ mode: 0, rx: 2, plays: 10 }] })],
     ['mods', summary({ mods: [{ combo: '', plays: 10 }] })],
     ['rank', summary(), { rankFrom: 10, rankTo: 5 }],
     ['rank', summary()],
