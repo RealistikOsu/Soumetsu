@@ -296,7 +296,7 @@
       ],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Каждый кружок предупреждал за {approachText} с. Арендодатель и то предупреждает позже."
+        "arText=*": "AR {arText}. {approachText} с на каждый кружок. Тебе правда нравится смотреть на 30 кружков сразу?"
       }
     }
   ],
@@ -349,6 +349,8 @@
     }
   ],
   "wrapped_quip_interesting_length": "{length} на одной карте от начала до конца. Надеюсь, разминка была.",
+  "wrapped_quip_interesting_flashlight": "И ещё с Flashlight. Как у тебя с памятью?",
+  "wrapped_quip_interesting_flashlight_length": "{length} с Flashlight. Как у тебя с памятью?",
   "wrapped_quip_interesting_harder": [
     {
       "declarations": ["input stars", "local starsText = stars: number"],

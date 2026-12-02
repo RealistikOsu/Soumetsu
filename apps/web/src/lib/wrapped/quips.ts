@@ -63,9 +63,24 @@ const STRENGTH: Signal['kind'][] = ['ar', 'od', 'cs', 'rare', 'length', 'harder'
 const approachSeconds = (ar: number) =>
   Math.round(ar < 5 ? 12 + 1.2 * (5 - ar) : 12 - 1.5 * (ar - 5)) / 10;
 
-function interesting(s: WrappedSummary) {
+const minutes = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+
+function interesting(s: WrappedSummary): Quip {
   const signals = s.interesting?.signals ?? [];
   const signal = signals.toSorted((a, b) => STRENGTH.indexOf(a.kind) - STRENGTH.indexOf(b.kind))[0];
+  const quip: Quip = interestingLine(signal);
+  if (s.interesting?.mods.includes('FL')) {
+    // The length line already says how long it was.
+    quip.extra =
+      signal?.kind === 'length'
+        ? line('interesting_flashlight')
+        : line('interesting_flashlight_length', { length: minutes(s.interesting.seconds) });
+  }
+  return quip;
+}
+
+function interestingLine(signal: Signal | undefined) {
   switch (signal?.kind) {
     case 'ar':
       return line(signal.value < 5 ? 'interesting_ar' : 'interesting_ar_high', {
@@ -78,12 +93,8 @@ function interesting(s: WrappedSummary) {
       return line('interesting_cs', { cs: signal.value });
     case 'rare':
       return line('interesting_rare', { passes: signal.passes });
-    case 'length': {
-      const seconds = String(signal.seconds % 60).padStart(2, '0');
-      return line('interesting_length', {
-        length: `${Math.floor(signal.seconds / 60)}:${seconds}`
-      });
-    }
+    case 'length':
+      return line('interesting_length', { length: minutes(signal.seconds) });
     case 'harder':
       return line('interesting_harder', { stars: signal.stars });
     case 'first':

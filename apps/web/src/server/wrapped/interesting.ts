@@ -195,6 +195,7 @@ export async function pickInteresting(
     pp: play.pp,
     accuracy: play.accuracy,
     time: play.time,
+    seconds: Math.round(maps[play.md5].hitLength / rateOf(play)),
     signals,
     picked: Boolean(pickedEntry)
   };

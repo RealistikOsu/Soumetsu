@@ -270,7 +270,7 @@
       ],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Every circle gave you {approachText}s notice. More than your landlord gives."
+        "arText=*": "AR {arText}. {approachText}s of notice per circle. Do you really enjoy looking at 30 circles at once?"
       }
     }
   ],
@@ -321,6 +321,8 @@
     }
   ],
   "wrapped_quip_interesting_length": "{length} of one map, start to finish. Hope you stretched first.",
+  "wrapped_quip_interesting_flashlight": "With Flashlight on, too. How good is your memory?",
+  "wrapped_quip_interesting_flashlight_length": "{length} of Flashlight. How good is your memory?",
   "wrapped_quip_interesting_harder": [
     {
       "declarations": ["input stars", "local starsText = stars: number"],

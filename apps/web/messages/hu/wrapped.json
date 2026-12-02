@@ -274,7 +274,7 @@
       ],
       "selectors": ["arText"],
       "match": {
-        "arText=*": "AR {arText}. Minden kör {approachText} másodperccel előre szólt. Többel, mint a főbérlőd."
+        "arText=*": "AR {arText}. {approachText} másodperc minden körre. Tényleg élvezed, hogy egyszerre 30 kört nézel?"
       }
     }
   ],
@@ -325,6 +325,8 @@
     }
   ],
   "wrapped_quip_interesting_length": "{length} egy mapon, az elejétől a végéig. Remélem, előtte bemelegítettél.",
+  "wrapped_quip_interesting_flashlight": "Ráadásul Flashlighttal. Milyen a memóriád?",
+  "wrapped_quip_interesting_flashlight_length": "{length} Flashlighttal. Milyen a memóriád?",
   "wrapped_quip_interesting_harder": [
     {
       "declarations": ["input stars", "local starsText = stars: number"],

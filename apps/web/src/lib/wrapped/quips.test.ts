@@ -35,8 +35,10 @@ const play = (pp: number, time: number): WrappedPlay => ({
   time
 });
 
-const interesting = (signals: Signal[]): InterestingPlay => ({
+const interesting = (signals: Signal[], mods: string[] = []): InterestingPlay => ({
   ...play(300, 0),
+  mods,
+  seconds: 245,
   signals,
   picked: false
 });
@@ -242,6 +244,27 @@ describe('interesting', () => {
   test('no signals, or no play, is the default', () => {
     expect(pick([]).key).toBe('wrapped_quip_interesting_default');
     expect(quipFor('interesting', summary()).key).toBe('wrapped_quip_interesting_default');
+  });
+
+  test('Flashlight adds a line with the length', () => {
+    const quip = quipFor(
+      'interesting',
+      summary({
+        interesting: interesting([{ kind: 'ar', value: -2.65 }], ['EZ', 'FL', 'HT(0.85x)'])
+      })
+    );
+    expect(quip.extra).toEqual({
+      key: 'wrapped_quip_interesting_flashlight_length',
+      params: { length: '4:05' }
+    });
+  });
+
+  test('Flashlight on a long map leaves the length to the main line', () => {
+    const quip = quipFor(
+      'interesting',
+      summary({ interesting: interesting([{ kind: 'length', seconds: 420 }], ['FL']) })
+    );
+    expect(quip.extra).toEqual({ key: 'wrapped_quip_interesting_flashlight', params: {} });
   });
 });
 
@@ -496,6 +519,11 @@ describe('messages', () => {
       'interesting',
       summary({ interesting: interesting(signals) })
     ]),
+    ['interesting', summary({ interesting: interesting([], ['FL']) })],
+    [
+      'interesting',
+      summary({ interesting: interesting([{ kind: 'length', seconds: 300 }], ['FL']) })
+    ],
     ['maps', summary()],
     ['mappers', summary()],
     ['mappers', summary({ mappers: [] })],

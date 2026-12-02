@@ -349,6 +349,8 @@
     }
   ],
   "wrapped_quip_interesting_length": "{length} na jednej mapie, od początku do końca. Mam nadzieję, że była rozgrzewka.",
+  "wrapped_quip_interesting_flashlight": "I to z Flashlightem. Jak tam pamięć?",
+  "wrapped_quip_interesting_flashlight_length": "{length} z Flashlightem. Jak tam pamięć?",
   "wrapped_quip_interesting_harder": [
     {
       "declarations": ["input stars", "local starsText = stars: number"],

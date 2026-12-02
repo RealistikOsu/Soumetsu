@@ -25,6 +25,7 @@ export type Signal =
   | { kind: 'first' };
 
 export interface InterestingPlay extends WrappedPlay {
+  seconds: number;
   signals: Signal[];
   picked: boolean;
 }
