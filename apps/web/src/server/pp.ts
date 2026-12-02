@@ -48,6 +48,10 @@ const LAZER_ONLY = new Set([
 
 export const isKnownMod = (acronym: string) => acronym in LEGACY || LAZER_ONLY.has(acronym);
 
+// The service's APIMod defaults missing settings to empty but throws on null, so a mod without any leaves them out.
+const lazerList = (mods: Mod[]) =>
+  mods.map(({ acronym, settings }) => (settings ? { acronym, settings } : { acronym }));
+
 export interface Counts {
   n300: number;
   n100: number;
@@ -140,10 +144,12 @@ export async function difficultyOf(items: DifficultyItem[]) {
             beatmap_id: item.beatmapId,
             mode: item.mode,
             mods: item.mods.reduce((bits, acronym) => bits | (LEGACY[acronym] ?? 0), 0),
-            lazer_mods: item.mods.map((acronym): Mod => ({
-              acronym,
-              settings: (item.settings?.[acronym] ?? null) as Mod['settings']
-            })),
+            lazer_mods: lazerList(
+              item.mods.map((acronym): Mod => ({
+                acronym,
+                settings: (item.settings?.[acronym] ?? null) as Mod['settings']
+              }))
+            ),
             lazer: item.lazer,
             max_combo: item.maxCombo,
             accuracy: 100,

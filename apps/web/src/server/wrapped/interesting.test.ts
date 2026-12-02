@@ -133,8 +133,8 @@ describe('difficultyOf', () => {
       { ...item(1, ['HD', 'DT']), settings: { DT: { speed_change: 1.3 } }, lazer: true }
     ]);
     expect(bodies[0][0].mods).toBe(72);
-    expect(bodies[0][0].lazer_mods).toEqual([
-      { acronym: 'HD', settings: null },
+    expect(bodies[0][0].lazer_mods).toStrictEqual([
+      { acronym: 'HD' },
       { acronym: 'DT', settings: { speed_change: 1.3 } }
     ]);
     expect(bodies[0][0].max_combo).toBe(500);
