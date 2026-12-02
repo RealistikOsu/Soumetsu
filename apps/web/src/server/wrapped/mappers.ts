@@ -58,7 +58,7 @@ export async function favouriteMappers(plays: Play[], maps: Record<string, MapRe
     if (!map) continue;
     const entry = (perSet[map.setId] ??= { plays: 0, bestPp: 0, mapperId: map.mapperId });
     entry.plays++;
-    entry.bestPp = Math.max(entry.bestPp, play.pp);
+    if (play.passed) entry.bestPp = Math.max(entry.bestPp, play.pp);
   }
 
   const top = Object.entries(perSet)

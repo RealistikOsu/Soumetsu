@@ -131,7 +131,7 @@ describe('summarisePlays', () => {
     expect(summary.mostPlayed[0]).toMatchObject({ plays: 2, bestAccuracy: 99 });
   });
 
-  test('artists group plays, skip empty names and cover the most played map', () => {
+  test('artists group plays, skip empty names, cover the most played map and take pp from passes', () => {
     const grouped: Record<string, WrappedMap> = {
       a: map(1, 'xi', 10),
       b: map(2, 'xi', 20),
@@ -142,10 +142,11 @@ describe('summarisePlays', () => {
         play({ md5: 'a', pp: 50 }),
         play({ md5: 'b', pp: 200 }),
         play({ md5: 'b', pp: 120 }),
+        play({ md5: 'b', pp: 900, passed: false }),
         play({ md5: 'c' })
       ],
       grouped
     );
-    expect(summary.artists).toEqual([{ name: 'xi', plays: 3, bestPp: 200, cover: 20 }]);
+    expect(summary.artists).toEqual([{ name: 'xi', plays: 4, bestPp: 200, cover: 20 }]);
   });
 });

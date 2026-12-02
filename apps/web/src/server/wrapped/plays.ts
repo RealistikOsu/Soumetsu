@@ -117,7 +117,8 @@ export function summarisePlays(plays: Play[], maps: Record<string, WrappedMap>):
   }
   for (const p of known) {
     const entry = perArtist.get(maps[p.md5].artist);
-    if (entry) entry.bestPp = Math.max(entry.bestPp, p.pp);
+    // Failed plays carry pp too, but only a pass earns it.
+    if (entry && p.passed) entry.bestPp = Math.max(entry.bestPp, p.pp);
   }
   const artists = [...perArtist]
     .map(([name, { plays: count, bestPp, cover }]) => ({ name, plays: count, bestPp, cover }))
