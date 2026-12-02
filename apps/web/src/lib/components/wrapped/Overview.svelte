@@ -15,12 +15,12 @@
   let {
     summary,
     user,
-    history
+    mainHistory
   }: {
     summary: WrappedSummary;
     user: { id: number; username: string };
     // The main board's rank history, which the page already loads for the rank page.
-    history: ProfileHistory | null;
+    mainHistory: ProfileHistory | null;
   } = $props();
 
   let picked = $state(0);
@@ -36,13 +36,18 @@
   );
 
   const rank = $derived.by(() => {
-    if (now.state.status !== 'ready') return ' ';
-    if (!now.state.data) return '-';
-    const current = `#${number(now.state.data)}`;
-    const found = picked === 0 ? history : other.state.status === 'ready' ? other.state.data : null;
+    if (now.state.status === 'loading') return '\u00a0';
+    if (now.state.status === 'error' || !now.state.data) return '-';
+    const current = now.state.data;
+    const found =
+      picked === 0 ? mainHistory : other.state.status === 'ready' ? other.state.data : null;
     const start =
-      found?.status === 'ready' ? found.points.find((p) => inYear(p.time, summary.year)) : null;
-    return start?.value ? `#${number(start.value)} → ${current}` : current;
+      found?.status === 'ready'
+        ? found.points.find((p) => p.value > 0 && inYear(p.time, summary.year))?.value
+        : undefined;
+    return start && start !== current
+      ? `#${number(start)} → #${number(current)}`
+      : `#${number(current)}`;
   });
 
   const boardName = (b: { mode: number; rx: number }) => `${modeNames[b.mode]} ${relaxNames[b.rx]}`;
@@ -58,7 +63,7 @@
     <small>{m.wrapped_your_year()}</small>
   </div>
   {#if summary.boards.length > 1}
-    <select class="wrapped-board" bind:value={picked}>
+    <select class="wrapped-board" aria-label={m.wrapped_board()} bind:value={picked}>
       {#each summary.boards as b, i (i)}
         <option value={i}>{boardName(b)}</option>
       {/each}

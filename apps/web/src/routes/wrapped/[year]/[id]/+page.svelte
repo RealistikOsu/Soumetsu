@@ -31,15 +31,17 @@
 
   // The statistics service only runs behind nginx and refuses restricted or long inactive players, so a
   // failure just means there's no rank history to show.
-  const history = query<ProfileHistory | null>((signal) =>
+  const rankHistory = query<ProfileHistory | null>((signal) =>
     main && !isLazer(main.rx)
       ? profileHistory('rank', id, main.mode, main.rx, signal).catch(() => null)
       : Promise.resolve(null)
   );
-  const mainHistory = $derived(history.state.status === 'ready' ? history.state.data : null);
+  const mainHistory = $derived(
+    rankHistory.state.status === 'ready' ? rankHistory.state.data : null
+  );
   const rankCaptures = $derived(
     mainHistory?.status === 'ready'
-      ? mainHistory.points.filter((p) => inYear(p.time, year)).length
+      ? mainHistory.points.filter((p) => p.value > 0 && inYear(p.time, year)).length
       : 0
   );
 
@@ -113,7 +115,7 @@
     {/snippet}
     {#snippet children(shown)}
       {#if shown === 'overview'}
-        <Overview summary={loaded.summary} user={loaded.user} history={mainHistory} />
+        <Overview summary={loaded.summary} user={loaded.user} {mainHistory} />
       {/if}
     {/snippet}
   </WrappedShell>

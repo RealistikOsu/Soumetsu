@@ -2,6 +2,7 @@
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "wrapped_title": "Wrapped {year}",
   "wrapped_your_year": "Твой год на RealistikOsu",
+  "wrapped_board": "Режим",
   "wrapped_share": "Поделиться",
   "wrapped_copied": "Ссылка скопирована",
   "wrapped_close": "Закрыть",

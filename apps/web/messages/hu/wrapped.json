@@ -2,6 +2,7 @@
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "wrapped_title": "Wrapped {year}",
   "wrapped_your_year": "Az éved a RealistikOsu-n",
+  "wrapped_board": "Mód",
   "wrapped_share": "Megosztás",
   "wrapped_copied": "Link kimásolva",
   "wrapped_close": "Bezárás",

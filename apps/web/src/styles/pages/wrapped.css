@@ -38,7 +38,6 @@
     position: absolute;
     inset: -40px;
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
     align-content: start;
     gap: 4px;
     opacity: 0.16;
@@ -116,10 +115,17 @@
     padding: 24px 0 12px;
   }
 
+  /* scrolls sideways once the pages outgrow the row; the active one is kept in view */
   .wrapped-thumbs {
+    position: relative;
     display: flex;
+    flex: 1;
     align-items: flex-end;
     gap: 7px;
+    min-width: 0;
+    padding: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .wrapped-thumbs button {
@@ -326,7 +332,6 @@
     }
 
     .wrapped-mosaic {
-      grid-template-columns: repeat(4, 1fr);
       opacity: 0.22;
     }
 
@@ -360,13 +365,6 @@
 
     .wrapped-switch {
       gap: 8px;
-    }
-
-    .wrapped-thumbs {
-      overflow-x: auto;
-      flex: 1;
-      min-width: 0;
-      padding: 2px;
     }
 
     .wrapped-thumbs button {

@@ -53,6 +53,7 @@
   let direction = $state(1);
   let copied = $state(false);
   let touch: { x: number; y: number } | null = null;
+  let strip = $state<HTMLElement>();
 
   const index = $derived(
     Math.max(
@@ -63,6 +64,18 @@
   const shown = $derived(pages[index]);
 
   const pad = (n: number) => String(n).padStart(2, '0');
+
+  // Only the strip scrolls: scrollIntoView would also drag the window down to it on a long phone page.
+  $effect(() => {
+    void index;
+    const thumb = strip?.querySelector<HTMLElement>('.active');
+    if (!strip || !thumb) return;
+    const right = thumb.offsetLeft + thumb.offsetWidth;
+    if (thumb.offsetLeft < strip.scrollLeft) strip.scrollLeft = thumb.offsetLeft;
+    else if (right > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollLeft = right - strip.clientWidth;
+    }
+  });
 
   function go(to: number) {
     if (to < 0 || to >= pages.length || to === index) return;
@@ -96,10 +109,15 @@
     if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) go(index + (dx < 0 ? 1 : -1));
   }
 
+  // The clipboard can be refused (no permission, or an insecure origin); the button then just stays as it is.
   async function copyLink() {
-    await navigator.clipboard.writeText(
-      `${location.origin}/wrapped/${year}/${userId}?share=${share}`
-    );
+    try {
+      await navigator.clipboard.writeText(
+        `${location.origin}/wrapped/${year}/${userId}?share=${share}`
+      );
+    } catch {
+      return;
+    }
     copied = true;
     setTimeout(() => (copied = false), 2000);
   }
@@ -145,7 +163,7 @@
     {/key}
 
     <nav class="wrapped-switch">
-      <div class="wrapped-thumbs">
+      <div class="wrapped-thumbs" bind:this={strip}>
         {#each pages as p, i (p.id)}
           <button
             type="button"
