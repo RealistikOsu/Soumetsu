@@ -496,6 +496,7 @@
     width: min(560px, calc(100% - 32px));
     padding: 14px 16px 16px;
     border-top: 2px solid var(--acc);
+    border-radius: 0;
   }
 
   .wrapped-dialog header {
