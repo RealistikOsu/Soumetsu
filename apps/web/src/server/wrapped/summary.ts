@@ -1,20 +1,19 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { Prisma } from '$server/generated/client';
 import { db } from '$server/db';
 import { Failure } from '$server/respond';
 import { isPublic } from '$lib/auth/privileges';
-import type { InterestingPlay, WrappedPlay, WrappedSummary } from '$lib/wrapped/types';
-import { FIRST_YEAR, isStale, wrappedYear, yearRange } from '$lib/wrapped/year';
+import type { InterestingPlay, WrappedMap, WrappedPlay, WrappedSummary } from '$lib/wrapped/types';
+import { FIRST_YEAR, isStale, wrappedYear } from '$lib/wrapped/year';
 import { dedication } from './dedication';
 import { casino, commissions, daily, shop, social } from './extras';
 import { pickInteresting } from './interesting';
-import { firstPlacesSet, loadPlays, STABLE_TABLES } from './load';
+import { firstPlacesSet, loadPlays, type MapRecord } from './load';
 import { favouriteMappers } from './mappers';
 import { summarisePlays } from './plays';
 import { staff } from './staff';
 
 const PICK_LIST = 50;
-const REF = /^([0-5]):(\d{1,20})$/;
 
 type Row = NonNullable<Awaited<ReturnType<typeof findRow>>>;
 
@@ -22,13 +21,25 @@ const notFound = () => new Failure(404, 'wrapped.not_found');
 
 const asJson = (summary: WrappedSummary) => summary as unknown as Prisma.InputJsonValue;
 
+const wrappedMap = ({ beatmapId, setId, artist, title, version }: MapRecord): WrappedMap => ({
+  beatmapId,
+  setId,
+  artist,
+  title,
+  version
+});
+
 export async function buildSummary(
   userId: number,
   year: number,
   pick: string | null
 ): Promise<WrappedSummary> {
   const { plays, maps } = await loadPlays(userId, year);
-  const summary = summarisePlays(plays, maps);
+  // The stored JSON only needs what the page shows, not the extra fields loading kept.
+  const plain = Object.fromEntries(
+    Object.entries(maps).map(([md5, map]) => [md5, wrappedMap(map)])
+  );
+  const summary = summarisePlays(plays, plain);
   const [interesting, firstPlaces, mappers, topPercent, ...extras] = await Promise.all([
     pickInteresting(userId, plays, maps, pick),
     firstPlacesSet(userId, year),
@@ -67,7 +78,10 @@ export function canView(input: {
   shareKey: string | null;
 }) {
   if (input.viewerId === input.ownerId) return true;
-  return input.ownerPublic && input.shareKey !== null && input.share === input.shareKey;
+  if (!input.ownerPublic || input.shareKey === null || input.share === null) return false;
+  const given = Buffer.from(input.share);
+  const expected = Buffer.from(input.shareKey);
+  return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
 function checkYear(year: number, now: Date) {
@@ -92,7 +106,7 @@ async function createRow(userId: number, year: number, now: Date): Promise<Row> 
       }
     });
   } catch (error) {
-    // Two first visits raced; the unique key lets one win and this one reads what it wrote.
+    // Two first visits raced; the unique key lets one win and this one reads the row the other request wrote.
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
       return (await findRow(userId, year))!;
     }
@@ -137,7 +151,8 @@ export async function wrappedFor(
       shareKey: row.share_key
     });
     if (!visible) throw notFound();
-    if (isStale(row.generated_at, year, now)) {
+    // Only the owner pays for a rebuild; share links get the stored copy.
+    if (isOwner && isStale(row.generated_at, year, now)) {
       const summary = asJson(await buildSummary(userId, year, row.pick));
       row = await db.wrapped_summaries.upsert({
         where: { user_id_year: { user_id: userId, year } },
@@ -161,29 +176,6 @@ export async function wrappedFor(
   };
 }
 
-async function isOwnPass(userId: number, year: number, ref: string) {
-  const match = REF.exec(ref);
-  if (!match) return false;
-  const rx = Number(match[1]);
-  const id = BigInt(match[2]);
-  const { start, end } = yearRange(year);
-  const rows =
-    rx <= 2
-      ? await db.$queryRaw<{ id: bigint }[]>(Prisma.sql`
-          SELECT id FROM ${Prisma.raw(STABLE_TABLES[rx])}
-          WHERE id = ${id} AND userid = ${userId} AND completed >= 2
-            AND time >= ${start} AND time < ${end}
-          LIMIT 1
-        `)
-      : await db.$queryRaw<{ id: bigint }[]>(Prisma.sql`
-          SELECT id FROM lazer_scores
-          WHERE id = ${id} AND user_id = ${userId} AND variant = ${rx - 3} AND passed = 1
-            AND ended_at >= FROM_UNIXTIME(${start}) AND ended_at < FROM_UNIXTIME(${end})
-          LIMIT 1
-        `);
-  return rows.length > 0;
-}
-
 export async function setPick(
   userId: number,
   year: number,
@@ -191,11 +183,11 @@ export async function setPick(
   now = new Date()
 ): Promise<InterestingPlay | null> {
   checkYear(year, now);
-  if (ref !== null && !(await isOwnPass(userId, year, ref))) {
+  const { plays, maps } = await loadPlays(userId, year);
+  if (ref !== null && !plays.some((play) => play.ref === ref && play.passed && maps[play.md5])) {
     throw new Failure(400, 'wrapped.invalid_pick');
   }
   const row = await rowFor(userId, year, now);
-  const { plays, maps } = await loadPlays(userId, year);
   const interesting = await pickInteresting(userId, plays, maps, ref);
   const summary = { ...(row.data as unknown as WrappedSummary), interesting };
   await db.wrapped_summaries.update({
@@ -213,17 +205,14 @@ export async function wrappedPlays(userId: number, year: number, now = new Date(
     .filter((play) => play.passed && maps[play.md5])
     .sort((a, b) => b.pp - a.pp)
     .slice(0, PICK_LIST)
-    .map((play): WrappedPlay => {
-      const { beatmapId, setId, artist, title, version } = maps[play.md5];
-      return {
-        ref: play.ref,
-        map: { beatmapId, setId, artist, title, version },
-        mode: play.mode,
-        rx: play.rx,
-        mods: play.mods,
-        pp: play.pp,
-        accuracy: play.accuracy,
-        time: play.time
-      };
-    });
+    .map((play): WrappedPlay => ({
+      ref: play.ref,
+      map: wrappedMap(maps[play.md5]),
+      mode: play.mode,
+      rx: play.rx,
+      mods: play.mods,
+      pp: play.pp,
+      accuracy: play.accuracy,
+      time: play.time
+    }));
 }

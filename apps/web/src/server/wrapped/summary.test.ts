@@ -21,8 +21,6 @@ let creates: Row[] = [];
 let upserts: { create: Row; update: Partial<Row> }[] = [];
 let updates: Partial<Row>[] = [];
 let createFails = false;
-let passFound = true;
-let rawQueries: { sql: string; values: unknown[] }[] = [];
 let picks: (string | null)[] = [];
 
 const play = (ref: string, pp: number, passed = true, md5 = 'a'): Play => ({
@@ -64,10 +62,6 @@ mock.module('$server/db', () => ({
         updates.push(data);
         return { ...row!, ...data };
       }
-    },
-    $queryRaw: async (query: { sql: string; values: unknown[] }) => {
-      rawQueries.push(query);
-      return passFound ? [{ id: 1n }] : [];
     }
   }
 }));
@@ -141,8 +135,6 @@ beforeEach(() => {
   upserts = [];
   updates = [];
   createFails = false;
-  passFound = true;
-  rawQueries = [];
   picks = [];
   plays = [play('0:1', 100)];
 });
@@ -162,6 +154,7 @@ describe('canView', () => {
     expect(canView({ ...base, ownerPublic: false })).toBe(false);
     expect(canView({ ...base, share: null, shareKey: null })).toBe(false);
     expect(canView({ ...base, viewerId: null, share: null, shareKey: null })).toBe(false);
+    expect(canView({ ...base, share: 'kk' })).toBe(false);
     expect(canView(base)).toBe(true);
     expect(canView({ ...base, viewerId: null })).toBe(true);
   });
@@ -177,6 +170,12 @@ describe('buildSummary', () => {
     expect(summary.interesting?.ref).toBe('0:1');
     expect(summary.staff).toBeNull();
     expect(picks).toEqual(['0:1']);
+  });
+
+  test('stores only the shown map fields', async () => {
+    const summary = await buildSummary(1, 2026, null);
+    expect(summary.topPlays[0].map).toEqual(map);
+    expect(summary.mostPlayed[0].map).toEqual(map);
   });
 });
 
@@ -248,6 +247,14 @@ describe('wrappedFor', () => {
     expect(result.summary).toEqual(row.data as never);
   });
 
+  test('a share link gets a stale row as stored, without a rebuild', async () => {
+    row = stored(new Date('2026-12-08T00:00:00Z'));
+    const result = await wrappedFor(1, 2026, 2, 'key', now);
+    expect(builds).toBe(0);
+    expect(upserts).toEqual([]);
+    expect(result.summary).toEqual(row.data as never);
+  });
+
   test('a restricted owner is hidden even with the key', async () => {
     owner = { id: 1, username: 'aochi', privileges: 0n };
     row = stored(new Date('2026-12-09T12:00:00Z'));
@@ -258,29 +265,16 @@ describe('wrappedFor', () => {
 });
 
 describe('setPick', () => {
-  test('rejects refs that are malformed or not a pass of theirs', async () => {
+  test('rejects refs that are not a passed play of theirs with a known map', async () => {
     row = stored(new Date('2026-12-09T12:00:00Z'));
-    for (const ref of ['nope', '6:1', '0:', '0:1x']) {
+    plays = [play('0:1', 100), play('0:2', 200, false), play('0:3', 300, true, 'unknown')];
+    for (const ref of ['nope', '0:9', '0:2', '0:3']) {
       const error = (await rejection(setPick(1, 2026, ref, now))) as Failure;
       expect(error.status).toBe(400);
       expect(error.code).toBe('wrapped.invalid_pick');
     }
-    expect(rawQueries).toEqual([]);
-
-    passFound = false;
-    const error = (await rejection(setPick(1, 2026, '0:1', now))) as Failure;
-    expect(error.code).toBe('wrapped.invalid_pick');
     expect(updates).toEqual([]);
-  });
-
-  test('checks the right table for the board', async () => {
-    row = stored(new Date('2026-12-09T12:00:00Z'));
-    await setPick(1, 2026, '2:7', now);
-    expect(rawQueries[0].sql).toContain('scores_ap');
-    expect(rawQueries[0].sql).toContain('completed >= 2');
-    await setPick(1, 2026, '4:7', now);
-    expect(rawQueries[1].sql).toContain('lazer_scores');
-    expect(rawQueries[1].values).toContain(1);
+    expect(picks).toEqual([]);
   });
 
   test('stores the pick and rebuilds only the interesting play', async () => {
@@ -298,10 +292,9 @@ describe('setPick', () => {
     });
   });
 
-  test('null clears the pick without a lookup', async () => {
+  test('null clears the pick', async () => {
     row = stored(new Date('2026-12-09T12:00:00Z'), { pick: '0:1' });
     expect(await setPick(1, 2026, null, now)).toBeNull();
-    expect(rawQueries).toEqual([]);
     expect(updates[0].pick).toBeNull();
   });
 
