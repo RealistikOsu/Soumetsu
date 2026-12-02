@@ -392,7 +392,7 @@
       "declarations": ["input share", "local shareText = share: number"],
       "selectors": ["shareText"],
       "match": {
-        "shareText=*": "{shareText}% Autopilot. Az egered egész évben táppénzen volt."
+        "shareText=*": "{shareText}% Autopilot. Az egered még mindig bontatlanul ül a dobozában."
       }
     }
   ],

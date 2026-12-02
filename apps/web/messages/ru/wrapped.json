@@ -422,7 +422,7 @@
       "declarations": ["input share", "local shareText = share: number"],
       "selectors": ["shareText"],
       "match": {
-        "shareText=*": "{shareText}% на Autopilot. Мышка весь год на больничном."
+        "shareText=*": "{shareText}% на Autopilot. Мышка до сих пор лежит новенькая в коробке."
       }
     }
   ],

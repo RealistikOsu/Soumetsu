@@ -388,7 +388,7 @@
       "declarations": ["input share", "local shareText = share: number"],
       "selectors": ["shareText"],
       "match": {
-        "shareText=*": "{shareText}% Autopilot. Your mouse was on sick leave all year."
+        "shareText=*": "{shareText}% Autopilot. Your mouse is still sitting brand new in the box."
       }
     }
   ],
