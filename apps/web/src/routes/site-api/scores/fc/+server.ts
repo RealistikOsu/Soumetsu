@@ -3,6 +3,7 @@ import { requireCaller } from '$server/auth';
 import { fullComboPp, isKnownMod, type Counts } from '$server/pp';
 import { Failure, handle, ok } from '$server/respond';
 
+const ADJUSTED = ['circle_size', 'approach_rate', 'overall_difficulty', 'drain_rate'];
 const MAX_ID = 2_147_483_647;
 // More hit objects than any map has, so nonsense never reaches the database or the performance service.
 const MAX_COUNT = 100_000;
@@ -13,8 +14,25 @@ const isMod = (mod: unknown): mod is Mod => {
   if (typeof acronym !== 'string' || !isKnownMod(acronym)) return false;
   if (settings === null || settings === undefined) return true;
   if (typeof settings !== 'object') return false;
-  const rate = (settings as { speed_change?: unknown }).speed_change;
-  return rate === undefined || (typeof rate === 'number' && rate >= 0.5 && rate <= 2);
+  const values = settings as Record<string, unknown>;
+  const rate = values.speed_change;
+  return (
+    (rate === undefined || (typeof rate === 'number' && rate >= 0.5 && rate <= 2)) &&
+    ADJUSTED.every((key) => {
+      const value = values[key];
+      // Extended limits let DA go from -10 to 11.
+      return value === undefined || (typeof value === 'number' && value >= -10 && value <= 11);
+    })
+  );
+};
+
+const pick = (settings: Mod['settings']) => {
+  const kept = Object.fromEntries(
+    ['speed_change', ...ADJUSTED].flatMap((key) =>
+      settings?.[key] === undefined ? [] : [[key, settings[key]]]
+    )
+  );
+  return Object.keys(kept).length ? kept : null;
 };
 
 export const POST = handle(async ({ request }) => {
@@ -49,7 +67,7 @@ export const POST = handle(async ({ request }) => {
 
   const clean: Mod[] = body.mods.map((mod) => ({
     acronym: mod.acronym,
-    settings: mod.settings?.speed_change ? { speed_change: mod.settings.speed_change } : null
+    settings: pick(mod.settings)
   }));
   return ok(await fullComboPp(body.beatmapId, body.mode, clean, counts as unknown as Counts));
 });

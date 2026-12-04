@@ -1,6 +1,21 @@
 export interface Mod {
   acronym: string;
-  settings: { speed_change?: number; adjust_pitch?: boolean } | null;
+  settings: { speed_change?: number; adjust_pitch?: boolean; [key: string]: unknown } | null;
+}
+
+const ADJUSTED = [
+  ['CS', 'circle_size'],
+  ['AR', 'approach_rate'],
+  ['OD', 'overall_difficulty'],
+  ['HP', 'drain_rate']
+] as const;
+
+// The values Difficulty Adjust set, like CS4 AR10.5.
+export function adjusted(settings: Record<string, unknown> | null | undefined) {
+  return ADJUSTED.flatMap(([label, key]) => {
+    const value = settings?.[key];
+    return typeof value === 'number' ? [`${label}${Math.round(value * 10) / 10}`] : [];
+  }).join(' ');
 }
 
 const DEFAULT_RATE: Record<string, number> = { DT: 1.5, NC: 1.5, HT: 0.75 };
@@ -13,12 +28,14 @@ export const shownAcronym = (mod: Mod) =>
 const hidden = (mod: Mod, all: Mod[]) =>
   mod.acronym === 'CL' || (mod.acronym === 'SD' && all.some((m) => m.acronym === 'PF'));
 
-// Custom rates are shown on the mod they change, like +DT(1.35x).
+// Custom rates and DA values are shown on their mod, like +DT(1.35x) or +DA(AR11).
 export function modsText(mods: Mod[]) {
   const names = mods
     .filter((mod) => !hidden(mod, mods))
     .map((mod) => {
       const acronym = shownAcronym(mod);
+      const values = acronym === 'DA' ? adjusted(mod.settings) : '';
+      if (values) return `DA(${values})`;
       const rate = mod.settings?.speed_change;
       const custom = rate && Math.abs(rate - (DEFAULT_RATE[acronym] ?? 1)) > 0.001;
       return custom ? `${acronym}(${rate}x)` : acronym;

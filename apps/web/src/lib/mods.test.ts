@@ -22,4 +22,19 @@ describe('modsText', () => {
 
     expect(modsText(mods)).toBe('+NC(1.35x)');
   });
+
+  test('shows the values DA set', () => {
+    const mods = [
+      {
+        acronym: 'DA',
+        settings: { circle_size: 4, approach_rate: 10.5, drain_rate: 5.300000190734863 }
+      }
+    ];
+
+    expect(modsText(mods)).toBe('+DA(CS4 AR10.5 HP5.3)');
+  });
+
+  test('leaves DA bare without values', () => {
+    expect(modsText([{ acronym: 'DA', settings: {} }])).toBe('+DA');
+  });
 });

@@ -17,7 +17,7 @@
   import { gradeClass, gradeFromRank, gradeLabel } from '$lib/grades';
   import { hitRows } from '$lib/lazerHits';
   import { modeNames, relaxNames } from '$lib/modes';
-  import { shownAcronym } from '$lib/mods';
+  import { adjusted, shownAcronym } from '$lib/mods';
   import { m } from '$lib/paraglide/messages';
 
   const stableName = (variant: number) =>
@@ -77,7 +77,9 @@
       .filter((mod) => mod.acronym !== 'CL')
       .map((mod) => ({
         acronym: shownAcronym(mod),
-        rate: mod.settings?.speed_change ? `${mod.settings.speed_change}x` : ''
+        detail: mod.settings?.speed_change
+          ? `${mod.settings.speed_change}x`
+          : adjusted(mod.settings)
       }))
   );
   const title = $derived(
@@ -122,7 +124,7 @@
             <div class="sp-mods">
               {#each mods as mod (mod.acronym)}
                 <span class="sp-mod"
-                  >{mod.acronym}{#if mod.rate}<small>{mod.rate}</small>{/if}</span
+                  >{mod.acronym}{#if mod.detail}<small>{mod.detail}</small>{/if}</span
                 >
               {/each}
             </div>

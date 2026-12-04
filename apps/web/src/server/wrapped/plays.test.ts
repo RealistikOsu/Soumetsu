@@ -218,6 +218,12 @@ describe('shownMods', () => {
     expect(shownMods({ mods: ['DT'], settings: { DT: { speed_change: 1.5 } } })).toEqual(['DT']);
     expect(shownMods({ mods: ['HD', 'NC'] })).toEqual(['HD', 'NC']);
   });
+
+  test('DA shows the values it set', () => {
+    expect(shownMods({ mods: ['DA'], settings: { DA: { approach_rate: 0 } } })).toEqual([
+      'DA(AR0)'
+    ]);
+  });
 });
 
 describe('weightedAccuracy', () => {

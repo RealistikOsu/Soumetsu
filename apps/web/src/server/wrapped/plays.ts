@@ -1,4 +1,4 @@
-import { STABLE_MODS } from '$lib/mods';
+import { adjusted, STABLE_MODS } from '$lib/mods';
 import type { WrappedBoard, WrappedMap } from '$lib/wrapped/types';
 
 export interface Play {
@@ -25,6 +25,8 @@ export const DEFAULT_RATE: Record<string, number> = { DT: 1.5, NC: 1.5, HT: 0.75
 // The label players know a custom speed by: HT(0.85x).
 export function shownMods(play: Pick<Play, 'mods' | 'settings'>) {
   return play.mods.map((acronym) => {
+    const values = acronym === 'DA' ? adjusted(play.settings?.DA) : '';
+    if (values) return `DA(${values})`;
     const rate = play.settings?.[acronym]?.speed_change;
     const custom =
       typeof rate === 'number' &&
