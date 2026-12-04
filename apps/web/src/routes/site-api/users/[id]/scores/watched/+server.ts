@@ -1,5 +1,5 @@
 import { db } from '$server/db';
-import { modList } from '$server/mods';
+import { modList, stableRate } from '$server/mods';
 import { Failure, handle, ok } from '$server/respond';
 
 const TABLES = ['scores', 'scores_relax', 'scores_ap'];
@@ -25,7 +25,7 @@ interface Row {
   accuracy: number;
   pp: number;
   playtime: number;
-  playback_rate: string;
+  mods_json: string | null;
   watched_count: number;
   beatmap_id: number;
   beatmapset_id: number;
@@ -54,7 +54,7 @@ export const GET = handle(async ({ params, url }) => {
             s.300_count AS count_300, s.100_count AS count_100, s.50_count AS count_50,
             s.katus_count AS count_katus, s.gekis_count AS count_gekis,
             s.misses_count AS count_misses, s.time AS submitted_at, s.play_mode, s.completed,
-            s.accuracy, s.pp, s.playtime, s.playback_rate, s.watched_count,
+            s.accuracy, s.pp, s.playtime, CAST(s.mods_json AS CHAR) AS mods_json, s.watched_count,
             b.beatmap_id, b.beatmapset_id, b.song_name, b.${DIFFICULTY[mode]} AS difficulty, b.ranked
      FROM ${TABLES[custom]} s
      INNER JOIN beatmaps b ON b.beatmap_md5 = s.beatmap_md5
@@ -75,7 +75,7 @@ export const GET = handle(async ({ params, url }) => {
       score: Number(row.score),
       max_combo: row.max_combo,
       full_combo: row.full_combo !== 0,
-      mods: modList(row.mods, Number(row.playback_rate)),
+      mods: modList(row.mods, stableRate(row.mods, row.mods_json)),
       count_300: row.count_300,
       count_100: row.count_100,
       count_50: row.count_50,

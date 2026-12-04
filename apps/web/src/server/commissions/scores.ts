@@ -2,6 +2,7 @@ import { db } from '$server/db';
 import { Prisma } from '$server/generated/client';
 import { gradeFromRank, gradeOf, type GradeName } from '$lib/grades';
 import { modAcronyms } from '$lib/mods';
+import { stableRate } from '$server/mods';
 import type { DayWindow } from './day';
 
 export type Source = 'stable' | 'lazer';
@@ -45,7 +46,7 @@ export interface StableRow extends MapColumns {
   completed: number;
   accuracy: number;
   pp: number;
-  playback_rate: number | null;
+  mods_json: string | null;
 }
 
 export interface LazerRow extends MapColumns {
@@ -165,7 +166,7 @@ export function normaliseStable(row: StableRow): DayScore {
     c100: row.count_100,
     c50: row.count_50,
     mods,
-    rate: Number(row.playback_rate) || rateOf(mods),
+    rate: stableRate(row.mods, row.mods_json),
     passed: row.completed >= 2,
     grade: gradeOf({
       completed: row.completed,
@@ -238,7 +239,7 @@ export async function loadDayScores(userId: number, window: DayWindow): Promise<
   const stableOf = (table: string, variant: number) => Prisma.sql`
     SELECT s.id, ${variant} AS variant, b.beatmap_id, s.beatmap_md5, s.score, s.max_combo, s.full_combo, s.mods,
            s.300_count AS count_300, s.100_count AS count_100, s.50_count AS count_50, s.misses_count AS count_misses,
-           s.time, s.play_mode, s.completed, s.accuracy, s.pp, s.playback_rate, ${MAP_COLUMNS}
+           s.time, s.play_mode, s.completed, s.accuracy, s.pp, CAST(s.mods_json AS CHAR) AS mods_json, ${MAP_COLUMNS}
     FROM ${Prisma.raw(table)} s
     INNER JOIN beatmaps b ON b.beatmap_md5 = s.beatmap_md5
     WHERE s.userid = ${userId} AND s.time >= ${window.startUnix} AND s.time < ${window.endUnix}`;

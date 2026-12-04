@@ -37,7 +37,7 @@ describe('secondsOf', () => {
 });
 
 describe('stableMods', () => {
-  test('a custom speed in playback_rate becomes the rate mod setting', () => {
+  test('a custom speed becomes the rate mod setting', () => {
     expect(stableMods(256, 0.85)).toEqual({
       mods: ['HT'],
       settings: { HT: { speed_change: 0.85 } }

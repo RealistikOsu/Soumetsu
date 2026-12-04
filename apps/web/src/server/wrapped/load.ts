@@ -1,6 +1,7 @@
 import { Prisma } from '$server/generated/client';
 import { db } from '$server/db';
 import { modAcronyms } from '$lib/mods';
+import { stableRate } from '$server/mods';
 import type { WrappedMap } from '$lib/wrapped/types';
 import { yearRange } from '$lib/wrapped/year';
 import { DEFAULT_RATE, splitSong, type Play } from './plays';
@@ -29,7 +30,7 @@ interface StableRow {
   completed: number;
   time: number;
   playtime: number;
-  playback_rate: number | string;
+  mods_json: string | null;
 }
 
 interface LazerRow {
@@ -120,7 +121,7 @@ export function rateOf(play: Pick<Play, 'mods' | 'settings'>) {
   return typeof custom === 'number' && custom > 0 ? custom : DEFAULT_RATE[rated];
 }
 
-// Stable keeps a custom speed (HT at 0.85x) in playback_rate rather than in the mod bits.
+// Stable keeps a custom speed (HT at 0.85x) in the mod list rather than in the mod bits.
 export function stableMods(bits: number, playbackRate: number) {
   const mods = modAcronyms(bits);
   const rated = mods.find((acronym) => acronym in DEFAULT_RATE);
@@ -144,7 +145,8 @@ async function stablePlays(userId: number, start: number, end: number) {
   const perTable = await Promise.all(
     STABLE_TABLES.map(async (table, rx) => {
       const rows = await db.$queryRaw<StableRow[]>(Prisma.sql`
-        SELECT id, beatmap_md5, play_mode, mods, accuracy, pp, completed, time, playtime, playback_rate
+        SELECT id, beatmap_md5, play_mode, mods, accuracy, pp, completed, time, playtime,
+          CAST(mods_json AS CHAR) AS mods_json
         FROM ${Prisma.raw(table)}
         WHERE userid = ${userId} AND time >= ${start} AND time < ${end}
       `);
@@ -153,7 +155,7 @@ async function stablePlays(userId: number, start: number, end: number) {
         md5: row.beatmap_md5,
         mode: Number(row.play_mode),
         rx,
-        ...stableMods(Number(row.mods), Number(row.playback_rate)),
+        ...stableMods(Number(row.mods), stableRate(Number(row.mods), row.mods_json)),
         accuracy: Number(row.accuracy),
         pp: Number(row.pp),
         passed: Number(row.completed) >= 2,

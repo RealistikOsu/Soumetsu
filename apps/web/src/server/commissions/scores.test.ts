@@ -46,7 +46,7 @@ describe('normaliseStable', () => {
     completed: 3,
     accuracy: 98.5,
     pp: 250,
-    playback_rate: 1.5
+    mods_json: null
   };
   test('reads mods as acronyms and the rate', () => {
     const score = normaliseStable(row);
@@ -60,9 +60,14 @@ describe('normaliseStable', () => {
     expect(score.map.artist).toBe('Camellia');
     expect(score.at.toISOString()).toBe('2026-10-08T00:40:00.000Z');
   });
-  test('falls back to the mod rate when playback_rate is missing', () => {
-    expect(normaliseStable({ ...row, mods: 64, playback_rate: null }).rate).toBe(1.5);
-    expect(normaliseStable({ ...row, mods: 0, playback_rate: null }).rate).toBe(1);
+  test('takes a custom speed from the mod list', () => {
+    const stored = '[{"acronym":"CL"},{"acronym":"DT","settings":{"speed_change":1.2}}]';
+    expect(normaliseStable({ ...row, mods: 64, mods_json: stored }).rate).toBe(1.2);
+  });
+  test('uses the mods own speed without one', () => {
+    expect(normaliseStable({ ...row, mods: 64 }).rate).toBe(1.5);
+    expect(normaliseStable({ ...row, mods: 256 }).rate).toBe(0.75);
+    expect(normaliseStable({ ...row, mods: 0 }).rate).toBe(1);
   });
   test('prefers the aliased map max combo', () => {
     expect(normaliseStable({ ...row, map_max_combo: 999 }).map.maxCombo).toBe(999);

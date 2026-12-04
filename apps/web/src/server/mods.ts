@@ -32,6 +32,18 @@ const MODS = [
   'MR'
 ];
 
+// The speed a stable score was played at. Only its mod list can set it apart from what the bits mean.
+export function stableRate(bits: number, modsJson: string | null) {
+  const list: { acronym: string; settings?: { speed_change?: number } | null }[] = modsJson
+    ? JSON.parse(modsJson)
+    : [];
+  const custom = list.find((mod) => ['DT', 'NC', 'HT', 'DC'].includes(mod.acronym))?.settings
+    ?.speed_change;
+  if (custom !== undefined) return custom;
+  if (bits & (1 << 6)) return 1.5;
+  return bits & (1 << 8) ? 0.75 : 1;
+}
+
 // Same shape the API gives for a mod list: CL first, NC replacing DT, speed on the rate-changing mods.
 export function modList(bits: number, rate: number) {
   const mods: {

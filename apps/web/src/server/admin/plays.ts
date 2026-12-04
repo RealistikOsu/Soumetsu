@@ -1,6 +1,6 @@
 import { gradeOf } from '$lib/grades';
 import { db } from '$server/db';
-import { modList } from '$server/mods';
+import { modList, stableRate } from '$server/mods';
 
 const TABLES = ['scores', 'scores_relax', 'scores_ap'];
 
@@ -14,7 +14,7 @@ interface Row {
   pp: number;
   play_mode: number;
   mods: number;
-  playback_rate: string;
+  mods_json: string | null;
   accuracy: number;
   song_name: string;
   beatmap_id: number;
@@ -35,7 +35,7 @@ export async function latestPlays(total: number, minPp: number) {
           // Left to itself MySQL starts from users and sorts every score they have; going from the
           // scores keeps it a backwards walk of the newest ids.
           `SELECT STRAIGHT_JOIN s.id, u.username, s.userid, u.country, s.time, s.score, s.pp, s.play_mode, s.mods,
-                  s.playback_rate, s.accuracy, b.song_name, b.beatmap_id, s.completed,
+                  CAST(s.mods_json AS CHAR) AS mods_json, s.accuracy, b.song_name, b.beatmap_id, s.completed,
                   s.300_count AS count_300, s.100_count AS count_100, s.50_count AS count_50,
                   s.misses_count AS count_misses
            FROM ${table} s
@@ -54,7 +54,7 @@ export async function latestPlays(total: number, minPp: number) {
     .flat()
     .sort((a, b) => Number(b.row.time) - Number(a.row.time))
     .map(({ row, custom }) => {
-      const mods = modList(row.mods, Number(row.playback_rate));
+      const mods = modList(row.mods, stableRate(row.mods, row.mods_json));
       return {
         id: row.id,
         custom,
